@@ -8,19 +8,18 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
   const normalizedBase = siteUrl.replace(/\/+$/, "");
 
   const bodyContent = `
-  <!-- 01. HERO — CLEAR POSITIONING & LIVING DATA ARCHITECTURE -->
+  <!-- 01. HERO — CONCISE POSITIONING + LIVING ARCHITECTURE DIAGRAM -->
   <section class="hero-opening" data-section-id="top" data-section-label="Overview">
     <div class="container hero-layout">
       <div class="hero-copy">
         <span class="eyebrow">Sushil Consulting · Data, Analytics &amp; Applied AI</span>
         <h1 class="display-xl">Turn fragmented data into <span class="serif-accent">dependable decisions.</span></h1>
-        <p class="lead">Businesses run on data spread across CRMs, billing tools, ERPs and spreadsheets. When pipelines fail or definitions conflict, teams spend more time reconciling exports than acting on clear evidence.</p>
-        <p class="hero-copy-sub">Sushil Consulting helps growing businesses, SMEs and enterprise data teams engineer reliable pipelines, modernise cloud reporting and build practical AI and analytics solutions.</p>
+        <p class="lead">We help growing businesses and data teams unify disconnected systems, strengthen pipelines and turn raw data into reliable BI and practical AI.</p>
 
-        <ul class="hero-capabilities" aria-label="Core areas of support">
-          <li>Reliable data engineering and cloud pipelines</li>
-          <li>Reconciled executive BI dashboards and KPI frameworks</li>
-          <li>Practical machine learning and workflow automation</li>
+        <ul class="hero-capabilities" aria-label="Core pillars">
+          <li>Data Engineering &amp; Cloud Warehouses</li>
+          <li>Power BI &amp; Tableau Decision Reporting</li>
+          <li>Applied Machine Learning &amp; Automation</li>
         </ul>
 
         <div class="btn-group">
@@ -39,7 +38,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
         </div>
 
         <div class="eco-graph-wrap">
-          <svg class="eco-graph-svg" viewBox="0 0 560 212" fill="none" role="img" aria-label="Interactive architecture diagram showing operational sources flowing through validated pipelines into cloud storage, executive BI and applied AI">
+          <svg class="eco-graph-svg" viewBox="0 0 560 212" fill="none" role="img" aria-label="Interactive architecture diagram showing operational sources flowing through validated pipelines into warehouse storage, BI and applied AI">
             <path class="eco-wire" data-wire="operations-pipeline" d="M126 38 C178 38, 178 106, 218 106"/>
             <path class="eco-wire-flow" data-wire="operations-pipeline" d="M126 38 C178 38, 178 106, 218 106"/>
 
@@ -110,8 +109,8 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
         <div class="eco-inspector" aria-live="polite">
           <div>
             <small data-hero-label>SOURCE 01 · OPERATIONS &amp; ERP</small>
-            <strong data-hero-title>Connect operational records without manual exports</strong>
-            <p data-hero-desc>Inventory, scheduling and ERP tables flow into automated extraction pipelines with tracked lineage.</p>
+            <strong data-hero-title>Connect operational records cleanly</strong>
+            <p data-hero-desc>Automated extraction from ERP and scheduling systems with tracked lineage.</p>
           </div>
           <div class="eco-bars" aria-hidden="true">
             <div class="eco-bar-row"><span>SYNC</span><div class="eco-bar-track"><div class="eco-bar-fill" data-bar-1 style="width:90%;background:#5a46a8;"></div></div></div>
@@ -123,14 +122,14 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 02. THE PROBLEMS WE SOLVE -->
+  <!-- 02. THE PROBLEMS WE SOLVE (SCANNABLE INTERACTIVE DOSSIER) -->
   <section class="section problem-section" id="problems" data-section-id="services" data-section-label="Problems We Solve" data-problem-story>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
           <span class="eyebrow">The Problems We Solve</span>
-          <h2 class="display-lg">Recognise what slows your data down before adding another tool.</h2>
-          <p class="lead">Select a challenge to see how it shows up day to day, why it limits business performance and how a structured engineering approach resolves it.</p>
+          <h2 class="display-lg">Spot the bottleneck slowing down decisions.</h2>
+          <p class="lead">Select a challenge to compare the fragmented baseline with a connected data foundation.</p>
         </div>
       </div>
 
@@ -153,7 +152,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
         <div class="problem-dossier reveal" aria-live="polite">
           <div class="problem-canvas-head">
             <span class="mono-index" style="color:var(--accent-violet);" data-prob-header>${firstProblem.num} · ${firstProblem.title.toUpperCase()}</span>
-            <div class="state-toggle" role="group" aria-label="Compare fragmented and connected states">
+            <div class="state-toggle" role="group" aria-label="Compare before and after states">
               <button type="button" data-eco-view="fragmented" aria-pressed="true">Before</button>
               <button type="button" data-eco-view="connected" aria-pressed="false">After</button>
             </div>
@@ -204,27 +203,23 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
             </svg>
           </div>
 
-          <div class="problem-dimensions">
+          <div class="problem-dimensions-3">
             <div class="problem-dim-card">
-              <small>What is happening</small>
+              <small>Day-to-Day Symptom</small>
               <p data-prob-looks>${firstProblem.looksLike}</p>
             </div>
             <div class="problem-dim-card">
-              <small>Why it matters</small>
+              <small>Business Impact</small>
               <p data-prob-matters>${firstProblem.whyMatters}</p>
             </div>
-            <div class="problem-dim-card">
-              <small>If left unresolved</small>
-              <p data-prob-unresolved>${firstProblem.ifUnresolved}</p>
-            </div>
             <div class="problem-dim-card problem-dim-card--help">
-              <small>How we address it</small>
+              <small>How We Solve It</small>
               <p data-prob-help>${firstProblem.howWeHelp}</p>
             </div>
           </div>
 
           <div class="context-cta-strip">
-            <span>Recognise this bottleneck in your workflows?</span>
+            <span>Recognise this bottleneck?</span>
             <a class="btn-inline" href="#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
           </div>
         </div>
@@ -232,36 +227,29 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 03. OUR CAPABILITIES (4 SERVICE PILLARS) -->
+  <!-- 03. OUR CAPABILITIES (CONCISE 4-PILLAR EXPLORER) -->
   <section class="section services-section" id="services" data-section-id="services" data-section-label="Services" data-service-studio>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
           <span class="eyebrow">Our Capabilities</span>
-          <h2 class="display-lg">Four practice areas built around <span class="serif-accent">practical delivery.</span></h2>
-          <p class="lead">Explore each capability to understand the operational problems it resolves, what you can engage us to build and the deliverables you receive.</p>
+          <h2 class="display-lg">Four focused areas of <span class="serif-accent">delivery.</span></h2>
+          <p class="lead">Select a capability to inspect what we build and the deliverables included.</p>
         </div>
       </div>
 
       <div class="service-studio reveal">
-        <div>
-          <div class="service-selector-rail" role="tablist" aria-label="Sushil Consulting capabilities">
-            ${SITE.capabilities
-              .map(
-                (cap, i) => `
-            <button type="button" class="service-select-btn" id="${cap.id}" role="tab" aria-selected="${i === 0}" data-svc-idx="${i}">
-              <span class="mono-index">${cap.num} · CAPABILITY AREA</span>
-              <h3>${cap.title}</h3>
-              <p>${cap.description}</p>
-            </button>`
-              )
-              .join("")}
-          </div>
-
-          <div class="service-org-callout" aria-live="polite">
-            <small>Who This Supports</small>
-            <p data-svc-org>${firstCap.targetOrg}</p>
-          </div>
+        <div class="service-selector-rail" role="tablist" aria-label="Sushil Consulting capabilities">
+          ${SITE.capabilities
+            .map(
+              (cap, i) => `
+          <button type="button" class="service-select-btn" id="${cap.id}" role="tab" aria-selected="${i === 0}" data-svc-idx="${i}">
+            <span class="mono-index">${cap.num}</span>
+            <h3>${cap.title}</h3>
+            <p>${cap.tagline}</p>
+          </button>`
+            )
+            .join("")}
         </div>
 
         <div class="service-stage-board" aria-live="polite">
@@ -290,24 +278,24 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
 
           <div class="service-ps-grid">
             <div>
-              <h4>Typical Bottleneck</h4>
+              <h4>Bottleneck Solved</h4>
               <p data-svc-problem>${firstCap.problem}</p>
             </div>
             <div>
-              <h4>Our Approach</h4>
+              <h4>Technical Approach</h4>
               <p data-svc-solution>${firstCap.solution}</p>
             </div>
           </div>
 
           <div class="service-ad-grid">
             <div class="service-ad-col">
-              <h4>What You Can Engage Us To Do</h4>
+              <h4>Scope &amp; Work</h4>
               <ul data-svc-activities>
                 ${firstCap.activities.map((a) => `<li>${a}</li>`).join("")}
               </ul>
             </div>
             <div class="service-ad-col">
-              <h4>Deliverables &amp; Outcomes</h4>
+              <h4>Key Deliverables</h4>
               <ul data-svc-deliverables>
                 ${firstCap.deliverables.map((d) => `<li>${d}</li>`).join("")}
               </ul>
@@ -315,11 +303,8 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           </div>
 
           <div class="service-stage-foot">
-            <div>
-              <span class="mono-index" style="color:var(--muted-grey);display:block;margin-bottom:6px;">SUPPORTING CAPABILITIES &amp; TOOLS</span>
-              <div class="tech-context-pills" data-svc-tech>
-                ${firstCap.technologies.map((t) => `<span class="tech-pill">${t}</span>`).join("")}
-              </div>
+            <div class="tech-context-pills" data-svc-tech>
+              ${firstCap.technologies.map((t) => `<span class="tech-pill">${t}</span>`).join("")}
             </div>
             <a class="btn btn-primary" href="#contact" data-magnetic data-svc-cta data-prefill-service="${firstCap.formValue}">Discuss ${firstCap.title} ${ARROW_UP_RIGHT}</a>
           </div>
@@ -328,16 +313,16 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 04. ILLUSTRATIVE ANALYTICS DEMONSTRATION -->
-  <section class="section dashboard-section" id="analytics-demo" data-section-id="services" data-section-label="BI Demonstration" data-studio-dash>
+  <!-- 04. INTERACTIVE ANALYTICS DEMONSTRATION (VISUAL-FIRST) -->
+  <section class="section dashboard-section" id="analytics-demo" data-section-id="services" data-section-label="BI Demo" data-studio-dash>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
           <span class="eyebrow">Decision Support In Action</span>
-          <h2 class="display-lg">See how structured data powers executive clarity.</h2>
-          <p class="lead">Switch between operational lenses, time horizons and source domains to see how governed pipeline metrics and BI models connect. Figures run locally in your browser using sample demonstration data.</p>
+          <h2 class="display-lg">See how clean pipelines power clear BI.</h2>
+          <p class="lead">Switch views, periods and source filters below to explore how metric layers respond (locally computed sample data).</p>
         </div>
-        <span class="tag tag--blue">Illustrative Sample Data · Not Client Metrics</span>
+        <span class="tag tag--blue">Sample Data · Not Client Metrics</span>
       </div>
 
       <div class="studio-shell reveal">
@@ -357,7 +342,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
               <option value="12m">12 Months</option>
             </select>
 
-            <button type="button" class="studio-filter-btn" aria-pressed="true" data-dash-domain="all">All Sources</button>
+            <button type="button" class="studio-filter-btn" aria-pressed="true" data-dash-domain="all">All</button>
             <button type="button" class="studio-filter-btn" aria-pressed="false" data-dash-domain="ops">Operations</button>
             <button type="button" class="studio-filter-btn" aria-pressed="false" data-dash-domain="com">Commercial</button>
           </div>
@@ -391,7 +376,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
             <div class="studio-chart-head">
               <div>
                 <strong data-dash-chart-title style="font-size:16px;">Pipeline Run Stability — Last Quarter (Sample)</strong>
-                <div style="font-size:12px;color:var(--muted-grey);" data-dash-chart-sub>Click any KPI card above or hover data points below</div>
+                <div style="font-size:12px;color:var(--muted-grey);">Click KPI cards or hover points to inspect</div>
               </div>
               <div class="studio-tooltip" data-dash-tooltip aria-live="polite">Sample Pt 6 · 98.4%</div>
             </div>
@@ -417,36 +402,35 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           </div>
 
           <aside class="studio-breakdown-panel">
-            <span class="mono-index" style="color:var(--accent-violet);">SOURCE CONTRIBUTION (SAMPLE)</span>
+            <span class="mono-index" style="color:var(--accent-violet);">SOURCE SHARE (SAMPLE)</span>
             <div class="breakdown-list" data-dash-breakdown></div>
             <div class="studio-relation-note" data-dash-relation>
-              <strong>Metric Relationship:</strong> Higher automated schema compliance directly reduces Monday-morning manual reporting delays.
+              <strong>Takeaway:</strong> Automated schema validation catches errors before reporting refreshes.
             </div>
           </aside>
         </div>
 
         <div class="demo-footnote">
-          <span>DEMONSTRATION ONLY · LOCALLY COMPUTED SAMPLE FIGURES</span>
-          <span>NOT REAL CLIENT METRICS OR EXTERNAL DATA</span>
+          <span>DEMONSTRATION ONLY · LOCAL SAMPLE DATA</span>
+          <span>NOT CLIENT METRICS</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05. EXPERTISE & TECHNICAL CAPABILITIES (CAPABILITY-MAPPED MATRIX) -->
+  <!-- 05. TECHNICAL ECOSYSTEM (FILTERABLE MATRIX) -->
   <section class="section tech-human-section" id="technologies" data-section-id="services" data-section-label="Technical Stack" data-tech-matrix>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
-          <span class="eyebrow">Expertise &amp; Technical Capabilities</span>
-          <h2 class="display-lg">Chosen around your environment, not vendor hype.</h2>
-          <p class="lead">We organise engineering, cloud, analytics and applied ML technologies by the capability problem they solve — adapting cleanly to the platforms you already run.</p>
+          <span class="eyebrow">Technical Capabilities</span>
+          <h2 class="display-lg">Tools organised by what they solve.</h2>
         </div>
         <div class="tech-filter-pills" role="group" aria-label="Filter technologies by capability">
-          <button type="button" class="tech-filter-btn" data-tech-filter="all" aria-pressed="true">All Capabilities</button>
+          <button type="button" class="tech-filter-btn" data-tech-filter="all" aria-pressed="true">All</button>
           ${SITE.techEcosystem
             .map(
-              (grp) => `<button type="button" class="tech-filter-btn" data-tech-filter="${grp.key}" aria-pressed="false">${grp.category.split("&")[0].trim()}</button>`
+              (grp) => `<button type="button" class="tech-filter-btn" data-tech-filter="${grp.key}" aria-pressed="false">${grp.category}</button>`
             )
             .join("")}
         </div>
@@ -471,20 +455,19 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
       </div>
 
       <div class="tech-disclosure reveal">
-        <span>Listed platforms and languages reflect areas of hands-on implementation expertise, not official vendor partnerships or certifications.</span>
-        <a class="btn-inline" href="#contact">Ask about your current stack ${ARROW_UP_RIGHT}</a>
+        <span>Reflects hands-on capability across client stacks — not official vendor partnerships or certifications.</span>
+        <a class="btn-inline" href="#contact">Ask about your stack ${ARROW_UP_RIGHT}</a>
       </div>
     </div>
   </section>
 
-  <!-- 06. HOW WE WORK (5-STAGE ENGAGEMENT JOURNEY + ENGAGEMENT MODELS) -->
-  <section class="section journey-section" id="our-approach" data-section-id="our-approach" data-section-label="How We Work" data-journey>
+  <!-- 06. HOW WE WORK (5-STAGE PROCESS + COMPACT ENGAGEMENT OPTIONS) -->
+  <section class="section journey-section" id="our-approach" data-section-id="our-approach" data-section-label="Our Approach" data-journey>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
           <span class="eyebrow">How We Work</span>
-          <h2 class="display-lg">A structured path from diagnosis to maintainable delivery.</h2>
-          <p class="lead">Five clear stages — Understand, Assess, Design, Build and Improve — keep technical scope grounded in real business outcomes at every step.</p>
+          <h2 class="display-lg">Five clear stages from discovery to handover.</h2>
         </div>
       </div>
 
@@ -506,214 +489,140 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
         </div>
       </div>
 
-      <div class="process-stage-view reveal">
-        <div class="process-stage-card" aria-live="polite">
+      <div class="process-stage-compact reveal" aria-live="polite">
+        <div>
           <span class="mono-index" style="color:var(--accent-violet);" data-j-kicker>STAGE ${firstStep.num} · ${firstStep.title.toUpperCase()}</span>
           <h3 class="display-md" style="margin-top:8px;" data-j-title>${firstStep.summary}</h3>
-          <p style="margin-top:12px;color:var(--ink-secondary);" data-j-details>${firstStep.details}</p>
-
-          <ul class="stage-activity-list" data-j-activities>
-            ${firstStep.activities.map((a) => `<li>${a}</li>`).join("")}
-          </ul>
-
-          <div class="process-stage-visual">
+          <div class="process-stage-visual" style="margin-top:16px;">
             <span class="mono-index" style="color:var(--accent-mint);font-size:10px;">STAGE OUTCOME</span>
             <p style="margin:4px 0 0;font-weight:600;color:var(--deep-charcoal);" data-j-output>${firstStep.output}</p>
           </div>
         </div>
-
-        <aside class="prep-checklist-card">
-          <span class="mono-index" style="color:var(--accent-violet);">PREPARING FOR AN INITIAL CALL</span>
-          <h3 style="margin-top:8px;font-size:20px;">What makes the first conversation productive</h3>
-          <ul>
-            <li>A concise overview of the reporting, pipeline or analytical bottleneck.</li>
-            <li>Which operational systems, warehouses or spreadsheets are currently involved.</li>
-            <li>What a helpful practical outcome looks like for leadership or your team.</li>
-            <li>Any timeline pressures or internal team handover needs.</li>
-          </ul>
-          <p style="margin:14px 0 0;font-size:13px;color:var(--muted-grey);">There is no need to prepare sensitive customer records or system credentials before an initial exploratory call.</p>
-          <div style="margin-top:18px;">
-            <a class="btn btn-primary" href="#contact" data-magnetic>Discuss a project ${ARROW_UP_RIGHT}</a>
-          </div>
-        </aside>
-      </div>
-
-      <div class="models-strip reveal" id="engagement-models">
         <div>
-          <span class="eyebrow">Engagement Options</span>
-          <h3 class="display-md" style="margin-top:10px;">Flexible ways to work together.</h3>
-          <p style="margin-top:10px;color:var(--ink-secondary);">Scope, commercial structure, timelines and deliverables are agreed transparently after discovery rather than forced into rigid packages.</p>
+          <span class="mono-index" style="color:var(--muted-grey);">KEY ACTIVITIES</span>
+          <ul class="stage-activity-list" data-j-activities>
+            ${firstStep.activities.map((a) => `<li>${a}</li>`).join("")}
+          </ul>
         </div>
+      </div>
 
-        <div class="models-rows">
-          ${SITE.engagementModels
-            .map(
-              (m) => `
-          <div class="model-row">
-            <div>
-              <span class="mono-index" style="color:var(--accent-violet);">${m.num}</span>
-              <h4>${m.title}</h4>
-            </div>
-            <div>
-              <strong style="font-size:14px;">${m.forWho}</strong>
-              <p>${m.description}</p>
-            </div>
-          </div>`
-            )
-            .join("")}
-        </div>
+      <div class="models-compact-grid reveal" id="engagement-models">
+        ${SITE.engagementModels
+          .map(
+            (m) => `
+        <div class="model-compact-card">
+          <span class="mono-index" style="color:var(--accent-violet);">${m.num} · ENGAGEMENT OPTION</span>
+          <h3>${m.title}</h3>
+          <p>${m.desc}</p>
+        </div>`
+          )
+          .join("")}
       </div>
     </div>
   </section>
 
-  <!-- 07. OUR APPROACH & PRINCIPLES (CHARCOAL CONTRAST BAND) -->
-  <section class="section surface-charcoal principles-section" id="principles" data-section-id="our-approach" data-section-label="Our Principles">
+  <!-- 07. OPERATING PRINCIPLES (CRISP CONTRAST GRID) -->
+  <section class="section surface-charcoal principles-section" id="principles" data-section-id="our-approach" data-section-label="Principles">
     <div class="container">
-      <div class="principles-layout">
-        <div class="principles-intro reveal">
-          <span class="eyebrow">Approach &amp; Operating Principles</span>
-          <h2 class="display-lg" style="margin-top:12px;">Built for clarity and long-term use — not temporary demos.</h2>
-          <p class="lead" style="margin-top:14px;">Good data consulting should leave your organisation with systems your own people understand, verify and rely on long after launch.</p>
-          <div style="margin-top:24px;">
-            <a class="btn btn-secondary" href="#contact">Talk through your goals ${ARROW_UP_RIGHT}</a>
-          </div>
+      <div class="principles-header-bar reveal">
+        <div>
+          <span class="eyebrow">Operating Principles</span>
+          <h2 class="display-lg" style="margin-top:10px;">Practical engineering over unnecessary complexity.</h2>
         </div>
+        <a class="btn btn-secondary" href="#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
+      </div>
 
-        <div class="principles-list reveal">
-          ${SITE.principles
-            .map(
-              (p) => `
-          <div class="principle-row">
-            <span class="mono-index principle-num">${p.num}</span>
-            <div>
-              <h3>${p.title}</h3>
-              <p>${p.summary}</p>
-            </div>
-          </div>`
-            )
-            .join("")}
-        </div>
+      <div class="principles-grid-5 reveal">
+        ${SITE.principles
+          .map(
+            (p) => `
+        <div class="principle-tile">
+          <span class="mono-index principle-num">${p.num}</span>
+          <h3>${p.title}</h3>
+          <p>${p.summary}</p>
+        </div>`
+          )
+          .join("")}
       </div>
     </div>
   </section>
 
-  <!-- 08. WHO WE WORK WITH -->
-  <section class="section audiences-section" id="who-we-work-with" data-section-id="about-us" data-section-label="Who We Work With">
+  <!-- 08. WHO WE WORK WITH & WHY SUSHIL CONSULTING -->
+  <section class="section credibility-section" id="about-us" data-section-id="about-us" data-section-label="About Us">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header reveal" id="who-we-work-with">
         <div class="section-header-main">
-          <span class="eyebrow">Who We Work With</span>
-          <h2 class="display-lg">Tailored support from early scale-ups to specialised data teams.</h2>
-          <p class="lead">Where our capabilities apply best — described honestly as engagement profiles we support rather than claimed client case studies.</p>
+          <span class="eyebrow">Who We Help</span>
+          <h2 class="display-lg">Built for teams modernising data at practical scale.</h2>
         </div>
         <span class="tag tag--lavender">Target Fit · Honest Positioning</span>
       </div>
 
-      <div class="audience-ruled-table reveal">
+      <div class="audience-chips-grid reveal">
         ${SITE.audiences
           .map(
             (aud) => `
-        <div class="audience-row audience-row--${aud.tone}">
-          <div class="audience-name">
-            <span class="mono-index" style="color:var(--accent-violet);">${aud.num}</span>
-            <h3>${aud.group}</h3>
-          </div>
-          <div class="audience-detail">
-            <small>Typical Need</small>
-            <p>${aud.need}</p>
-          </div>
-          <div class="audience-detail">
-            <small>Where We Help</small>
-            <p>${aud.focus}</p>
-          </div>
-        </div>`
-          )
-          .join("")}
-      </div>
-    </div>
-  </section>
-
-  <!-- 09. WHY SUSHIL CONSULTING & FOUNDER DOSSIER -->
-  <section class="section credibility-section" id="about-us" data-section-id="about-us" data-section-label="About Us">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-header-main">
-          <span class="eyebrow">Why Sushil Consulting</span>
-          <h2 class="display-lg">Direct technical depth without agency overhead.</h2>
-          <p class="lead">You work directly with an experienced data practitioner who bridges pipeline engineering, analytics modelling and business governance.</p>
-        </div>
-      </div>
-
-      <div class="why-pillars-strip reveal">
-        ${SITE.whyUs
-          .map(
-            (item, i) => `
-        <div class="why-pillar">
-          <span class="mono-index" style="color:var(--accent-violet);">0${i + 1}</span>
-          <h3>${item.title}</h3>
-          <p>${item.detail}</p>
+        <div class="audience-tile audience-tile--${aud.tone}">
+          <span class="mono-index" style="color:var(--accent-violet);">${aud.num}</span>
+          <h3>${aud.group}</h3>
+          <p>${aud.focus}</p>
         </div>`
           )
           .join("")}
       </div>
 
-      <div class="founder-editorial-grid" style="margin-top:44px;">
+      <div class="founder-editorial-grid" style="margin-top:48px;">
         <aside class="founder-portrait-frame reveal">
           <div class="founder-monogram" aria-hidden="true">TT</div>
           <h3>${SITE.founder}</h3>
           <span class="mono-index">Founder · Data &amp; Analytics Practitioner</span>
           <ul class="founder-facts">
-            <li><span>Professional Experience</span><strong>3+ Years</strong></li>
-            <li><span>Prior Organisations</span><strong>ProcDNA · Deloitte · Sanofi</strong></li>
-            <li><span>Primary Markets</span><strong>US · UK · Europe</strong></li>
+            <li><span>Experience</span><strong>3+ Years</strong></li>
+            <li><span>Prior Roles</span><strong>ProcDNA · Deloitte · Sanofi</strong></li>
+            <li><span>Markets</span><strong>US · UK · Europe</strong></li>
           </ul>
-          <p style="margin:16px 0 0;font-size:12px;color:var(--ink-secondary);line-height:1.55;">Previous employment reflects Tarun Tiwari's individual professional background and is distinct from Sushil Consulting client engagements. No endorsement by prior employers is implied.</p>
+          <p style="margin:14px 0 0;font-size:12px;color:var(--ink-secondary);line-height:1.5;">Prior employment reflects individual background only; no endorsement by former employers is implied.</p>
         </aside>
 
         <div class="reveal">
-          <blockquote class="founder-philosophy">
-            "Data work succeeds when engineering reliability, thoughtful governance and commercial clarity sit together — not in separate silos."
+          <span class="eyebrow">Why Sushil Consulting</span>
+          <blockquote class="founder-philosophy" style="margin-top:10px;">
+            "Direct practitioner ownership from upstream pipelines through executive BI — built cleanly so your team can run it."
           </blockquote>
 
-          <div class="founder-ruled-list">
-            <div class="founder-ruled-row">
-              <strong>Data engineering &amp; ETL workflows</strong>
-              <span>Designing and maintaining ingestion, transformation, SQL/PySpark processing and automated data quality controls.</span>
-            </div>
-            <div class="founder-ruled-row">
-              <strong>Healthcare &amp; life sciences data</strong>
-              <span>Working within complex pharmaceutical and healthcare data environments requiring careful lineage and reconciliation.</span>
-            </div>
-            <div class="founder-ruled-row">
-              <strong>Enterprise data integrations</strong>
-              <span>Experience supporting Workday-related integrations, cloud data pipelines and structured operational workflows.</span>
-            </div>
-            <div class="founder-ruled-row">
-              <strong>Analytics &amp; reporting</strong>
-              <span>Translating operational data into KPI frameworks, reconciled reporting layers and decision-focused BI views.</span>
-            </div>
-            <div class="founder-ruled-row">
-              <strong>Data governance &amp; security</strong>
-              <span>Contributing to Visier security model reviews, role and group governance, access management and go-live readiness.</span>
-            </div>
-            <div class="founder-ruled-row">
-              <strong>Network analytics &amp; insights</strong>
-              <span>Applying network centrality and analytical modelling across healthcare professional relationships.</span>
-            </div>
+          <div class="why-grid-4">
+            ${SITE.whyUs
+              .map(
+                (w, idx) => `
+            <div class="why-compact-item">
+              <span class="mono-index" style="color:var(--accent-violet);">0${idx + 1}</span>
+              <strong>${w.title}</strong>
+              <p>${w.detail}</p>
+            </div>`
+              )
+              .join("")}
+          </div>
+
+          <div class="experience-tag-bar">
+            <span class="mono-index" style="color:var(--muted-grey);">DOMAIN BACKGROUND:</span>
+            <span class="tech-tool-badge">ETL &amp; Cloud Pipelines</span>
+            <span class="tech-tool-badge">Healthcare &amp; Life Sciences</span>
+            <span class="tech-tool-badge">Workday Integrations</span>
+            <span class="tech-tool-badge">Visier Security Governance</span>
+            <span class="tech-tool-badge">Network Analytics</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 10. FREQUENTLY ASKED QUESTIONS -->
+  <!-- 09. FREQUENTLY ASKED QUESTIONS -->
   <section class="section faq-section" id="faq" data-section-id="about-us" data-section-label="FAQ">
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
-          <span class="eyebrow">Frequently Asked Questions</span>
-          <h2 class="display-lg">Clear answers before you reach out.</h2>
-          <p class="lead">Straightforward answers on project scope, working with your stack, team collaboration and next steps.</p>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="display-lg">Common questions before reaching out.</h2>
         </div>
       </div>
 
@@ -733,30 +642,20 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           )
           .join("")}
       </div>
-
-      <div class="faq-bottom-cta reveal">
-        <span>Have a question specific to your environment or timeline?</span>
-        <a class="btn-inline" href="#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
-      </div>
     </div>
   </section>
 
-  <!-- 11. FINAL CONVERSION & PROJECT ENQUIRY -->
+  <!-- 10. FINAL CONVERSION & PROJECT ENQUIRY -->
   <section class="section invitation-section" id="contact" data-section-id="contact" data-section-label="Contact">
     <div class="container invitation-grid">
       <div class="reveal">
-        <span class="eyebrow">Next Step · Start a Conversation</span>
-        <h2 class="display-lg" style="margin-top:12px;">Let's discuss what your data <span class="serif-accent">needs next.</span></h2>
-        <p class="lead" style="margin-top:16px;">Whether you are stabilising an unreliable pipeline, consolidating Power BI or Tableau reporting, or assessing where applied ML fits your workflow, share a brief overview to begin.</p>
+        <span class="eyebrow">Start a Conversation</span>
+        <h2 class="display-lg" style="margin-top:12px;">Let's discuss your <span class="serif-accent">next step.</span></h2>
+        <p class="lead" style="margin-top:14px;">Share a short outline of your data bottleneck or reporting goal. No lengthy brief needed.</p>
 
         <div class="invitation-note">
-          <small>What Happens After Submitting</small>
-          <p>We validate required fields cleanly in your browser, compose a structured enquiry draft and open your default email application addressed to <strong>${SITE.email}</strong> so you retain full control before sending.</p>
-        </div>
-
-        <div class="invitation-note">
-          <small>Direct Email &amp; Coverage</small>
-          <p>Prefer writing directly? Email <a class="btn-inline" href="mailto:${SITE.email}">${SITE.email} ${ARROW_UP_RIGHT}</a> — working remotely across ${SITE.markets}.</p>
+          <small>Direct Email · ${SITE.markets}</small>
+          <p><a class="btn-inline" href="mailto:${SITE.email}">${SITE.email} ${ARROW_UP_RIGHT}</a></p>
         </div>
       </div>
 
@@ -766,16 +665,16 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
             <span class="mono-index" style="color:var(--accent-violet);">PROJECT BRIEF</span>
             <h3 class="display-md" style="margin-top:4px;">Discuss a project</h3>
           </div>
-          <span class="required-legend"><span aria-hidden="true">*</span> Required fields</span>
+          <span class="required-legend"><span aria-hidden="true">*</span> Required</span>
         </div>
 
         <div class="prompt-chips-wrap" aria-label="Quick topic starters">
-          <span class="prompt-chips-label">Need a starting point? Click a common goal to pre-fill:</span>
+          <span class="prompt-chips-label">Optional quick starters:</span>
           <div class="prompt-chips">
-            <button type="button" class="prompt-chip" data-project-prompt="We have failing or brittle data pipelines that need stabilising and automated validation checks." data-prompt-service="Data Engineering">Unstable pipelines</button>
-            <button type="button" class="prompt-chip" data-project-prompt="Our leadership and finance reports still depend on manual spreadsheet exports and need clean KPI dashboards." data-prompt-service="Business Intelligence & Analytics">Executive BI &amp; KPIs</button>
-            <button type="button" class="prompt-chip" data-project-prompt="We want to assess feasibility and data readiness for a practical predictive model or AI workflow." data-prompt-service="AI & Machine Learning">Applied AI / ML</button>
-            <button type="button" class="prompt-chip" data-project-prompt="We need a data architecture review and delivery roadmap before modernising our stack." data-prompt-service="Data Strategy & Consulting">Architecture review</button>
+            <button type="button" class="prompt-chip" data-project-prompt="We need to stabilise unreliable ETL/ELT pipelines and add automated quality checks." data-prompt-service="Data Engineering">Pipeline rescue</button>
+            <button type="button" class="prompt-chip" data-project-prompt="We want to replace manual spreadsheets with clean Power BI or Tableau executive KPIs." data-prompt-service="Business Intelligence & Analytics">BI &amp; KPIs</button>
+            <button type="button" class="prompt-chip" data-project-prompt="We want to assess feasibility for predictive modelling or practical AI workflow automation." data-prompt-service="AI & Machine Learning">Applied AI / ML</button>
+            <button type="button" class="prompt-chip" data-project-prompt="We need an architecture review or extra engineering capacity for an upcoming data initiative." data-prompt-service="Data Strategy & Consulting">Architecture / Co-delivery</button>
           </div>
         </div>
 
@@ -783,7 +682,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           <div class="form-row-2">
             <div class="form-field">
               <label for="enquiry-name">Full name <span class="req-star" aria-hidden="true">*</span></label>
-              <input id="enquiry-name" name="fullName" type="text" autocomplete="name" required aria-required="true" aria-describedby="enquiry-name-error" placeholder="Your full name">
+              <input id="enquiry-name" name="fullName" type="text" autocomplete="name" required aria-required="true" aria-describedby="enquiry-name-error" placeholder="Your name">
               <span class="field-error" id="enquiry-name-error" role="alert"></span>
             </div>
 
@@ -797,67 +696,49 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           <div class="form-row-2">
             <div class="form-field">
               <label for="enquiry-company">Company <span class="opt-label">(optional)</span></label>
-              <input id="enquiry-company" name="company" type="text" autocomplete="organization" placeholder="Organisation name">
+              <input id="enquiry-company" name="company" type="text" autocomplete="organization" placeholder="Organisation">
             </div>
 
             <div class="form-field">
-              <label for="enquiry-job-title">Job title <span class="opt-label">(optional)</span></label>
-              <input id="enquiry-job-title" name="jobTitle" type="text" autocomplete="organization-title" placeholder="Your role">
-            </div>
-          </div>
-
-          <div class="form-row-2">
-            <div class="form-field">
-              <label for="enquiry-service">Primary area of need <span class="req-star" aria-hidden="true">*</span></label>
+              <label for="enquiry-service">Area of need <span class="req-star" aria-hidden="true">*</span></label>
               <select id="enquiry-service" name="service" required aria-required="true" aria-describedby="enquiry-service-error">
-                <option value="">Select a capability or option</option>
+                <option value="">Select capability or option</option>
                 <option value="Data Engineering">Data Engineering</option>
                 <option value="Business Intelligence & Analytics">Business Intelligence &amp; Analytics</option>
                 <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
                 <option value="Data Strategy & Consulting">Data Strategy &amp; Consulting</option>
                 <option value="Assessment or Delivery Partnership">Assessment or Delivery Partnership</option>
-                <option value="Other enquiry">Other enquiry</option>
               </select>
               <span class="field-error" id="enquiry-service-error" role="alert"></span>
-            </div>
-
-            <div class="form-field">
-              <label for="enquiry-contact-method">Preferred follow-up <span class="opt-label">(optional)</span></label>
-              <select id="enquiry-contact-method" name="contactMethod">
-                <option value="">No preference</option>
-                <option value="Email">Email reply</option>
-                <option value="Video call">Exploratory video call</option>
-              </select>
             </div>
           </div>
 
           <div class="form-field">
-            <label for="enquiry-description">Describe your project or challenge <span class="req-star" aria-hidden="true">*</span></label>
-            <textarea id="enquiry-description" name="projectDescription" rows="4" required aria-required="true" aria-describedby="enquiry-description-hint enquiry-description-error" placeholder="Example: current data sources, reporting or pipeline bottlenecks, and what outcome you are aiming for."></textarea>
-            <span class="field-hint" id="enquiry-description-hint">Share your main systems and goal — no credentials or sensitive data needed.</span>
+            <label for="enquiry-description">Project overview <span class="req-star" aria-hidden="true">*</span></label>
+            <textarea id="enquiry-description" name="projectDescription" rows="3" required aria-required="true" aria-describedby="enquiry-description-hint enquiry-description-error" placeholder="Briefly describe your systems, bottleneck and goal."></textarea>
+            <span class="field-hint" id="enquiry-description-hint">Validates in-browser and opens a pre-filled email draft to ${SITE.email}.</span>
             <span class="field-error" id="enquiry-description-error" role="alert"></span>
           </div>
 
           <div class="checkbox-field">
             <input id="enquiry-consent" name="consent" type="checkbox" required aria-required="true" aria-describedby="enquiry-consent-error">
-            <label for="enquiry-consent">I understand these details will be used only to prepare and respond to my email enquiry. <span class="req-star" aria-hidden="true">*</span></label>
+            <label for="enquiry-consent">Use these details solely to respond to my enquiry via email. <span class="req-star" aria-hidden="true">*</span></label>
           </div>
           <span class="field-error" id="enquiry-consent-error" role="alert" style="display:block;margin:-10px 0 14px;"></span>
 
           <div class="form-submit-row">
-            <button type="submit" class="btn btn-primary" id="enquiry-submit-btn" data-magnetic>Discuss a project — Prepare Email ${ARROW_UP_RIGHT}</button>
+            <button type="submit" class="btn btn-primary" id="enquiry-submit-btn" data-magnetic>Prepare Email Brief ${ARROW_UP_RIGHT}</button>
             <span class="form-status-note" id="enquiry-form-status" role="status" aria-live="polite"></span>
           </div>
         </form>
 
         <div class="enquiry-handoff-box" id="enquiry-prepared" hidden aria-live="polite">
-          <span class="mono-index" style="color:var(--accent-mint);">READY FOR EMAIL SUBMISSION</span>
-          <h4 style="margin-top:6px;font-size:18px;">Review and send your prepared enquiry</h4>
-          <p style="margin:6px 0 0;font-size:14px;color:var(--ink-secondary);">Your default email client has been triggered with this structured brief addressed to <strong>${SITE.email}</strong>. Because this static website does not run a background mail server, your message is delivered when you press send in your email app — or copy the formatted text below to paste into webmail.</p>
+          <span class="mono-index" style="color:var(--accent-mint);">EMAIL DRAFT READY</span>
+          <p style="margin:6px 0 0;font-size:13px;color:var(--ink-secondary);">Send the draft opened in your email client, or copy the text below to paste into webmail.</p>
           <pre id="enquiry-prepared-text"></pre>
           <div class="btn-group">
             <a class="btn btn-primary" id="enquiry-mailto-link" href="mailto:${SITE.email}">Open Email Client Again ${ARROW_UP_RIGHT}</a>
-            <button type="button" class="btn btn-secondary" id="enquiry-copy-btn">Copy Brief Text</button>
+            <button type="button" class="btn btn-secondary" id="enquiry-copy-btn">Copy Text</button>
           </div>
           <p id="enquiry-copy-status" style="margin:10px 0 0;font-size:13px;color:var(--accent-violet);" role="status"></p>
         </div>
@@ -871,7 +752,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     "@type": "ProfessionalService",
     name: SITE.brand,
     description:
-      "Sushil Consulting provides data engineering, business intelligence, applied AI and data strategy consulting to help businesses turn fragmented data into dependable decisions.",
+      "Sushil Consulting helps growing businesses and data teams unify fragmented data, strengthen pipelines, deliver executive BI and build practical AI.",
     url: `${normalizedBase}/`,
     founder: {
       "@type": "Person",
@@ -882,9 +763,9 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
   const headExtra = `<script type="application/ld+json">${JSON.stringify(orgSchema)}</script>`;
 
   return renderSinglePage({
-    title: "Sushil Consulting | Data Engineering, Analytics & Practical AI Consulting",
+    title: "Sushil Consulting | Data Engineering, Analytics & Practical AI",
     description:
-      "Sushil Consulting helps businesses unify fragmented data, build dependable pipelines, deliver executive BI dashboards and apply practical AI.",
+      "Sushil Consulting helps businesses connect fragmented data, build reliable pipelines, deliver Power BI & Tableau dashboards and apply practical AI.",
     bodyContent,
     siteUrl,
     cssVersion: versions.cssVersion || "1",
@@ -941,7 +822,7 @@ export function build404Page() {
   <main class="card">
     <span class="eyebrow">404 · Page Not Found</span>
     <h1>Return to our <em>consulting homepage.</em></h1>
-    <p>Everything about Sushil Consulting — our capabilities, engagement process, technical stack, FAQs and contact — is available on the main website.</p>
+    <p>Everything about Sushil Consulting — our capabilities, process, technical stack, FAQs and contact — is available on the main website.</p>
     <a class="btn" id="home-link" href="./index.html">Explore Sushil Consulting ${ARROW_UP_RIGHT}</a>
   </main>
   <script>

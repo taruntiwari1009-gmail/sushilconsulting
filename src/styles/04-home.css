@@ -401,11 +401,17 @@
   border: 1px solid var(--border-subtle);
 }
 
-.problem-dimensions {
+.problem-dimensions-3 {
   margin-top: 16px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .problem-dimensions-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .problem-dim-card {
@@ -1107,152 +1113,190 @@
   }
 }
 
+/* COMPACT 5-STAGE STAGE DETAIL + ENGAGEMENT OPTIONS */
+.process-stage-compact {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.models-compact-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.model-compact-card {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-subtle);
+}
+
+.model-compact-card h3 {
+  margin-top: 6px;
+  font-size: 18px;
+}
+
+.model-compact-card p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .process-stage-compact,
+  .models-compact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --------------------------------------------------------------------------
-   SECTION 07 — OPERATING PRINCIPLES (CHARCOAL EDITORIAL BAND)
+   SECTION 07 — OPERATING PRINCIPLES (5-TILE CONTRAST BAND)
    -------------------------------------------------------------------------- */
 .principles-section {
   border-top: 1px solid rgba(250, 249, 246, 0.08);
 }
 
-.principles-layout {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
+.principles-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 32px;
 }
 
-.principles-list {
-  border-top: 1px solid rgba(250, 249, 246, 0.16);
+.principles-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
 }
 
-.principle-row {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 12px 18px;
-  padding: 22px 0;
-  border-bottom: 1px solid rgba(250, 249, 246, 0.14);
-  align-items: start;
+.principle-tile {
+  padding: 20px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(250, 249, 246, 0.05);
+  border: 1px solid rgba(250, 249, 246, 0.14);
 }
 
 .principle-num {
   color: var(--lavender);
-  padding-top: 3px;
 }
 
-.principle-row h3 {
-  font-size: 19px;
+.principle-tile h3 {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.28;
   color: var(--warm-ivory);
 }
 
-.principle-row p {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(250, 249, 246, 0.76);
+.principle-tile p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(250, 249, 246, 0.74);
 }
 
-@media (max-width: 920px) {
-  .principles-layout {
+@media (max-width: 1100px) {
+  .principles-grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .principles-grid-5 {
     grid-template-columns: 1fr;
   }
 }
 
 /* --------------------------------------------------------------------------
-   SECTION 08 — WHO WE WORK WITH (RULED AUDIENCE PROFILES)
+   SECTION 08 — COMPACT AUDIENCE TILES & WHY US / FOUNDER LAYOUT
    -------------------------------------------------------------------------- */
-.audiences-section {
-  background: var(--warm-ivory);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.audience-ruled-table {
-  border-top: 1px solid var(--border-strong);
-}
-
-.audience-row {
-  display: grid;
-  grid-template-columns: 0.95fr 1.1fr 1fr;
-  gap: 16px 28px;
-  padding: 24px 18px;
-  border-bottom: 1px solid var(--border-subtle);
-  border-left: 3px solid transparent;
-  align-items: start;
-  transition: background-color var(--t-fast), border-left-color var(--t-fast);
-}
-
-.audience-row:hover {
-  background: var(--surface-white);
-}
-
-.audience-row--mint:hover { border-left-color: var(--accent-mint); }
-.audience-row--blue:hover { border-left-color: var(--accent-blue); }
-.audience-row--lilac:hover { border-left-color: var(--accent-violet); }
-.audience-row--blush:hover { border-left-color: var(--accent-blush); }
-
-.audience-name h3 {
-  margin-top: 4px;
-  font-size: 19px;
-}
-
-.audience-detail small {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-violet);
-}
-
-.audience-detail p {
-  margin: 5px 0 0;
-  font-size: 14px;
-  line-height: 1.58;
-  color: var(--ink-secondary);
-}
-
-@media (max-width: 920px) {
-  .audience-row {
-    grid-template-columns: 1fr;
-    padding: 20px 14px;
-  }
-}
-
-/* WHY SUSHIL PILLARS */
-.why-pillars-strip {
+.audience-chips-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-  padding-bottom: 12px;
+  gap: 12px;
 }
 
-.why-pillar {
-  padding: 20px 18px;
+.audience-tile {
+  padding: 18px 16px;
   border-radius: var(--radius-md);
-  background: var(--warm-ivory);
   border: 1px solid var(--border-subtle);
+  background: var(--warm-ivory);
 }
 
-.why-pillar h3 {
+.audience-tile--mint { background: var(--surface-mint-tint); }
+.audience-tile--blue { background: var(--surface-blue-tint); }
+.audience-tile--lilac { background: var(--surface-lilac-tint); }
+.audience-tile--blush { background: var(--surface-blush-tint); }
+
+.audience-tile h3 {
   margin-top: 8px;
   font-size: 16px;
   line-height: 1.28;
 }
 
-.why-pillar p {
-  margin: 8px 0 0;
+.audience-tile p {
+  margin: 7px 0 0;
   font-size: 13px;
-  line-height: 1.58;
+  line-height: 1.52;
   color: var(--ink-secondary);
 }
 
-@media (max-width: 1120px) {
-  .why-pillars-strip {
+.why-grid-4 {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.why-compact-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--warm-ivory);
+  border: 1px solid var(--border-subtle);
+}
+
+.why-compact-item strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--deep-charcoal);
+}
+
+.why-compact-item p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.experience-tag-bar {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1100px) {
+  .audience-chips-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 620px) {
-  .why-pillars-strip {
+  .audience-chips-grid,
+  .why-grid-4 {
     grid-template-columns: 1fr;
   }
 }

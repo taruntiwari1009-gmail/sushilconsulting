@@ -270,45 +270,39 @@
     const problems = {
       fragmented: {
         header: "01 · FRAGMENTED DATA ACROSS SYSTEMS",
-        looks: "Sales pipelines sit in a CRM, invoices in accounting tools, operations in spreadsheets and product events in separate logs. Teams export CSVs and stitch IDs manually.",
-        matters: "Without shared identifiers and an integration layer, no single report reflects the whole business accurately.",
-        unresolved: "Reconciliation consumes increasing staff hours each month while leaders act on partial or conflicting snapshots.",
-        help: "We build structured ingestion and integration workflows that bring core operational systems into a consistent, governed foundation."
+        looks: "Teams export CSVs weekly and match IDs by hand across disconnected tools.",
+        matters: "No single view reflects the whole business reliably.",
+        help: "Automated ingestion and shared identifiers across your core systems."
       },
       manual: {
         header: "02 · MANUAL AND INEFFICIENT REPORTING",
-        looks: "Analysts and operations managers spend Monday mornings or month-end close running repetitive formulas and copying charts from spreadsheets into presentations.",
-        matters: "Qualified specialists get pulled away from analysis, and manual copy-paste steps introduce avoidable human error.",
-        unresolved: "Leadership reviews run behind schedule and teams lack capacity for forward-looking improvements.",
-        help: "We automate extraction, cleansing, modelling and scheduled BI refreshes so recurring reports update reliably without manual assembly."
+        looks: "Skilled staff copy spreadsheets, fix formats and rebuild recurring decks manually.",
+        matters: "High-value analysts stay stuck on repetitive plumbing with risk of human error.",
+        help: "End-to-end pipeline and BI refresh automation on clean warehouse tables."
       },
       unreliable: {
         header: "03 · UNRELIABLE DATA PIPELINES",
-        looks: "Scheduled jobs stall quietly overnight, duplicate rows appear in summary tables, or small upstream changes break downstream reporting without clear alerts.",
-        matters: "Once decision-makers discover wrong numbers in a report, confidence in the wider data platform drops rapidly.",
-        unresolved: "Engineering and finance teams stay stuck firefighting broken loads every week instead of delivering new capability.",
-        help: "We audit failure points, refactor transformations for idempotency and introduce automated schema, uniqueness and tie-out validation checks."
+        looks: "Jobs stall quietly, duplicate rows appear, or source updates break reports without alerts.",
+        matters: "Once leaders spot wrong numbers, trust in reporting drops fast.",
+        help: "Resilient ETL/ELT refactoring with automated schema and tie-out checks."
       },
       visibility: {
-        header: "04 · POOR VISIBILITY INTO BUSINESS PERFORMANCE",
-        looks: "Departments maintain conflicting KPI definitions and dozens of disconnected charts, making it hard to inspect margin drivers, retention or fulfilment delays.",
-        matters: "Reporting creates value only when stakeholders agree on definitions and can trace headline movements to root causes.",
-        unresolved: "Strategic and operational decisions default to guesswork or late hindsight instead of shared evidence.",
-        help: "We align metric rules with stakeholders first, then design clean dimensional models and focused executive dashboards."
+        header: "04 · POOR PERFORMANCE VISIBILITY",
+        looks: "Teams maintain conflicting KPI rules and crowded charts that hide root causes.",
+        matters: "Decisions default to guesswork rather than shared operational evidence.",
+        help: "Aligned KPI definitions backed by clean dimensional models and executive views."
       },
       operationalising: {
         header: "05 · DIFFICULTY OPERATIONALISING ANALYTICS",
-        looks: "Useful models and analytical scripts exist on individual machines, but never become reliable workflows integrated with BI tools or operational teams.",
-        matters: "Analysis that requires an analyst to re-run manually cannot scale across day-to-day commercial or operational decisions.",
-        unresolved: "Promising analytical work loses momentum after initial demos and fails to deliver sustained operational return.",
-        help: "We turn prototypes into modular, scheduled production workflows connected cleanly to warehouse tables and team dashboards."
+        looks: "Useful scripts live on local machines instead of scheduled business workflows.",
+        matters: "Ad-hoc work cannot scale into day-to-day commercial or operational decisions.",
+        help: "Productionise workflows cleanly into warehouse schedules and team BI."
       },
       ai: {
-        header: "06 · AI INITIATIVES THAT LACK PRACTICAL VALUE",
-        looks: "Teams explore machine learning or AI tools ahead of resolving duplicate records, inconsistent history or unclear workflow integration.",
-        matters: "Applied intelligence depends on trustworthy inputs, clear evaluation criteria and seamless placement inside real business processes.",
-        unresolved: "Organisations spend budget on disconnected proofs of concept that teams cannot validate, govern or adopt.",
-        help: "We ground applied AI and predictive modelling in clean data foundations, measurable evaluation and practical workflow automation."
+        header: "06 · AI INITIATIVES WITHOUT PRACTICAL VALUE",
+        looks: "Models are explored before fixing duplicate records or workflow integration.",
+        matters: "Applied AI only delivers when inputs are trustworthy and outputs fit daily work.",
+        help: "Ground predictive modelling and automation in validated data and clear evaluation."
       }
     };
 
@@ -320,7 +314,6 @@
     const headerEl = root.querySelector("[data-prob-header]");
     const looksEl = root.querySelector("[data-prob-looks]");
     const mattersEl = root.querySelector("[data-prob-matters]");
-    const unresEl = root.querySelector("[data-prob-unresolved]");
     const helpEl = root.querySelector("[data-prob-help]");
     const svgFrag = root.querySelector("[data-svg-fragmented]");
     const svgConn = root.querySelector("[data-svg-connected]");
@@ -339,7 +332,6 @@
       if (headerEl) headerEl.textContent = p.header;
       if (looksEl) looksEl.textContent = p.looks;
       if (mattersEl) mattersEl.textContent = p.matters;
-      if (unresEl) unresEl.textContent = p.unresolved;
       if (helpEl) helpEl.textContent = p.help;
     };
 
@@ -800,41 +792,36 @@
     const steps = {
       "01": {
         kicker: "STAGE 01 · UNDERSTAND",
-        title: "Learn about the business, its goals and existing operational challenges.",
-        details: "We start by understanding how your organisation operates today, which decisions lack clear evidence and what practical outcome matters most.",
-        activities: ["Initial discovery conversation with stakeholders", "Review of current reporting pain points", "Definition of clear business objectives and scope"],
-        output: "Shared understanding of priorities, constraints and what success looks like.",
+        title: "Clarify your business goals, key decisions and operational bottlenecks.",
+        activities: ["Stakeholder discovery call", "Current reporting review", "Clear scope definition"],
+        output: "Shared clarity on priorities and target outcomes.",
         fill: "8%"
       },
       "02": {
         kicker: "STAGE 02 · ASSESS",
-        title: "Examine current systems, data workflows, quality gaps and maturity.",
-        details: "We inspect source platforms, pipelines, manual spreadsheet steps, metric definitions and governance controls to diagnose root bottlenecks.",
-        activities: ["Pipeline, schema and reconciliation audit", "Assessment of manual workflows and risk areas", "Identification of quick wins and structural fixes"],
-        output: "Clear technical diagnosis and realistic improvement options.",
+        title: "Examine existing pipelines, spreadsheets, data quality and maturity.",
+        activities: ["Pipeline & schema audit", "Reconciliation gap check", "Bottleneck isolation"],
+        output: "Technical diagnosis with practical remediation options.",
         fill: "31%"
       },
       "03": {
         kicker: "STAGE 03 · DESIGN",
-        title: "Develop a practical technical architecture and transparent delivery approach.",
-        details: "We design a right-sized architecture tailored to your existing stack and team capability — agreeing milestones, deliverables and responsibilities upfront.",
-        activities: ["Target data model and pipeline design", "Tooling selection matched to actual scale", "Written scope, milestones and handover criteria"],
-        output: "Agreed technical blueprint and phased delivery roadmap.",
+        title: "Define a right-sized architecture and transparent delivery plan.",
+        activities: ["Target data model design", "Stack-fit tool selection", "Agreed milestones & deliverables"],
+        output: "Practical architecture blueprint before implementation starts.",
         fill: "54%"
       },
       "04": {
         kicker: "STAGE 04 · BUILD",
-        title: "Implement the agreed pipelines, analytics models or AI workflows in structured increments.",
-        details: "We build modular, documented code with automated data quality gates and reconcile outputs directly against business baselines with your team.",
-        activities: ["Modular pipeline, warehouse or ML implementation", "Automated validation and tie-out verification", "Power BI or Tableau semantic models and views"],
-        output: "Tested, production-ready solution running in your environment.",
+        title: "Deliver modular pipelines, models or BI views with validation gates.",
+        activities: ["SQL, Python or Spark builds", "Automated quality assertions", "Power BI / Tableau semantic layer"],
+        output: "Working, reconciled solution running in your environment.",
         fill: "77%"
       },
       "05": {
         kicker: "STAGE 05 · IMPROVE",
-        title: "Support reliability, clean team handover and iterative future development.",
-        details: "We deliver practical documentation and runbooks, walk your team through day-to-day maintenance and support ongoing optimisation as requirements evolve.",
-        activities: ["Runbook, lineage and maintenance documentation", "Knowledge transfer with internal teams", "Targeted optimisation and follow-on enhancements"],
+        title: "Document workflows, transfer ownership cleanly and support optimisation.",
+        activities: ["Operational runbooks", "Internal team walkthroughs", "Targeted performance tuning"],
         output: "Maintainable systems your team owns with confidence.",
         fill: "100%"
       }
@@ -1024,19 +1011,16 @@
 
       const fullName = form.elements.namedItem("fullName").value.trim();
       const workEmail = form.elements.namedItem("workEmail").value.trim();
-      const company = (form.elements.namedItem("company")?.value || "").trim() || "Not provided";
-      const jobTitle = (form.elements.namedItem("jobTitle")?.value || "").trim() || "Not provided";
+      if (company) { /* keep optional values safe */ }
+      const companyName = (form.elements.namedItem("company")?.value || "").trim() || "Not provided";
       const service = form.elements.namedItem("service").value;
-      const contactMethod = (form.elements.namedItem("contactMethod")?.value || "").trim() || "No preference";
       const description = form.elements.namedItem("projectDescription").value.trim();
 
       const bodyLines = [
         `Full Name: ${fullName}`,
         `Work Email: ${workEmail}`,
-        `Company: ${company}`,
-        `Job Title: ${jobTitle}`,
-        `Primary Area of Need: ${service}`,
-        `Preferred Follow-Up: ${contactMethod}`,
+        `Company: ${companyName}`,
+        `Area of Need: ${service}`,
         "Consent Confirmed: Yes (details provided to respond to this enquiry)",
         "",
         "Project Overview:",

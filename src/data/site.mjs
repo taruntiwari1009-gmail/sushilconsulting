@@ -331,57 +331,6 @@ export const SITE = {
     }
   ],
 
-  insights: [
-    {
-      title: "Why your business dashboard might be showing the wrong numbers.",
-      category: "Business Intelligence",
-      summary: "Most dashboard errors start long before the chart is built — in unvalidated joins, silent pipeline skips or mismatched metric definitions.",
-      body: "When two departments see different revenue or margin figures in the same week, the problem is rarely the visualisation tool itself. Common culprits include duplicate rows created by many-to-many joins, partial refreshes after an upstream API timeout, or different filters saved in separate spreadsheets. Fixing dashboard trust starts by tracing metrics back to a single modelled table and adding automated row-count and uniqueness checks before reports refresh."
-    },
-    {
-      title: "ETL vs ELT: What should your business actually choose?",
-      category: "Data Engineering",
-      summary: "Understanding when to transform data before loading versus transforming inside a cloud warehouse.",
-      body: "Traditional ETL transforms data on a separate processing server before loading it into a target database — useful when sensitive records must be masked before storage or when target compute is limited. Modern ELT loads raw data into cloud platforms such as Snowflake or Databricks first and runs modular SQL or PySpark transformations inside the warehouse. For most growing businesses using cloud warehouses, ELT simplifies maintenance and preserves raw auditability, while ETL remains valuable for strict pre-load filtering or legacy system integrations."
-    },
-    {
-      title: "Five signs your data pipeline needs attention.",
-      category: "Pipeline Reliability",
-      summary: "Early operational symptoms that show a data workflow is becoming fragile.",
-      body: "Five practical warning signs: (1) someone has to manually re-run jobs or patch CSVs every Monday morning; (2) downstream reports silently show stale dates after an upstream change; (3) row counts or financial totals drift without explanation; (4) only one person understands how the scripts fit together; and (5) adding a new data source requires editing fragile code across multiple files."
-    },
-    {
-      title: "Why data quality should be addressed before dashboard development.",
-      category: "Data Quality",
-      summary: "Polished visuals on top of inconsistent records only accelerate confusion.",
-      body: "Building executive dashboards before validating source data often backfires: stakeholders quickly spot missing records or duplicate customers and lose confidence in the project. Lightweight validation gates — checking for null keys, unexpected duplicates, date gaps and schema changes — take far less effort than rebuilding trust after launch."
-    },
-    {
-      title: "How small businesses can approach data automation.",
-      category: "Automation",
-      summary: "Practical first steps that avoid over-engineering.",
-      body: "Small and mid-sized businesses do not need an enterprise big-data platform on day one. Start by listing the three recurring reports or exports that consume the most manual hours each week, standardising their source inputs, and automating extraction and transformation with straightforward SQL, Python or cloud connectors before layering BI dashboards on top."
-    },
-    {
-      title: "What makes a good KPI framework?",
-      category: "Analytics",
-      summary: "Moving from dozens of vanity metrics to clear, decision-linked measures.",
-      body: "A practical KPI framework pairs every number with three things: an unambiguous calculation formula, an operational owner, and the decision it informs. Rather than crowding 30 charts onto one screen, organise metrics into a small executive summary supported by clear operational drill-downs."
-    },
-    {
-      title: "Snowflake vs Databricks: Understanding their different roles.",
-      category: "Cloud Platforms",
-      summary: "How two leading platforms differ in day-to-day data work.",
-      body: "Snowflake excels as a managed cloud data warehouse optimised for SQL analytics, business intelligence models and structured data sharing with minimal infrastructure tuning. Databricks is built around Apache Spark and Lakehouse architecture, making it especially strong for heavy Python/PySpark engineering, unstructured or streaming data, and machine learning workloads. Many organisations use either — or combine them — depending on whether their bottleneck is SQL reporting or large-scale engineering."
-    },
-    {
-      title: "Why disconnected business systems create reporting problems.",
-      category: "Data Architecture",
-      summary: "How isolated tools produce conflicting definitions across teams.",
-      body: "Every SaaS tool defines concepts like 'active customer', 'order date' or 'gross revenue' in its own way. When finance pulls from billing, sales pulls from CRM and operations pulls from fulfilment logs without a shared integration layer, each team gets a slightly different answer. Connecting those sources into one documented model reconciles the definitions once for everyone."
-    }
-  ],
-
   faqs: [
     {
       q: "What kind of businesses do you work with?",

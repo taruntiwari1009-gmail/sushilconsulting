@@ -1,153 +1,7 @@
-import { PUBLICATION } from "../config/publication.mjs";
 import { SITE } from "../data/site.mjs";
-import { escapeHtml } from "../lib/substack.mjs";
 import { ARROW_UP_RIGHT, renderSinglePage } from "../templates/layout.mjs";
 
-function renderDataBriefSection(feedData) {
-  const articles = Array.isArray(feedData?.articles) ? feedData.articles : [];
-  const hasPublished = articles.length > 0;
-  const pubUrl = feedData?.publicationUrl || PUBLICATION.publicationUrl;
-  const subscribeUrl = feedData?.subscribeUrl || PUBLICATION.subscribeUrl;
-
-  const featuredContent = hasPublished
-    ? (() => {
-        const lead = articles[0];
-        const metaParts = [lead.formattedDate, lead.readingMinutes ? `${lead.readingMinutes} min read` : ""].filter(Boolean);
-        return `
-        <article class="brief-featured">
-          <div class="brief-cover-frame">
-            ${
-              lead.coverImage
-                ? `<img src="${escapeHtml(lead.coverImage)}" alt="Cover image for ${escapeHtml(lead.title)}" loading="lazy">`
-                : `<div class="brief-cover-fallback"><span class="tag tag--lavender">${escapeHtml(lead.categoryLabel || "The Data Brief")}</span><strong>${escapeHtml(lead.title)}</strong><span class="mono-index" style="color:var(--accent-violet);">THE DATA BRIEF · FEATURED</span></div>`
-            }
-          </div>
-          <div>
-            <div class="brief-meta-line">
-              ${lead.categoryLabel ? `<span class="tag tag--lavender">${escapeHtml(lead.categoryLabel)}</span>` : ""}
-              ${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("<span>·</span>")}
-            </div>
-            <h3 class="display-md" style="margin-top:12px;">${escapeHtml(lead.title)}</h3>
-            <p style="margin-top:12px;color:var(--ink-secondary);">${escapeHtml(lead.excerpt)}</p>
-            <div class="brief-article-actions" style="margin-top:20px;">
-              <a class="btn btn-primary" href="${escapeHtml(lead.url)}" target="_blank" rel="noopener noreferrer">Read article on Substack ${ARROW_UP_RIGHT}</a>
-            </div>
-          </div>
-        </article>`;
-      })()
-    : (() => {
-        const firstTopic = PUBLICATION.plannedTopics[0];
-        return `
-        <article class="brief-featured">
-          <div class="brief-cover-frame">
-            <div class="brief-cover-fallback">
-              <span class="tag tag--lavender">Editorial Launch · Substack</span>
-              <strong>${escapeHtml(firstTopic.title)}</strong>
-              <span class="mono-index" style="color:var(--accent-violet);">FIRST ISSUE IN PREPARATION</span>
-            </div>
-          </div>
-          <div>
-            <div class="brief-meta-line">
-              <span class="tag tag--blue">${escapeHtml(firstTopic.categoryLabel)}</span>
-              <span>Upcoming on Substack</span>
-            </div>
-            <h3 class="display-md" style="margin-top:12px;">${escapeHtml(firstTopic.title)}</h3>
-            <p style="margin-top:10px;color:var(--ink-secondary);">${escapeHtml(firstTopic.summary)}</p>
-            <div class="btn-group" style="margin-top:20px;">
-              <a class="btn btn-primary" href="./the-data-brief/index.html">Explore all articles ${ARROW_UP_RIGHT}</a>
-              ${pubUrl ? `<a class="btn btn-secondary" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer">Visit Substack ${ARROW_UP_RIGHT}</a>` : ""}
-            </div>
-          </div>
-        </article>`;
-      })();
-
-  const recentRows = hasPublished
-    ? articles
-        .slice(1, 4)
-        .map((art) => {
-          const metaParts = [art.formattedDate, art.readingMinutes ? `${art.readingMinutes} min read` : ""].filter(Boolean);
-          return `
-          <article class="journal-row">
-            <div class="journal-row-meta">
-              <span style="color:var(--accent-violet);font-weight:600;">${escapeHtml(art.categoryLabel || "The Data Brief")}</span>
-              ${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}
-            </div>
-            <div class="journal-row-main">
-              <h3>${escapeHtml(art.title)}</h3>
-              <p>${escapeHtml(art.excerpt)}</p>
-            </div>
-            <div class="journal-row-media">
-              <a class="btn-inline" href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">Read article ${ARROW_UP_RIGHT}</a>
-            </div>
-          </article>`;
-        })
-        .join("")
-    : [PUBLICATION.plannedTopics[1], PUBLICATION.plannedTopics[7], PUBLICATION.plannedTopics[4]]
-        .map(
-          (topic) => `
-          <article class="journal-row">
-            <div class="journal-row-meta">
-              <span style="color:var(--accent-violet);font-weight:600;">${escapeHtml(topic.categoryLabel)}</span>
-              <span>Upcoming · Not yet published</span>
-            </div>
-            <div class="journal-row-main">
-              <h3>${escapeHtml(topic.title)}</h3>
-              <p>${escapeHtml(topic.summary)}</p>
-            </div>
-            <div class="journal-row-media">
-              <a class="btn-inline" href="./the-data-brief/index.html">View in edition ${ARROW_UP_RIGHT}</a>
-            </div>
-          </article>`
-        )
-        .join("");
-
-  return `
-  <!-- 08. THE DATA BRIEF BY SUSHIL CONSULTING -->
-  <section class="section insights-section" id="insights" data-section-id="insights" data-section-label="The Data Brief">
-    <div class="container">
-      <div class="brief-masthead reveal">
-        <div class="brief-masthead-copy">
-          <span class="eyebrow">${escapeHtml(PUBLICATION.name)}</span>
-          <h2 class="display-lg">${escapeHtml(PUBLICATION.headline)}</h2>
-          <p class="lead">${escapeHtml(PUBLICATION.supportingText)}</p>
-        </div>
-
-        <div class="brief-intro-box">
-          <p>${escapeHtml(PUBLICATION.introText)}</p>
-          <div class="brief-masthead-actions">
-            <a class="btn btn-primary" href="./the-data-brief/index.html" data-magnetic>Explore all articles ${ARROW_UP_RIGHT}</a>
-            ${pubUrl ? `<a class="btn btn-secondary" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer">Substack ${ARROW_UP_RIGHT}</a>` : ""}
-          </div>
-        </div>
-      </div>
-
-      ${featuredContent}
-
-      <div class="journal-ruled-list reveal" style="margin-top:28px;">
-        ${recentRows}
-      </div>
-
-      <!-- Newsletter Subscription Invitation (Substack Direct Handoff) -->
-      <div class="brief-subscribe-box reveal">
-        <div>
-          <span class="eyebrow">Newsletter · Substack</span>
-          <h3 class="display-md" style="margin-top:8px;">${escapeHtml(PUBLICATION.subscriptionTitle)}</h3>
-          <p style="margin:10px 0 0;color:var(--ink-secondary);max-width:520px;">${escapeHtml(PUBLICATION.subscriptionCopy)}</p>
-        </div>
-        <div class="brief-subscribe-actions">
-          ${
-            subscribeUrl
-              ? `<a class="btn btn-primary" href="${escapeHtml(subscribeUrl)}" target="_blank" rel="noopener noreferrer" data-magnetic>Subscribe on Substack ${ARROW_UP_RIGHT}</a>
-                 <span style="font-size:12px;color:var(--ink-secondary);">Managed directly via Substack · ${escapeHtml(PUBLICATION.name)}.</span>`
-              : `<span class="tag tag--lavender">Substack subscription link pending</span>`
-          }
-        </div>
-      </div>
-    </div>
-  </section>`;
-}
-
-export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}, feedData = null) {
+export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
   const firstProblem = SITE.problems[0];
   const firstService = SITE.services[0];
   const firstTech = SITE.techGroups[0];
@@ -797,8 +651,6 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}, feedData = 
     </div>
   </section>
 
-  ${renderDataBriefSection(feedData)}
-
   <section class="section faq-section" id="faq" data-section-id="faq" data-section-label="FAQ">
     <div class="container">
       <div class="section-header reveal">
@@ -933,18 +785,21 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}, feedData = 
   </section>
   `;
 
-  const pubSchema = {
+  const normalizedBase = siteUrl.replace(/\/+$/, "");
+  const orgSchema = {
     "@context": "https://schema.org",
-    "@type": "Blog",
-    name: PUBLICATION.name,
-    description: PUBLICATION.purpose,
-    publisher: {
-      "@type": "Organization",
-      name: SITE.brand
+    "@type": "ProfessionalService",
+    name: SITE.brand,
+    description:
+      "Sushil Consulting helps businesses connect their data, strengthen their pipelines and turn complex information into reliable business intelligence.",
+    url: `${normalizedBase}/`,
+    founder: {
+      "@type": "Person",
+      name: SITE.founder
     },
-    ...(feedData?.publicationUrl ? { url: feedData.publicationUrl } : {})
+    email: SITE.email
   };
-  const headExtra = `<script type="application/ld+json">${JSON.stringify(pubSchema)}</script>`;
+  const headExtra = `<script type="application/ld+json">${JSON.stringify(orgSchema)}</script>`;
 
   return renderSinglePage({
     title: "Sushil Consulting | Make Your Data Work Harder",

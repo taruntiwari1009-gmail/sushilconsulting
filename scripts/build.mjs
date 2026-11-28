@@ -3,9 +3,7 @@ import { access, cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/pro
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../src/data/site.mjs";
-import { loadDataBriefFeed } from "../src/lib/substack.mjs";
 import { build404Page, buildHomePage } from "../src/pages/home.mjs";
-import { buildPublicationPage } from "../src/pages/publication.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -28,7 +26,6 @@ async function buildAssets() {
 
   await mkdir(path.join(ROOT, "assets", "css"), { recursive: true });
   await mkdir(path.join(ROOT, "assets", "js"), { recursive: true });
-  await mkdir(path.join(ROOT, "assets", "data"), { recursive: true });
 
   await writeFile(path.join(ROOT, "assets", "css", "main.css"), cssBundle, "utf8");
   await writeFile(path.join(ROOT, "assets", "js", "main.js"), jsSource, "utf8");
@@ -39,28 +36,9 @@ async function buildAssets() {
   };
 }
 
-async function buildSite(versions, feedData) {
-  await writeFile(
-    path.join(ROOT, "assets", "data", "data-brief.json"),
-    JSON.stringify(
-      {
-        status: feedData.status,
-        statusMessage: feedData.statusMessage,
-        publicationUrl: feedData.publicationUrl,
-        rssUrl: feedData.rssUrl,
-        subscribeUrl: feedData.subscribeUrl,
-        articleCount: feedData.articles.length,
-        articles: feedData.articles
-      },
-      null,
-      2
-    ),
-    "utf8"
-  );
-
+async function buildSite(versions) {
   const routes = [
-    { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions, feedData) },
-    { out: "the-data-brief/index.html", html: buildPublicationPage(RESOLVED_SITE_URL, versions, feedData) },
+    { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions) },
     { out: "404.html", html: build404Page() }
   ];
 
@@ -96,7 +74,7 @@ async function buildSite(versions, feedData) {
     }
   }
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n  <url>\n    <loc>${RESOLVED_SITE_URL}/the-data-brief/</loc>\n  </url>\n  <url>\n    <loc>${RESOLVED_SITE_URL}/insights/green-pipeline-trusted-data/</loc>\n  </url>\n</urlset>\n`;
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n</urlset>\n`;
   await writeFile(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
   await writeFile(
     path.join(ROOT, "robots.txt"),
@@ -108,13 +86,11 @@ async function buildSite(versions, feedData) {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(path.join(ROOT, "index.html"), path.join(DIST, "index.html"));
-  await cp(path.join(ROOT, "the-data-brief"), path.join(DIST, "the-data-brief"), { recursive: true });
   await cp(path.join(ROOT, "404.html"), path.join(DIST, "404.html"));
   await cp(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
   await cp(path.join(ROOT, "sitemap.xml"), path.join(DIST, "sitemap.xml"));
   await cp(path.join(ROOT, "_headers"), path.join(DIST, "_headers"));
   await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
-  await cp(path.join(ROOT, "insights"), path.join(DIST, "insights"), { recursive: true });
 
   // Verify every local relative asset/page reference resolves inside dist/
   for (const route of routes) {
@@ -135,10 +111,9 @@ async function buildSite(versions, feedData) {
   }
 
   console.log(
-    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, Data Brief status=${feedData.status}, articles=${feedData.articles.length}).`
+    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}).`
   );
 }
 
 const versions = await buildAssets();
-const feedData = await loadDataBriefFeed();
-await buildSite(versions, feedData);
+await buildSite(versions);

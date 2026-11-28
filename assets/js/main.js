@@ -881,54 +881,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. The Data Brief Category Filtering, Accordions & Functional Mailto Form
+     8. FAQ Accordions & Functional Mailto Form
      ------------------------------------------------------------------------ */
-  function initDataBrief() {
-    const root = document.querySelector("[data-brief-section]");
-    if (!root) return;
-
-    const filterBtns = root.querySelectorAll("[data-brief-filter]");
-    const catCards = root.querySelectorAll("[data-brief-cat-card]");
-    const items = root.querySelectorAll("[data-brief-item]");
-    const emptyBox = root.querySelector("[data-brief-empty]");
-    const resetBtn = root.querySelector("[data-brief-reset]");
-    const countEl = root.querySelector("[data-brief-count]");
-
-    const applyFilter = (category) => {
-      let visibleCount = 0;
-      filterBtns.forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.briefFilter === category));
-      });
-      catCards.forEach((card) => {
-        card.setAttribute("aria-pressed", String(card.dataset.briefCatCard === category));
-      });
-      items.forEach((item) => {
-        const match = category === "all" || item.dataset.briefCategory === category;
-        item.classList.toggle("is-hidden", !match);
-        if (match) visibleCount += 1;
-      });
-      if (emptyBox) emptyBox.hidden = visibleCount > 0;
-      if (countEl) {
-        countEl.textContent =
-          category === "all"
-            ? `Showing all ${visibleCount} ${visibleCount === 1 ? "item" : "items"}`
-            : `Showing ${visibleCount} matching ${visibleCount === 1 ? "item" : "items"}`;
-      }
-    };
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyFilter(btn.dataset.briefFilter));
-    });
-    catCards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const key = card.dataset.briefCatCard;
-        const alreadyActive = card.getAttribute("aria-pressed") === "true";
-        applyFilter(alreadyActive ? "all" : key);
-      });
-    });
-    resetBtn?.addEventListener("click", () => applyFilter("all"));
-  }
-
   function initAccordions() {
     document.querySelectorAll("[data-accordion-trigger]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1078,7 +1032,6 @@
     initStudioDashboard();
     initTechExplorer();
     initProcessThread();
-    initDataBrief();
     initAccordions();
     initContactForm();
   });

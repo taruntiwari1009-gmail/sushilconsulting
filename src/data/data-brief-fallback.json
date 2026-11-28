@@ -1,4 +1,0 @@
-{
-  "_note": "Explicit fallback article store when Substack RSS is unavailable during static build. Leave articles empty until real articles are published on Substack.",
-  "articles": []
-}

@@ -1,7 +1,7 @@
 import { SITE } from "../data/site.mjs";
 import { ARROW_UP_RIGHT, renderSinglePage } from "../templates/layout.mjs";
 
-export function buildHomePage(siteUrl = SITE.baseUrl) {
+export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
   const firstProblem = SITE.problems[0];
   const firstService = SITE.services[0];
   const firstTech = SITE.techGroups[0];
@@ -824,7 +824,9 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     description:
       "Sushil Consulting helps businesses connect their data, strengthen their pipelines and turn complex information into reliable business intelligence.",
     bodyContent,
-    siteUrl
+    siteUrl,
+    cssVersion: versions.cssVersion || "1",
+    jsVersion: versions.jsVersion || "1"
   });
 }
 

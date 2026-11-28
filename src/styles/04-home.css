@@ -130,7 +130,7 @@
 }
 
 .eco-wire {
-  stroke: rgba(41, 41, 54, 0.18);
+  stroke: rgba(41, 41, 54, 0.24);
   stroke-width: 1.8;
   fill: none;
   transition: stroke 220ms var(--ease-out), stroke-width 220ms var(--ease-out), opacity 220ms var(--ease-out);
@@ -141,14 +141,14 @@
   stroke-width: 2;
   stroke-dasharray: 5 7;
   fill: none;
-  opacity: 0.45;
+  opacity: 0.55;
   animation: streamFlow 14s linear infinite;
   transition: opacity 220ms var(--ease-out), stroke 220ms var(--ease-out), stroke-width 220ms var(--ease-out);
 }
 
 .eco-wire.is-lit {
   stroke: var(--accent-violet);
-  stroke-width: 2.5;
+  stroke-width: 2.6;
 }
 
 .eco-wire-flow.is-lit {
@@ -158,7 +158,7 @@
 
 .eco-wire.is-dim,
 .eco-wire-flow.is-dim {
-  opacity: 0.18;
+  opacity: 0.42;
 }
 
 .eco-svg-node {

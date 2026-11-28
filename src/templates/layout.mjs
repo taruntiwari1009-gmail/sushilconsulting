@@ -2,7 +2,14 @@ import { SITE } from "../data/site.mjs";
 
 export const ARROW_UP_RIGHT = `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-export function renderSinglePage({ title, description, bodyContent, siteUrl = SITE.baseUrl }) {
+export function renderSinglePage({
+  title,
+  description,
+  bodyContent,
+  siteUrl = SITE.baseUrl,
+  cssVersion = "1",
+  jsVersion = "1"
+}) {
   const normalizedBase = siteUrl.replace(/\/+$/, "");
   return `<!doctype html>
 <html lang="en">
@@ -22,7 +29,7 @@ export function renderSinglePage({ title, description, bodyContent, siteUrl = SI
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/main.css">
+  <link rel="stylesheet" href="./assets/css/main.css?v=${cssVersion}">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -131,7 +138,7 @@ export function renderSinglePage({ title, description, bodyContent, siteUrl = SI
     </div>
   </footer>
 
-  <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/main.js?v=${jsVersion}" defer></script>
 </body>
 </html>
 `;

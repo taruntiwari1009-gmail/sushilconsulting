@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +10,10 @@ const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const RESOLVED_SITE_URL = (process.env.SITE_URL || process.env.CF_PAGES_URL || SITE.baseUrl).replace(/\/+$/, "");
 
+function shortHash(text) {
+  return createHash("sha256").update(text).digest("hex").slice(0, 8);
+}
+
 async function buildAssets() {
   const stylesDir = path.join(ROOT, "src", "styles");
   const cssFiles = (await readdir(stylesDir)).filter((f) => f.endsWith(".css")).sort();
@@ -16,17 +21,24 @@ async function buildAssets() {
     cssFiles.map((f) => readFile(path.join(stylesDir, f), "utf8"))
   );
 
+  const cssBundle = cssParts.join("\n");
+  const jsSource = await readFile(path.join(ROOT, "src", "scripts", "main.js"), "utf8");
+
   await mkdir(path.join(ROOT, "assets", "css"), { recursive: true });
   await mkdir(path.join(ROOT, "assets", "js"), { recursive: true });
 
-  await writeFile(path.join(ROOT, "assets", "css", "main.css"), cssParts.join("\n"), "utf8");
-  const jsSource = await readFile(path.join(ROOT, "src", "scripts", "main.js"), "utf8");
+  await writeFile(path.join(ROOT, "assets", "css", "main.css"), cssBundle, "utf8");
   await writeFile(path.join(ROOT, "assets", "js", "main.js"), jsSource, "utf8");
+
+  return {
+    cssVersion: shortHash(cssBundle),
+    jsVersion: shortHash(jsSource)
+  };
 }
 
-async function buildSite() {
+async function buildSite(versions) {
   const routes = [
-    { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL) },
+    { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions) },
     { out: "404.html", html: build404Page() }
   ];
 
@@ -78,8 +90,8 @@ async function buildSite() {
   await cp(path.join(ROOT, "_headers"), path.join(DIST, "_headers"));
   await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
 
-  console.log(`Built and verified production assets in root and dist/ (canonical: ${RESOLVED_SITE_URL}/).`);
+  console.log(`Built and verified production assets in root and dist/ (css v=${versions.cssVersion}, js v=${versions.jsVersion}, canonical: ${RESOLVED_SITE_URL}/).`);
 }
 
-await buildAssets();
-await buildSite();
+const versions = await buildAssets();
+await buildSite(versions);

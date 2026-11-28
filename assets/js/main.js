@@ -1,5 +1,5 @@
 /**
- * Sushil Consulting — Creative Experience & Interactive Studio Controllers
+ * Sushil Consulting — Interactive Experience & Conversion Controllers
  * Frontend-only: zero backend APIs, zero browser persistence, full keyboard & reduced-motion support.
  */
 
@@ -13,7 +13,7 @@
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Sticky Orientation, Reading Progress & Mobile Sheet
+     1. Sticky Orientation, Reading Progress & Accessible Mobile Menu
      ------------------------------------------------------------------------ */
   function initScrollOrientation() {
     const header = document.getElementById("site-header");
@@ -51,7 +51,7 @@
             if (entry.isIntersecting) setActive(entry.target);
           });
         },
-        { rootMargin: "-32% 0px -52% 0px", threshold: 0 }
+        { rootMargin: "-28% 0px -54% 0px", threshold: 0 }
       );
 
       sections.forEach((sec) => observer.observe(sec));
@@ -61,6 +61,7 @@
     const mobileSheet = document.getElementById("mobile-nav-sheet");
     if (menuToggle && mobileSheet) {
       const setSheet = (open) => {
+        mobileSheet.hidden = !open;
         mobileSheet.classList.toggle("is-open", open);
         menuToggle.setAttribute("aria-expanded", String(open));
         const iconOpen = menuToggle.querySelector("[data-icon-open]");
@@ -76,6 +77,15 @@
       });
       mobileSheet.querySelectorAll("a").forEach((a) => {
         a.addEventListener("click", () => setSheet(false));
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          mobileSheet.classList.contains("is-open") &&
+          !mobileSheet.contains(e.target) &&
+          !menuToggle.contains(e.target)
+        ) {
+          setSheet(false);
+        }
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && mobileSheet.classList.contains("is-open")) {
@@ -129,7 +139,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Living Hero Ecosystem (Direct SVG Node Hover/Tap + Wire Illumination)
+     3. Living Hero Architecture Graph
      ------------------------------------------------------------------------ */
   function initHeroEcosystem() {
     const shell = document.querySelector("[data-hero-shell]");
@@ -146,7 +156,7 @@
       crm: {
         label: "SOURCE 02 · CRM & FINANCE",
         title: "Unify customer and billing definitions",
-        desc: "Account hierarchies, invoices and renewals align cleanly so sales and finance look at identical figures.",
+        desc: "Account hierarchies, invoices and renewals align cleanly so sales and finance work from identical figures.",
         bars: ["92%", "96%", "91%"],
         wires: ["crm-pipeline", "pipeline-warehouse", "pipeline-analytics"]
       },
@@ -159,22 +169,22 @@
       },
       pipeline: {
         label: "CORE · TRANSFORM + QUALITY GATES",
-        title: "Catch anomalies before they reach reporting",
-        desc: "SQL and PySpark jobs enforce schema contracts, deduplication and row-count checks automatically.",
+        title: "Catch anomalies before they reach BI or ML models",
+        desc: "SQL, Python and Spark workflows enforce schema contracts, deduplication and tie-out checks automatically.",
         bars: ["96%", "99%", "95%"],
         wires: ["operations-pipeline", "crm-pipeline", "apps-pipeline", "pipeline-warehouse", "pipeline-analytics"]
       },
       warehouse: {
-        label: "FOUNDATION · STRUCTURED LAYER",
+        label: "FOUNDATION · WAREHOUSE & LAKEHOUSE",
         title: "Governed cloud tables ready for every team",
-        desc: "Dimensional models organise raw extracts into documented, reusable business entities.",
+        desc: "Dimensional models in Snowflake, Databricks, AWS or Azure organise raw data into reusable entities.",
         bars: ["94%", "98%", "96%"],
         wires: ["pipeline-warehouse", "warehouse-analytics"]
       },
       analytics: {
-        label: "DECISION LAYER · ACTIONABLE BI",
+        label: "DECISION LAYER · BI & APPLIED AI",
         title: "Turn structured data into confident decisions",
-        desc: "Power BI and Tableau views update on schedule with consistent KPI definitions across leadership.",
+        desc: "Power BI, Tableau and practical ML workflows run on curated, trusted data across leadership and operations.",
         bars: ["95%", "97%", "99%"],
         wires: ["pipeline-analytics", "warehouse-analytics"]
       }
@@ -240,7 +250,7 @@
         const rect = shell.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        shell.style.transform = `perspective(1200px) rotateY(${(x * 2.6).toFixed(2)}deg) rotateX(${(-y * 2.2).toFixed(2)}deg)`;
+        shell.style.transform = `perspective(1200px) rotateY(${(x * 2.4).toFixed(2)}deg) rotateX(${(-y * 2).toFixed(2)}deg)`;
       });
       shell.addEventListener("mouseleave", () => {
         shell.style.transform = "";
@@ -251,51 +261,58 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Sticky Problem-to-Solution Storytelling
+     4. Sticky Problem-to-Solution Storytelling (6 Client Challenges)
      ------------------------------------------------------------------------ */
   function initProblemExplorer() {
     const root = document.querySelector("[data-problem-story]");
     if (!root) return;
 
     const problems = {
-      disconnected: {
-        header: "01 · DISCONNECTED DATA SYSTEMS",
-        looks: "Sales data sits in a CRM, billing lives in accounting software, operations run in spreadsheets, and customer activity sits in another tool. Teams export CSVs and match IDs by hand.",
-        matters: "When systems do not share a common structure, every report requires manual assembly and no single view reflects the whole business.",
-        unresolved: "Time lost to reconciliation grows as transaction volume rises, and leaders make decisions from partial or out-of-date snapshots.",
-        help: "We design reliable ingestion and integration workflows that bring key operational systems into one structured, consistent data foundation."
-      },
-      unreliable: {
-        header: "02 · UNRELIABLE DATA PIPELINES",
-        looks: "Scheduled jobs fail quietly overnight, duplicate rows creep into summary tables, or minor changes in a source system break downstream spreadsheets without warning.",
-        matters: "Once business leaders spot incorrect figures in a weekly report, confidence in the entire analytics setup drops quickly.",
-        unresolved: "Technical and finance teams end up firefighting broken loads every week instead of improving operations or answering strategic questions.",
-        help: "We diagnose bottlenecks, refactor brittle transformations and add automated data quality and schema checks so issues are caught early."
-      },
-      visibility: {
-        header: "03 · LIMITED VISIBILITY",
-        looks: "Teams receive dense tables or dozens of disconnected charts each month, yet still cannot answer basic questions about margin by segment, fulfilment delays or retention.",
-        matters: "Reporting is only valuable when it clarifies what changed, why it changed and where attention is needed.",
-        unresolved: "Decisions rely on gut feel or late hindsight rather than timely, shared operational evidence.",
-        help: "We align KPI definitions with decision-makers first, then build structured data models and clear dashboards focused on actionable measures."
-      },
-      complexity: {
-        header: "04 · GROWING DATA COMPLEXITY",
-        looks: "Early scripts and one-off spreadsheets worked when the company was smaller, but new products, regions or enterprise tools have turned the setup into a maze only one person understands.",
-        matters: "Undocumented, tightly coupled workflows slow down new initiatives and create operational risk around data access and security.",
-        unresolved: "Every new reporting request takes longer to deliver, and onboarding new team members or tools becomes fragile.",
-        help: "We introduce modular cloud data architecture, clear naming conventions, role-based access practices and clean documentation."
+      fragmented: {
+        header: "01 · FRAGMENTED DATA ACROSS SYSTEMS",
+        looks: "Sales pipelines sit in a CRM, invoices in accounting tools, operations in spreadsheets and product events in separate logs. Teams export CSVs and stitch IDs manually.",
+        matters: "Without shared identifiers and an integration layer, no single report reflects the whole business accurately.",
+        unresolved: "Reconciliation consumes increasing staff hours each month while leaders act on partial or conflicting snapshots.",
+        help: "We build structured ingestion and integration workflows that bring core operational systems into a consistent, governed foundation."
       },
       manual: {
-        header: "05 · MANUAL REPORTING PROCESSES",
-        looks: "Skilled analysts or operations managers spend Monday mornings or month-end copying files, fixing date formats, running VLOOKUPs and pasting charts into slide decks.",
-        matters: "Skilled people get stuck doing repetitive data plumbing, and manual formatting introduces avoidable human error.",
-        unresolved: "Reporting bottlenecks delay leadership reviews and prevent teams from exploring higher-value improvements.",
-        help: "We automate extraction, cleansing, transformation and dashboard refresh schedules so recurring reports run reliably without manual assembly."
+        header: "02 · MANUAL AND INEFFICIENT REPORTING",
+        looks: "Analysts and operations managers spend Monday mornings or month-end close running repetitive formulas and copying charts from spreadsheets into presentations.",
+        matters: "Qualified specialists get pulled away from analysis, and manual copy-paste steps introduce avoidable human error.",
+        unresolved: "Leadership reviews run behind schedule and teams lack capacity for forward-looking improvements.",
+        help: "We automate extraction, cleansing, modelling and scheduled BI refreshes so recurring reports update reliably without manual assembly."
+      },
+      unreliable: {
+        header: "03 · UNRELIABLE DATA PIPELINES",
+        looks: "Scheduled jobs stall quietly overnight, duplicate rows appear in summary tables, or small upstream changes break downstream reporting without clear alerts.",
+        matters: "Once decision-makers discover wrong numbers in a report, confidence in the wider data platform drops rapidly.",
+        unresolved: "Engineering and finance teams stay stuck firefighting broken loads every week instead of delivering new capability.",
+        help: "We audit failure points, refactor transformations for idempotency and introduce automated schema, uniqueness and tie-out validation checks."
+      },
+      visibility: {
+        header: "04 · POOR VISIBILITY INTO BUSINESS PERFORMANCE",
+        looks: "Departments maintain conflicting KPI definitions and dozens of disconnected charts, making it hard to inspect margin drivers, retention or fulfilment delays.",
+        matters: "Reporting creates value only when stakeholders agree on definitions and can trace headline movements to root causes.",
+        unresolved: "Strategic and operational decisions default to guesswork or late hindsight instead of shared evidence.",
+        help: "We align metric rules with stakeholders first, then design clean dimensional models and focused executive dashboards."
+      },
+      operationalising: {
+        header: "05 · DIFFICULTY OPERATIONALISING ANALYTICS",
+        looks: "Useful models and analytical scripts exist on individual machines, but never become reliable workflows integrated with BI tools or operational teams.",
+        matters: "Analysis that requires an analyst to re-run manually cannot scale across day-to-day commercial or operational decisions.",
+        unresolved: "Promising analytical work loses momentum after initial demos and fails to deliver sustained operational return.",
+        help: "We turn prototypes into modular, scheduled production workflows connected cleanly to warehouse tables and team dashboards."
+      },
+      ai: {
+        header: "06 · AI INITIATIVES THAT LACK PRACTICAL VALUE",
+        looks: "Teams explore machine learning or AI tools ahead of resolving duplicate records, inconsistent history or unclear workflow integration.",
+        matters: "Applied intelligence depends on trustworthy inputs, clear evaluation criteria and seamless placement inside real business processes.",
+        unresolved: "Organisations spend budget on disconnected proofs of concept that teams cannot validate, govern or adopt.",
+        help: "We ground applied AI and predictive modelling in clean data foundations, measurable evaluation and practical workflow automation."
       }
     };
 
-    let activeKey = "disconnected";
+    let activeKey = "fragmented";
     let activeView = "fragmented";
 
     const btns = root.querySelectorAll("[data-challenge]");
@@ -331,7 +348,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Interactive Product-Style Service Explorer
+     5. Interactive Capabilities Studio (4 Practice Areas)
      ------------------------------------------------------------------------ */
   function initServiceStudio() {
     const root = document.querySelector("[data-service-studio]");
@@ -339,79 +356,92 @@
 
     const services = [
       {
-        title: "Data Pipeline Rescue",
-        formValue: "Data Pipeline Rescue",
+        title: "Data Engineering",
+        formValue: "Data Engineering",
         tone: "mint",
-        org: "Organisations where scheduled loads break, numbers fail to reconcile across platforms, or analysts spend hours patching CSVs by hand.",
-        problem: "Broken scheduled jobs, silent schema drift, duplicate records and point-to-point scripts that only one person knows how to restart.",
-        solution: "We trace end-to-end lineage, isolate failure bottlenecks, refactor transformations for idempotency and introduce automated validation gates.",
-        visual: ["Audit & Trace", "Failure points isolated", "Refactor & Validate", "Schema + tie-out gates", "Automated Run", "Monitored & documented"],
+        org: "Organisations dealing with broken scheduled jobs, disconnected operational systems, spreadsheet bottlenecks or growing data complexity.",
+        problem: "Manual CSV exports, silent schema drift, brittle point-to-point scripts and tables that fail to reconcile across platforms.",
+        solution: "Modular SQL, Python and Spark/PySpark pipelines backed by automated validation gates, clear lineage and maintainable warehouse architecture.",
+        visual: ["Ingest & Connect", "APIs, ERP & databases", "Transform & Check", "SQL / Spark + QA gates", "Warehouse Ready", "Scheduled & governed"],
         activities: [
-          "ETL and ELT pipeline assessment",
-          "Data integration troubleshooting",
-          "Data transformation improvements",
-          "Data quality checks and validation",
-          "Pipeline monitoring and reliability improvements",
-          "Workflow automation & documentation"
+          "ETL/ELT pipeline development and rescue",
+          "Data integration and transformation across systems",
+          "Data warehouse and lakehouse engineering",
+          "Pipeline automation, validation and reliability checks"
         ],
         deliverables: [
-          "Pipeline and workflow assessment",
-          "Identified bottlenecks and issues",
-          "Recommended remediation plan",
-          "Improved pipeline implementation, where agreed",
-          "Validation and documentation"
+          "Architecture and pipeline audit",
+          "Automated ETL/ELT workflows with quality gates",
+          "Modelled warehouse or lakehouse tables",
+          "Operational runbooks and team handover"
         ],
-        tech: ["Python", "SQL", "PySpark", "IICS", "AWS", "Azure"]
+        tech: ["Python", "SQL", "Apache Spark", "Databricks", "Snowflake", "AWS", "Azure", "IICS"]
       },
       {
-        title: "Analytics & Reporting Accelerator",
-        formValue: "Analytics & Reporting",
+        title: "Business Intelligence & Analytics",
+        formValue: "Business Intelligence & Analytics",
         tone: "blue",
-        org: "Leadership, finance and operations teams whose departments report conflicting figures or wait days for manual management packs.",
-        problem: "Metrics calculated differently inside separate spreadsheets, slow ad-hoc queries and crowded dashboards that hide what actually changed.",
-        solution: "We align KPI definitions with stakeholders first, model clean warehouse tables and build automated Power BI or Tableau views on top.",
-        visual: ["Align Metrics", "Shared KPI rules", "Semantic Model", "Clean star schema", "Executive BI", "Automated refresh"],
+        org: "Leadership, finance and operations teams whose departments report conflicting figures or lose hours assembling manual packs.",
+        problem: "Inconsistent metric calculations across spreadsheets, slow ad-hoc queries and crowded dashboards that obscure key drivers.",
+        solution: "Stakeholder-aligned KPI definitions backed by dimensional star schemas, DAX/Power Query logic and clean executive views.",
+        visual: ["Align KPIs", "Agreed business rules", "Semantic Layer", "Modelled measures", "Decision BI", "Power BI & Tableau"],
         activities: [
-          "Business intelligence dashboard development",
-          "KPI design and reporting frameworks",
-          "Dimensional data modelling & SQL analysis",
-          "Power BI, Tableau, DAX & Power Query builds",
-          "Reporting automation & consolidation",
-          "Existing dashboard improvement"
+          "Power BI and Tableau dashboard development",
+          "Executive and operational KPI reporting frameworks",
+          "Dimensional data modelling and SQL analysis",
+          "Reporting automation and existing workbook refactoring"
         ],
         deliverables: [
-          "Reporting requirements assessment",
-          "KPI and metric definitions",
-          "Data model and dashboard design",
-          "Interactive reporting dashboards",
-          "Documentation and handover"
+          "KPI dictionary and metric alignment specification",
+          "Semantic data model (SQL, DAX, Power Query)",
+          "Interactive executive & drill-down dashboards",
+          "Documentation and user walkthrough"
         ],
-        tech: ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "DAX", "Power Query"]
+        tech: ["Power BI", "Tableau", "SQL", "Snowflake", "Databricks", "DAX", "Power Query"]
       },
       {
-        title: "Data Engineering Delivery Partner",
-        formValue: "Data Engineering Partnership",
-        tone: "blush",
-        org: "Software development companies, BI and analytics consultancies, cloud implementation partners, SaaS businesses and teams with temporary delivery gaps.",
-        problem: "Client commitments or product roadmaps stall when specialist ETL, cloud integration or analytics engineering workloads spike ahead of hiring.",
-        solution: "We plug cleanly into your repository, sprint cadence and quality standards — owning scoped data workstreams with clear documentation and handover.",
-        visual: ["Align Scope", "Shared Git & standards", "Co-Deliver", "Pipelines & BI layers", "Clean Handover", "Runbooks & review"],
+        title: "AI & Machine Learning",
+        formValue: "AI & Machine Learning",
+        tone: "lilac",
+        org: "Teams ready to move beyond manual analysis or stalled experiments into measurable forecasting, scoring or workflow automation.",
+        problem: "Models stuck in ad-hoc notebooks, unvalidated predictions or AI ideas disconnected from clean operational data and team workflows.",
+        solution: "Well-scoped predictive and applied ML pipelines in Python and cloud data platforms, evaluated against clear baselines and integrated cleanly.",
+        visual: ["Curated Features", "Validated historical data", "Model & Evaluate", "Python & ML workflows", "Operational Output", "Integrated into decisions"],
         activities: [
-          "ETL/ELT & cloud data integration",
-          "Python, SQL, Databricks & Snowflake workflows",
-          "AWS and Azure data services delivery",
-          "Analytics engineering & dashboard delivery",
-          "Defined project-based or scoped support",
-          "Behind-the-scenes delivery (subject to arrangement)"
+          "Predictive modelling (forecasting, churn, propensity, risk)",
+          "Practical machine learning applications and network analytics",
+          "Applied AI solutions integrated with structured data",
+          "Intelligent workflow and classification automation"
         ],
         deliverables: [
-          "Defined project-based delivery",
-          "Scoped implementation support",
-          "Production-ready code & PR reviews",
-          "Architecture & runbook documentation",
-          "Smooth handover to your team"
+          "Feasibility & data-readiness evaluation",
+          "Reproducible Python training and scoring pipelines",
+          "Validation metrics and baseline comparison report",
+          "Operational integration and monitoring notes"
         ],
-        tech: ["Python", "SQL", "PySpark", "Snowflake", "Databricks", "AWS", "Azure", "Workday", "Visier"]
+        tech: ["Python", "Machine Learning", "Apache Spark", "Databricks", "SQL", "AWS", "Azure"]
+      },
+      {
+        title: "Data Strategy & Consulting",
+        formValue: "Data Strategy & Consulting",
+        tone: "blush",
+        org: "Businesses modernising infrastructure, teams planning analytics transformation, or consultancies needing dependable engineering capacity.",
+        problem: "Unclear technical priorities, role/access governance gaps and roadmaps stalling because specialist data capacity is stretched.",
+        solution: "Structured technical diagnostics, right-sized architecture plans, access governance reviews and hands-on engineering partnership.",
+        visual: ["Assess & Map", "Systems & governance", "Practical Plan", "Right-sized architecture", "Guided Delivery", "Maintainable systems"],
+        activities: [
+          "Data architecture assessment and roadmap planning",
+          "Analytics transformation and platform right-sizing",
+          "Data quality frameworks and role-based access governance",
+          "Technical consulting and collaborative team implementation"
+        ],
+        deliverables: [
+          "Current-state technical assessment and gap report",
+          "Prioritised target architecture and delivery plan",
+          "Data quality, lineage and access governance standards",
+          "Scoped advisory or co-delivery execution"
+        ],
+        tech: ["SQL", "Snowflake", "Databricks", "AWS", "Azure", "Workday", "Visier", "IICS"]
       }
     ];
 
@@ -496,6 +526,13 @@
       });
     });
 
+    document.querySelectorAll("[data-footer-cap]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const idx = Number(link.dataset.footerCap);
+        if (!Number.isNaN(idx)) selectService(idx);
+      });
+    });
+
     ctaEl?.addEventListener("click", () => {
       const formSelect = document.getElementById("enquiry-service");
       if (formSelect && ctaEl.dataset.prefillService) {
@@ -505,7 +542,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Functional Illustrative Analytics Studio (Multi-Filter + SVG Chart)
+     6. Functional Illustrative Analytics Demonstration
      ------------------------------------------------------------------------ */
   function initStudioDashboard() {
     const root = document.querySelector("[data-studio-dash]");
@@ -611,7 +648,6 @@
       domainBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dashDomain === currentDomain)));
       kpiBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === currentKpiIdx)));
 
-      // Update KPI cards
       v.kpis.forEach((k, i) => {
         const lEl = root.querySelector(`[data-kpi-l${i}]`);
         const vEl = root.querySelector(`[data-kpi-v${i}]`);
@@ -627,7 +663,6 @@
       const periodName = periodSelect?.options[periodSelect.selectedIndex]?.text || "Last Quarter";
       if (titleEl) titleEl.textContent = `${activeKpi.label} — ${periodName} (Sample)`;
 
-      // Compute SVG coordinates for the selected KPI series
       const series = activeKpi.series.map((raw) =>
         activeKpi.unit === "%" ? Math.min(100, Math.max(5, raw * periodFactor[currentPeriod] + domainOffset[currentDomain] * 0.5)) : raw
       );
@@ -737,57 +772,23 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Technology Group Explorer & Connected 4-Stage Process Thread
+     7. Capability-Mapped Technical Ecosystem Filter & 5-Stage Process Thread
      ------------------------------------------------------------------------ */
-  function initTechExplorer() {
-    const root = document.querySelector("[data-tech-explorer]");
+  function initTechMatrix() {
+    const root = document.querySelector("[data-tech-matrix]");
     if (!root) return;
 
-    const groups = {
-      processing: {
-        title: "Programming and data processing",
-        tools: ["Python", "SQL", "PySpark"],
-        role: "Used to extract data from APIs and databases, clean and reshape records, run automated quality checks and process larger datasets reliably without manual intervention."
-      },
-      platforms: {
-        title: "Cloud and data platforms",
-        tools: ["AWS", "Azure", "Snowflake", "Databricks"],
-        role: "Provide scalable storage, compute, workflow orchestration and governed data warehousing so growing businesses do not outgrow local files or fragile scripts."
-      },
-      bi: {
-        title: "Business intelligence",
-        tools: ["Power BI", "Tableau", "DAX", "Power Query"],
-        role: "Transform curated data models into clear KPI frameworks, interactive executive dashboards and automated recurring reports teams can explore safely."
-      },
-      enterprise: {
-        title: "Enterprise integration",
-        tools: ["IICS", "Workday", "Visier"],
-        role: "Support structured enterprise system integrations, workforce data reconciliation, role-based security reviews and access governance."
-      }
-    };
-
-    const btns = root.querySelectorAll("[data-tech-key]");
-    const titleEl = root.querySelector("[data-tech-title]");
-    const roleEl = root.querySelector("[data-tech-role]");
-    const badgesEl = root.querySelector("[data-tech-badges]");
+    const btns = root.querySelectorAll("[data-tech-filter]");
+    const rows = root.querySelectorAll("[data-tech-row]");
 
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const g = groups[btn.dataset.techKey];
-        if (!g) return;
-        btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        if (titleEl) titleEl.textContent = g.title;
-        if (roleEl) roleEl.textContent = g.role;
-        if (badgesEl) {
-          badgesEl.replaceChildren(
-            ...g.tools.map((tool) => {
-              const span = document.createElement("span");
-              span.className = "tech-tool-badge";
-              span.textContent = tool;
-              return span;
-            })
-          );
-        }
+        const key = btn.dataset.techFilter;
+        btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        rows.forEach((row) => {
+          const match = key === "all" || row.dataset.techRow === key;
+          row.hidden = !match;
+        });
       });
     });
   }
@@ -799,34 +800,42 @@
     const steps = {
       "01": {
         kicker: "STAGE 01 · UNDERSTAND",
-        title: "Learn about the business, existing systems, stakeholders and the actual decision bottleneck.",
-        details: "We begin by understanding what decisions are hard today, where information originates and who relies on the outputs — ensuring technical scope stays anchored to real operational value.",
-        activities: ["Stakeholder discovery conversation", "Review of current spreadsheets & tools", "Definition of practical target outcomes"],
-        output: "Shared clarity on priorities, constraints and scope boundaries.",
-        fill: "12%"
+        title: "Learn about the business, its goals and existing operational challenges.",
+        details: "We start by understanding how your organisation operates today, which decisions lack clear evidence and what practical outcome matters most.",
+        activities: ["Initial discovery conversation with stakeholders", "Review of current reporting pain points", "Definition of clear business objectives and scope"],
+        output: "Shared understanding of priorities, constraints and what success looks like.",
+        fill: "8%"
       },
       "02": {
         kicker: "STAGE 02 · ASSESS",
-        title: "Identify bottlenecks, dependencies, data quality risks and agree a clear proposal.",
-        details: "We inspect existing pipelines, schemas, manual handoffs and metric rules to pinpoint root causes, then agree deliverables, milestones and responsibilities in writing before building.",
-        activities: ["Pipeline & query bottleneck review", "Data quality & reconciliation gap check", "Written proposal, milestones & scope sign-off"],
-        output: "Prioritised technical plan and agreed scope of work.",
-        fill: "40%"
+        title: "Examine current systems, data workflows, quality gaps and maturity.",
+        details: "We inspect source platforms, pipelines, manual spreadsheet steps, metric definitions and governance controls to diagnose root bottlenecks.",
+        activities: ["Pipeline, schema and reconciliation audit", "Assessment of manual workflows and risk areas", "Identification of quick wins and structural fixes"],
+        output: "Clear technical diagnosis and realistic improvement options.",
+        fill: "31%"
       },
       "03": {
-        kicker: "STAGE 03 · BUILD",
-        title: "Implement the data pipelines, cloud warehouse models or BI reporting in structured increments.",
-        details: "We develop modular ETL/ELT workflows, clean dimensional tables and executive dashboards with automated validation checks and regular progress check-ins.",
-        activities: ["Modular SQL, Python or PySpark engineering", "Automated schema & completeness gates", "Power BI or Tableau semantic model & views"],
-        output: "Working, tested pipelines and reporting layers in your environment.",
-        fill: "70%"
+        kicker: "STAGE 03 · DESIGN",
+        title: "Develop a practical technical architecture and transparent delivery approach.",
+        details: "We design a right-sized architecture tailored to your existing stack and team capability — agreeing milestones, deliverables and responsibilities upfront.",
+        activities: ["Target data model and pipeline design", "Tooling selection matched to actual scale", "Written scope, milestones and handover criteria"],
+        output: "Agreed technical blueprint and phased delivery roadmap.",
+        fill: "54%"
       },
       "04": {
-        kicker: "STAGE 04 · IMPROVE",
-        title: "Validate outputs against baselines, document the system and support evolution as needs grow.",
-        details: "We reconcile figures with business owners, deliver practical operational runbooks and walk your team through day-to-day maintenance so ownership transfers cleanly.",
-        activities: ["Baseline metric tie-out & user validation", "Architecture & runbook documentation", "Team walkthrough & iterative refinement"],
-        output: "Validated outputs, clear documentation and confident ownership.",
+        kicker: "STAGE 04 · BUILD",
+        title: "Implement the agreed pipelines, analytics models or AI workflows in structured increments.",
+        details: "We build modular, documented code with automated data quality gates and reconcile outputs directly against business baselines with your team.",
+        activities: ["Modular pipeline, warehouse or ML implementation", "Automated validation and tie-out verification", "Power BI or Tableau semantic models and views"],
+        output: "Tested, production-ready solution running in your environment.",
+        fill: "77%"
+      },
+      "05": {
+        kicker: "STAGE 05 · IMPROVE",
+        title: "Support reliability, clean team handover and iterative future development.",
+        details: "We deliver practical documentation and runbooks, walk your team through day-to-day maintenance and support ongoing optimisation as requirements evolve.",
+        activities: ["Runbook, lineage and maintenance documentation", "Knowledge transfer with internal teams", "Targeted optimisation and follow-on enhancements"],
+        output: "Maintainable systems your team owns with confidence.",
         fill: "100%"
       }
     };
@@ -881,7 +890,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. FAQ Accordions & Functional Mailto Form
+     8. FAQ Accordions & Conversion-Focused Project Enquiry Composer
      ------------------------------------------------------------------------ */
   function initAccordions() {
     document.querySelectorAll("[data-accordion-trigger]").forEach((btn) => {
@@ -902,6 +911,12 @@
     const form = document.getElementById("project-enquiry-form");
     if (!form) return;
 
+    const promptBtns = document.querySelectorAll("[data-project-prompt]");
+    const serviceField = document.getElementById("enquiry-service");
+    const descField = document.getElementById("enquiry-description");
+    const statusNote = document.getElementById("enquiry-form-status");
+    const submitBtn = document.getElementById("enquiry-submit-btn");
+
     const validators = {
       fullName: (v) => (v.trim().length < 2 ? "Please enter your full name (at least 2 characters)." : ""),
       workEmail: (v) => {
@@ -911,12 +926,12 @@
           ? ""
           : "Please enter a valid work email address (for example, name@company.com).";
       },
-      service: (v) => (!v ? "Please select what you need help with." : ""),
+      service: (v) => (!v ? "Please select the primary area you need help with." : ""),
       projectDescription: (v) =>
         v.trim().length < 15
-          ? "Please share a short overview (at least 15 characters) of your requirement."
+          ? "Please share a short overview (at least 15 characters) of your project or challenge."
           : "",
-      consent: (checked) => (!checked ? "Please confirm consent so we can prepare your email enquiry." : "")
+      consent: (checked) => (!checked ? "Please confirm consent so we can prepare your enquiry email." : "")
     };
 
     const showFieldError = (input, message) => {
@@ -929,6 +944,26 @@
         if (errEl) errEl.textContent = "";
       }
     };
+
+    promptBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        promptBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        if (descField && (!descField.value.trim() || descField.dataset.autoPrompt === "true")) {
+          descField.value = btn.dataset.projectPrompt || "";
+          descField.dataset.autoPrompt = "true";
+          showFieldError(descField, "");
+        }
+        if (serviceField && btn.dataset.promptService) {
+          serviceField.value = btn.dataset.promptService;
+          showFieldError(serviceField, "");
+        }
+        descField?.focus();
+      });
+    });
+
+    descField?.addEventListener("input", () => {
+      descField.dataset.autoPrompt = "false";
+    });
 
     ["fullName", "workEmail", "service", "projectDescription"].forEach((name) => {
       const input = form.elements.namedItem(name);
@@ -956,21 +991,32 @@
       event.preventDefault();
 
       let firstInvalid = null;
+      let errorCount = 0;
       ["fullName", "workEmail", "service", "projectDescription"].forEach((name) => {
         const input = form.elements.namedItem(name);
         if (!input) return;
         const msg = validators[name](input.value);
         showFieldError(input, msg);
-        if (msg && !firstInvalid) firstInvalid = input;
+        if (msg) {
+          errorCount += 1;
+          if (!firstInvalid) firstInvalid = input;
+        }
       });
 
       if (consentInput) {
         const consentMsg = validators.consent(consentInput.checked);
         showFieldError(consentInput, consentMsg);
-        if (consentMsg && !firstInvalid) firstInvalid = consentInput;
+        if (consentMsg) {
+          errorCount += 1;
+          if (!firstInvalid) firstInvalid = consentInput;
+        }
       }
 
       if (firstInvalid) {
+        if (statusNote) {
+          statusNote.textContent = `Please complete ${errorCount} highlighted ${errorCount === 1 ? "field" : "fields"} above.`;
+          statusNote.className = "form-status-note is-error";
+        }
         firstInvalid.focus();
         if (handoffBox) handoffBox.hidden = true;
         return;
@@ -989,16 +1035,22 @@
         `Work Email: ${workEmail}`,
         `Company: ${company}`,
         `Job Title: ${jobTitle}`,
-        `What You Need Help With: ${service}`,
-        `Preferred Contact Method: ${contactMethod}`,
-        "Consent Confirmed: Yes (information provided to respond to this enquiry)",
+        `Primary Area of Need: ${service}`,
+        `Preferred Follow-Up: ${contactMethod}`,
+        "Consent Confirmed: Yes (details provided to respond to this enquiry)",
         "",
-        "Requirement Overview:",
+        "Project Overview:",
         description
       ].join("\n");
 
-      const subject = `New Sushil Consulting Enquiry — ${fullName}`;
+      const subject = `Project Enquiry — ${fullName} (${service})`;
       const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+
+      if (submitBtn) submitBtn.setAttribute("aria-busy", "true");
+      if (statusNote) {
+        statusNote.textContent = "Prepared brief — opening your email client now…";
+        statusNote.className = "form-status-note is-ready";
+      }
 
       if (handoffText) handoffText.textContent = `To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${bodyLines}`;
       if (mailtoBtn) mailtoBtn.setAttribute("href", mailtoUrl);
@@ -1008,6 +1060,13 @@
         handoffBox.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" });
       }
 
+      window.setTimeout(() => {
+        if (submitBtn) submitBtn.removeAttribute("aria-busy");
+        if (statusNote) {
+          statusNote.textContent = "Enquiry prepared below. Send via your email client or copy the text.";
+        }
+      }, 300);
+
       window.location.href = mailtoUrl;
     });
 
@@ -1016,7 +1075,7 @@
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
-        if (copyStatus) copyStatus.textContent = "Email text copied to your clipboard.";
+        if (copyStatus) copyStatus.textContent = "Brief text copied to your clipboard.";
       } catch (_) {
         if (copyStatus) copyStatus.textContent = "Clipboard access unavailable — please copy the text above manually.";
       }
@@ -1030,7 +1089,7 @@
     initProblemExplorer();
     initServiceStudio();
     initStudioDashboard();
-    initTechExplorer();
+    initTechMatrix();
     initProcessThread();
     initAccordions();
     initContactForm();

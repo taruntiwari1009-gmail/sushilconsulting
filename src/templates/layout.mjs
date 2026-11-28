@@ -48,28 +48,28 @@ export function renderSinglePage({
         </span>
         <span class="brand-text">
           <span class="brand-name">Sushil Consulting</span>
-          <span class="brand-sub">Data · Analytics · Governance</span>
+          <span class="brand-sub">Data · Analytics · Applied AI</span>
         </span>
       </a>
 
-      <nav class="nav-anchors" aria-label="Page sections">
+      <nav class="nav-anchors" aria-label="Primary navigation">
         <a class="nav-anchor-link is-current" href="#top" data-nav-section="top">Home</a>
-        <a class="nav-anchor-link" href="#what-we-do" data-nav-section="what-we-do">Services</a>
-        <a class="nav-anchor-link" href="#how-we-work" data-nav-section="how-we-work">Process</a>
-        <a class="nav-anchor-link" href="#experience" data-nav-section="experience">Experience</a>
-        <a class="nav-anchor-link" href="#faq" data-nav-section="faq">FAQ</a>
+        <a class="nav-anchor-link" href="#services" data-nav-section="services">Services</a>
+        <a class="nav-anchor-link" href="#our-approach" data-nav-section="our-approach">Our Approach</a>
+        <a class="nav-anchor-link" href="#about-us" data-nav-section="about-us">About Us</a>
         <a class="nav-anchor-link" href="#contact" data-nav-section="contact">Contact</a>
       </nav>
 
-      <div style="display:flex;align-items:center;gap:10px;">
-        <span class="nav-step-badge" data-active-label>Overview</span>
+      <div class="nav-actions">
+        <span class="nav-step-badge" data-active-label aria-live="polite">Overview</span>
+        <a class="btn btn-primary nav-cta-pill" href="#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
         <button
           type="button"
           class="menu-toggle"
           id="menu-toggle"
           aria-expanded="false"
           aria-controls="mobile-nav-sheet"
-          aria-label="Open section navigation"
+          aria-label="Toggle navigation menu"
         >
           <svg data-icon-open width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -86,16 +86,18 @@ export function renderSinglePage({
     </div>
   </header>
 
-  <div class="mobile-nav-sheet" id="mobile-nav-sheet" aria-label="Section links">
+  <div class="mobile-nav-sheet" id="mobile-nav-sheet" aria-label="Mobile navigation" hidden>
     <div class="mobile-anchor-list">
       <a href="#top" data-nav-section="top">Home</a>
-      <a href="#problems" data-nav-section="what-we-do">Problems</a>
-      <a href="#what-we-do" data-nav-section="what-we-do">Services</a>
-      <a href="#use-cases" data-nav-section="what-we-do">Use Cases</a>
-      <a href="#how-we-work" data-nav-section="how-we-work">Process</a>
-      <a href="#experience" data-nav-section="experience">Experience</a>
-      <a href="#faq" data-nav-section="faq">FAQ</a>
-      <a href="#contact" data-nav-section="contact">Contact</a>
+      <a href="#problems" data-nav-section="services">Problems We Solve</a>
+      <a href="#services" data-nav-section="services">Capabilities</a>
+      <a href="#technologies" data-nav-section="services">Technical Stack</a>
+      <a href="#our-approach" data-nav-section="our-approach">How We Work</a>
+      <a href="#principles" data-nav-section="our-approach">Principles</a>
+      <a href="#who-we-work-with" data-nav-section="about-us">Who We Help</a>
+      <a href="#about-us" data-nav-section="about-us">Why Sushil</a>
+      <a href="#faq" data-nav-section="about-us">FAQ</a>
+      <a href="#contact" data-nav-section="contact" class="mobile-cta-link">Discuss a project</a>
     </div>
   </div>
 
@@ -105,36 +107,59 @@ export function renderSinglePage({
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-row">
-        <a class="brand footer-brand" href="#top">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M6 7.5C6 5.57 7.57 4 9.5 4H14.5C16.43 4 18 5.57 18 7.5C18 9.43 16.43 11 14.5 11H9.5C7.57 11 6 12.57 6 14.5V16.5C6 18.43 7.57 20 9.5 20H14.5C16.43 20 18 18.43 18 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="18" cy="7.5" r="2" fill="#dcd3fa"/>
-              <circle cx="6" cy="16.5" r="2" fill="#d8efe5"/>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">Sushil Consulting</span>
-            <span class="brand-sub">We make complex data work.</span>
-          </span>
-        </a>
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="brand footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <path d="M6 7.5C6 5.57 7.57 4 9.5 4H14.5C16.43 4 18 5.57 18 7.5C18 9.43 16.43 11 14.5 11H9.5C7.57 11 6 12.57 6 14.5V16.5C6 18.43 7.57 20 9.5 20H14.5C16.43 20 18 18.43 18 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="7.5" r="2" fill="#dcd3fa"/>
+                <circle cx="6" cy="16.5" r="2" fill="#d8efe5"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Sushil Consulting</span>
+              <span class="brand-sub">Data · Analytics · Applied AI</span>
+            </span>
+          </a>
+          <p class="footer-desc">Helping businesses unify fragmented operational data, strengthen pipelines and turn information into dependable analytics and practical intelligence.</p>
+        </div>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#top">Home</a>
-          <a href="#what-we-do">Services</a>
-          <a href="#use-cases">Use Cases</a>
-          <a href="#how-we-work">Process</a>
-          <a href="#experience">Experience</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-          <a href="mailto:${SITE.email}">${SITE.email}</a>
-        </nav>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#problems">Problems We Solve</a></li>
+            <li><a href="#our-approach">Our Approach</a></li>
+            <li><a href="#about-us">About Us</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Discuss a Project</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Capabilities</h3>
+          <ul>
+            <li><a href="#services" data-footer-cap="0">Data Engineering</a></li>
+            <li><a href="#services" data-footer-cap="1">Business Intelligence &amp; Analytics</a></li>
+            <li><a href="#services" data-footer-cap="2">AI &amp; Machine Learning</a></li>
+            <li><a href="#services" data-footer-cap="3">Data Strategy &amp; Consulting</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
+            <li><span>Founder: ${SITE.founder}</span></li>
+            <li><span>Remote delivery · ${SITE.markets}</span></li>
+          </ul>
+        </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="current-year">2026</span> ${SITE.brand}.</span>
-        <span>Data Engineering &amp; Analytics Consultancy · Serving ${SITE.markets}</span>
+        <span>Data Engineering, Analytics &amp; Applied AI Consultancy</span>
       </div>
     </div>
   </footer>

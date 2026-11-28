@@ -440,6 +440,19 @@
   color: var(--deep-charcoal);
 }
 
+.context-cta-strip {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
 @media (max-width: 960px) {
   .problem-split {
     grid-template-columns: 1fr;
@@ -937,88 +950,106 @@
   }
 }
 
-/* TECHNOLOGIES */
+/* CAPABILITY-MAPPED TECHNICAL ECOSYSTEM MATRIX */
 .tech-human-section {
   background: var(--surface-white);
   border-top: 1px solid var(--border-subtle);
 }
 
-.tech-interactive-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 28px;
-  align-items: start;
-}
-
-.tech-group-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tech-group-btn {
-  text-align: left;
-  padding: 18px 20px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
-  background: var(--warm-ivory);
-  transition: background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
-}
-
-.tech-group-btn:hover {
-  transform: translateX(3px);
-}
-
-.tech-group-btn[aria-selected="true"] {
-  background: var(--soft-lilac);
-  border-color: var(--accent-violet);
-}
-
-.tech-group-btn strong {
-  display: block;
-  font-size: 17px;
-}
-
-.tech-group-btn span {
-  display: block;
-  margin-top: 5px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-violet);
-}
-
-.tech-detail-stage {
-  padding: clamp(24px, 3.5vw, 36px);
-  border-radius: var(--radius-lg);
-  background: var(--warm-ivory);
-  border: 1px solid var(--border-strong);
-}
-
-.tech-tool-badges {
+.tech-filter-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+}
+
+.tech-filter-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--warm-ivory);
+  color: var(--ink-secondary);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.tech-filter-btn:hover {
+  border-color: var(--accent-violet);
+  color: var(--deep-charcoal);
+}
+
+.tech-filter-btn[aria-pressed="true"] {
+  background: var(--deep-charcoal);
+  border-color: var(--deep-charcoal);
+  color: var(--warm-ivory);
+}
+
+.capability-matrix {
+  border-top: 1px solid var(--border-strong);
+}
+
+.capability-matrix-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1.15fr;
+  gap: 18px 28px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.capability-matrix-row[hidden] {
+  display: none;
+}
+
+.cap-matrix-label h3 {
+  margin-top: 4px;
+  font-size: 19px;
+}
+
+.cap-matrix-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
 .tech-tool-badge {
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: var(--surface-white);
+  background: var(--warm-ivory);
   border: 1px solid var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
+  color: var(--deep-charcoal);
 }
 
-@media (max-width: 900px) {
-  .tech-interactive-grid {
+.cap-matrix-purpose {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.tech-disclosure {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--muted-grey);
+}
+
+@media (max-width: 960px) {
+  .capability-matrix-row {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 
 /* --------------------------------------------------------------------------
-   SECTION 06 — CONNECTED 4-STAGE PROCESS THREAD & ENGAGEMENT MODELS
+   SECTION 06 — CONNECTED 5-STAGE PROCESS THREAD & ENGAGEMENT MODELS
    -------------------------------------------------------------------------- */
 .journey-section {
   background: linear-gradient(180deg, var(--surface-mint-tint) 0%, #e7f4ee 100%);
@@ -1043,16 +1074,187 @@
 .process-thread-fill {
   height: 100%;
   background: var(--accent-violet);
-  width: 0%;
+  width: 8%;
   transition: width 360ms var(--ease-out);
 }
 
-.process-4-nodes {
+.process-5-nodes {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.stage-activity-list {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--deep-charcoal);
+}
+
+@media (max-width: 1080px) {
+  .process-thread-line {
+    display: none;
+  }
+
+  .process-5-nodes {
+    grid-template-columns: 1fr;
+    padding-left: 14px;
+    border-left: 2px solid var(--accent-mint);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 07 — OPERATING PRINCIPLES (CHARCOAL EDITORIAL BAND)
+   -------------------------------------------------------------------------- */
+.principles-section {
+  border-top: 1px solid rgba(250, 249, 246, 0.08);
+}
+
+.principles-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.principles-list {
+  border-top: 1px solid rgba(250, 249, 246, 0.16);
+}
+
+.principle-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.14);
+  align-items: start;
+}
+
+.principle-num {
+  color: var(--lavender);
+  padding-top: 3px;
+}
+
+.principle-row h3 {
+  font-size: 19px;
+  color: var(--warm-ivory);
+}
+
+.principle-row p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(250, 249, 246, 0.76);
+}
+
+@media (max-width: 920px) {
+  .principles-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 08 — WHO WE WORK WITH (RULED AUDIENCE PROFILES)
+   -------------------------------------------------------------------------- */
+.audiences-section {
+  background: var(--warm-ivory);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.audience-ruled-table {
+  border-top: 1px solid var(--border-strong);
+}
+
+.audience-row {
+  display: grid;
+  grid-template-columns: 0.95fr 1.1fr 1fr;
+  gap: 16px 28px;
+  padding: 24px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+  align-items: start;
+  transition: background-color var(--t-fast), border-left-color var(--t-fast);
+}
+
+.audience-row:hover {
+  background: var(--surface-white);
+}
+
+.audience-row--mint:hover { border-left-color: var(--accent-mint); }
+.audience-row--blue:hover { border-left-color: var(--accent-blue); }
+.audience-row--lilac:hover { border-left-color: var(--accent-violet); }
+.audience-row--blush:hover { border-left-color: var(--accent-blush); }
+
+.audience-name h3 {
+  margin-top: 4px;
+  font-size: 19px;
+}
+
+.audience-detail small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-violet);
+}
+
+.audience-detail p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 920px) {
+  .audience-row {
+    grid-template-columns: 1fr;
+    padding: 20px 14px;
+  }
+}
+
+/* WHY SUSHIL PILLARS */
+.why-pillars-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 14px;
+  padding-bottom: 12px;
+}
+
+.why-pillar {
+  padding: 20px 18px;
+  border-radius: var(--radius-md);
+  background: var(--warm-ivory);
+  border: 1px solid var(--border-subtle);
+}
+
+.why-pillar h3 {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.28;
+}
+
+.why-pillar p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 1120px) {
+  .why-pillars-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .why-pillars-strip {
+    grid-template-columns: 1fr;
+  }
 }
 
 .thread-node-btn {
@@ -1184,16 +1386,6 @@
 }
 
 @media (max-width: 980px) {
-  .process-thread-line {
-    display: none;
-  }
-
-  .process-4-nodes {
-    grid-template-columns: 1fr;
-    padding-left: 14px;
-    border-left: 2px solid var(--accent-mint);
-  }
-
   .process-stage-view,
   .models-strip,
   .model-row {
@@ -1345,6 +1537,16 @@
   max-width: 780px;
 }
 
+.faq-bottom-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
 .invitation-section {
   border-top: 1px solid var(--border-subtle);
   background:
@@ -1389,6 +1591,99 @@
   background: var(--surface-white);
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-soft);
+}
+
+.enquiry-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.required-legend {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-grey);
+}
+
+.required-legend span,
+.req-star {
+  color: #a93228;
+}
+
+.opt-label {
+  font-weight: 400;
+  color: var(--muted-grey);
+}
+
+.prompt-chips-wrap {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--warm-ivory);
+  border: 1px solid var(--border-subtle);
+}
+
+.prompt-chips-label {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: 8px;
+}
+
+.prompt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.prompt-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-white);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--deep-charcoal);
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.prompt-chip:hover {
+  border-color: var(--accent-violet);
+}
+
+.prompt-chip[aria-pressed="true"] {
+  background: var(--soft-lilac);
+  border-color: var(--accent-violet);
+  color: var(--accent-violet);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--muted-grey);
+}
+
+.form-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.form-status-note {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.form-status-note.is-error {
+  color: #a93228;
+}
+
+.form-status-note.is-ready {
+  color: var(--accent-mint);
+  font-weight: 600;
 }
 
 .form-row-2 {

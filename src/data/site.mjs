@@ -1,6 +1,6 @@
 export const SITE = {
   brand: "Sushil Consulting",
-  tagline: "We make complex data work.",
+  tagline: "Data Engineering, Analytics & Practical AI Consulting.",
   founder: "Tarun Tiwari",
   email: "sushil.mediation@gmail.com",
   markets: "United States · United Kingdom · Europe",
@@ -8,263 +8,207 @@ export const SITE = {
 
   problems: [
     {
-      key: "disconnected",
+      key: "fragmented",
       num: "01",
-      title: "Disconnected data systems",
-      short: "Information lives across multiple platforms, spreadsheets and applications.",
-      looksLike: "Sales data sits in a CRM, billing lives in accounting software, operations run in spreadsheets, and customer activity sits in another tool. Teams export CSVs and match IDs by hand.",
-      whyMatters: "When systems do not share a common structure, every report requires manual assembly and no single view reflects the whole business.",
-      ifUnresolved: "Time lost to reconciliation grows as transaction volume rises, and leaders make decisions from partial or out-of-date snapshots.",
-      howWeHelp: "We design reliable ingestion and integration workflows that bring key operational systems into one structured, consistent data foundation.",
-      litNode: "sources"
-    },
-    {
-      key: "unreliable",
-      num: "02",
-      title: "Unreliable data pipelines",
-      short: "Manual processes, failed integrations and inconsistent transformations affect accuracy.",
-      looksLike: "Scheduled jobs fail quietly overnight, duplicate rows creep into summary tables, or minor changes in a source system break downstream spreadsheets without warning.",
-      whyMatters: "Once business leaders spot incorrect figures in a weekly report, confidence in the entire analytics setup drops quickly.",
-      ifUnresolved: "Technical and finance teams end up firefighting broken loads every week instead of improving operations or answering strategic questions.",
-      howWeHelp: "We diagnose bottlenecks, refactor brittle transformations and add automated data quality and schema checks so issues are caught early.",
-      litNode: "pipeline"
-    },
-    {
-      key: "visibility",
-      num: "03",
-      title: "Limited visibility",
-      short: "Leaders receive reports but struggle to spot patterns or decide what to do next.",
-      looksLike: "Teams receive dense tables or dozens of disconnected charts each month, yet still cannot answer basic questions about margin by segment, fulfilment delays or retention.",
-      whyMatters: "Reporting is only valuable when it clarifies what changed, why it changed and where attention is needed.",
-      ifUnresolved: "Decisions rely on gut feel or late hindsight rather than timely, shared operational evidence.",
-      howWeHelp: "We align KPI definitions with decision-makers first, then build structured data models and clear dashboards focused on actionable measures.",
-      litNode: "reporting"
-    },
-    {
-      key: "complexity",
-      num: "04",
-      title: "Growing data complexity",
-      short: "As businesses grow, existing setups become harder to maintain, scale and govern.",
-      looksLike: "Early scripts and one-off spreadsheets worked when the company was smaller, but new products, regions or enterprise tools have turned the setup into a maze only one person understands.",
-      whyMatters: "Undocumented, tightly coupled workflows slow down new initiatives and create operational risk around data access and security.",
-      ifUnresolved: "Every new reporting request takes longer to deliver, and onboarding new team members or tools becomes fragile.",
-      howWeHelp: "We introduce modular cloud data architecture, clear naming conventions, role-based access practices and clean documentation.",
-      litNode: "warehouse"
+      title: "Fragmented data across systems",
+      short: "Critical operational data is scattered across CRMs, billing tools, ERPs and spreadsheets.",
+      looksLike: "Sales pipelines sit in a CRM, invoices in accounting tools, operations in spreadsheets and product events in separate logs. Teams export CSVs and stitch IDs manually.",
+      whyMatters: "Without shared identifiers and an integration layer, no single report reflects the whole business accurately.",
+      ifUnresolved: "Reconciliation consumes increasing staff hours each month while leaders act on partial or conflicting snapshots.",
+      howWeHelp: "We build structured ingestion and integration workflows that bring core operational systems into a consistent, governed foundation."
     },
     {
       key: "manual",
-      num: "05",
-      title: "Manual reporting processes",
-      short: "Teams repeatedly extract, clean and consolidate data instead of analysing it.",
-      looksLike: "Skilled analysts or operations managers spend Monday mornings or month-end copying files, fixing date formats, running VLOOKUPs and pasting charts into slide decks.",
-      whyMatters: "Skilled people get stuck doing repetitive data plumbing, and manual formatting introduces avoidable human error.",
-      ifUnresolved: "Reporting bottlenecks delay leadership reviews and prevent teams from exploring higher-value improvements.",
-      howWeHelp: "We automate extraction, cleansing, transformation and dashboard refresh schedules so recurring reports run reliably without manual assembly.",
-      litNode: "reporting"
-    }
-  ],
-
-  services: [
-    {
-      id: "service-rescue",
-      num: "01",
-      formValue: "Data Pipeline Rescue",
-      title: "Data Pipeline Rescue",
-      tone: "mint",
-      tagline: "Turn fragile scripts and failing loads into dependable data workflows.",
-      description:
-        "When data pipelines become unreliable, reporting and downstream operations suffer. We help businesses understand, troubleshoot and improve their existing data workflows.",
-      targetOrg: "Organisations where scheduled loads break, numbers fail to reconcile across platforms, or analysts spend hours patching CSVs by hand.",
-      problem: "Broken scheduled jobs, silent schema drift, duplicate records and point-to-point scripts that only one person knows how to restart.",
-      solution: "We trace end-to-end lineage, isolate failure bottlenecks, refactor transformations for idempotency and introduce automated validation gates.",
-      activities: [
-        "ETL and ELT pipeline assessment",
-        "Data integration troubleshooting",
-        "Data transformation improvements",
-        "Data quality checks and validation",
-        "Pipeline monitoring and reliability improvements",
-        "Workflow automation & documentation"
-      ],
-      deliverables: [
-        "Pipeline and workflow assessment",
-        "Identified bottlenecks and issues",
-        "Recommended remediation plan",
-        "Improved pipeline implementation, where agreed",
-        "Validation and documentation"
-      ],
-      technologies: ["Python", "SQL", "PySpark", "IICS", "AWS", "Azure"],
-      visual: {
-        stage1: "Audit & Trace",
-        stage1Sub: "Failure points isolated",
-        stage2: "Refactor & Validate",
-        stage2Sub: "Schema + tie-out gates",
-        stage3: "Automated Run",
-        stage3Sub: "Monitored & documented"
-      }
-    },
-    {
-      id: "service-analytics",
       num: "02",
-      formValue: "Analytics & Reporting",
-      title: "Analytics & Reporting Accelerator",
-      tone: "blue",
-      tagline: "Replace conflicting spreadsheets with shared KPIs and decision-ready BI.",
-      description:
-        "Businesses need more than dashboards. They need accurate, consistent and understandable information that helps people make better decisions.",
-      targetOrg: "Leadership, finance and operations teams whose departments report conflicting figures or wait days for manual management packs.",
-      problem: "Metrics calculated differently inside separate spreadsheets, slow ad-hoc queries and crowded dashboards that hide what actually changed.",
-      solution: "We align KPI definitions with stakeholders first, model clean warehouse tables and build automated Power BI or Tableau views on top.",
-      activities: [
-        "Business intelligence dashboard development",
-        "KPI design and reporting frameworks",
-        "Dimensional data modelling & SQL analysis",
-        "Power BI, Tableau, DAX & Power Query builds",
-        "Reporting automation & consolidation",
-        "Existing dashboard improvement"
-      ],
-      deliverables: [
-        "Reporting requirements assessment",
-        "KPI and metric definitions",
-        "Data model and dashboard design",
-        "Interactive reporting dashboards",
-        "Documentation and handover"
-      ],
-      technologies: ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "DAX", "Power Query"],
-      visual: {
-        stage1: "Align Metrics",
-        stage1Sub: "Shared KPI rules",
-        stage2: "Semantic Model",
-        stage2Sub: "Clean star schema",
-        stage3: "Executive BI",
-        stage3Sub: "Automated refresh"
-      }
+      title: "Manual and inefficient reporting",
+      short: "Skilled teams spend hours copying exports, fixing formats and assembling recurring decks.",
+      looksLike: "Analysts and operations managers spend Monday mornings or month-end close running repetitive formulas and copying charts from spreadsheets into presentations.",
+      whyMatters: "Qualified specialists get pulled away from analysis, and manual copy-paste steps introduce avoidable human error.",
+      ifUnresolved: "Leadership reviews run behind schedule and teams lack capacity for forward-looking improvements.",
+      howWeHelp: "We automate extraction, cleansing, modelling and scheduled BI refreshes so recurring reports update reliably without manual assembly."
     },
     {
-      id: "service-partner",
+      key: "unreliable",
       num: "03",
-      formValue: "Data Engineering Partnership",
-      title: "Data Engineering Delivery Partner",
-      tone: "blush",
-      tagline: "Complementary technical engineering capacity integrated into your delivery rhythm.",
+      title: "Unreliable data pipelines",
+      short: "Fragile scripts, silent schema changes and failed overnight loads erode trust in figures.",
+      looksLike: "Scheduled jobs stall quietly overnight, duplicate rows appear in summary tables, or small upstream changes break downstream reporting without clear alerts.",
+      whyMatters: "Once decision-makers discover wrong numbers in a report, confidence in the wider data platform drops rapidly.",
+      ifUnresolved: "Engineering and finance teams stay stuck firefighting broken loads every week instead of delivering new capability.",
+      howWeHelp: "We audit failure points, refactor transformations for idempotency and introduce automated schema, uniqueness and tie-out validation checks."
+    },
+    {
+      key: "visibility",
+      num: "04",
+      title: "Poor visibility into business performance",
+      short: "Leaders receive dense tables and charts yet still cannot see what changed or why.",
+      looksLike: "Departments maintain conflicting KPI definitions and dozens of disconnected charts, making it hard to inspect margin drivers, retention or fulfilment delays.",
+      whyMatters: "Reporting creates value only when stakeholders agree on definitions and can trace headline movements to root causes.",
+      ifUnresolved: "Strategic and operational decisions default to guesswork or late hindsight instead of shared evidence.",
+      howWeHelp: "We align metric rules with stakeholders first, then design clean dimensional models and focused executive dashboards."
+    },
+    {
+      key: "operationalising",
+      num: "05",
+      title: "Difficulty operationalising analytics",
+      short: "Insightful ad-hoc analysis stays trapped in notebooks or one-off workbooks.",
+      looksLike: "Useful models and analytical scripts exist on individual machines, but never become reliable workflows integrated with BI tools or operational teams.",
+      whyMatters: "Analysis that requires an analyst to re-run manually cannot scale across day-to-day commercial or operational decisions.",
+      ifUnresolved: "Promising analytical work loses momentum after initial demos and fails to deliver sustained operational return.",
+      howWeHelp: "We turn prototypes into modular, scheduled production workflows connected cleanly to warehouse tables and team dashboards."
+    },
+    {
+      key: "ai",
+      num: "06",
+      title: "AI initiatives that lack practical value",
+      short: "AI experiments struggle because underlying data quality, governance and workflows are unready.",
+      looksLike: "Teams explore machine learning or AI tools ahead of resolving duplicate records, inconsistent history or unclear workflow integration.",
+      whyMatters: "Applied intelligence depends on trustworthy inputs, clear evaluation criteria and seamless placement inside real business processes.",
+      ifUnresolved: "Organisations spend budget on disconnected proofs of concept that teams cannot validate, govern or adopt.",
+      howWeHelp: "We ground applied AI and predictive modelling in clean data foundations, measurable evaluation and practical workflow automation."
+    }
+  ],
+
+  capabilities: [
+    {
+      id: "cap-engineering",
+      key: "engineering",
+      num: "01",
+      formValue: "Data Engineering",
+      title: "Data Engineering",
+      tone: "mint",
+      tagline: "Turn fragile scripts and fragmented sources into dependable cloud data foundations.",
       description:
-        "For businesses and technology consultancies that need additional data engineering and analytics delivery capacity, Sushil Consulting can work as a complementary delivery partner.",
-      targetOrg: "Software development companies, BI and analytics consultancies, cloud implementation partners, SaaS businesses and teams with temporary delivery gaps.",
-      problem: "Client commitments or product roadmaps stall when specialist ETL, cloud integration or analytics engineering workloads spike ahead of hiring.",
-      solution: "We plug cleanly into your repository, sprint cadence and quality standards — owning scoped data workstreams with clear documentation and handover.",
+        "We design, build and rescue automated ETL/ELT pipelines and cloud warehouse layers so accurate data reaches your teams on schedule.",
+      targetOrg: "Organisations dealing with broken scheduled jobs, disconnected operational systems, spreadsheet bottlenecks or growing data complexity.",
+      problem: "Manual CSV exports, silent schema drift, brittle point-to-point scripts and tables that fail to reconcile across platforms.",
+      solution: "Modular SQL, Python and Spark/PySpark pipelines backed by automated validation gates, clear lineage and maintainable warehouse architecture.",
       activities: [
-        "ETL/ELT & cloud data integration",
-        "Python, SQL, Databricks & Snowflake workflows",
-        "AWS and Azure data services delivery",
-        "Analytics engineering & dashboard delivery",
-        "Defined project-based or scoped support",
-        "Behind-the-scenes delivery (subject to arrangement)"
+        "ETL/ELT pipeline development and rescue",
+        "Data integration and transformation across systems",
+        "Data warehouse and lakehouse engineering",
+        "Pipeline automation, validation and reliability checks"
       ],
       deliverables: [
-        "Defined project-based delivery",
-        "Scoped implementation support",
-        "Production-ready code & PR reviews",
-        "Architecture & runbook documentation",
-        "Smooth handover to your team"
+        "Architecture and pipeline audit",
+        "Automated ETL/ELT workflows with quality gates",
+        "Modelled warehouse or lakehouse tables",
+        "Operational runbooks and team handover"
       ],
-      technologies: ["Python", "SQL", "PySpark", "Snowflake", "Databricks", "AWS", "Azure", "Workday", "Visier"],
+      technologies: ["Python", "SQL", "Apache Spark", "Databricks", "Snowflake", "AWS", "Azure", "IICS"],
       visual: {
-        stage1: "Align Scope",
-        stage1Sub: "Shared Git & standards",
-        stage2: "Co-Deliver",
-        stage2Sub: "Pipelines & BI layers",
-        stage3: "Clean Handover",
-        stage3Sub: "Runbooks & review"
+        stage1: "Ingest & Connect",
+        stage1Sub: "APIs, ERP & databases",
+        stage2: "Transform & Check",
+        stage2Sub: "SQL / Spark + QA gates",
+        stage3: "Warehouse Ready",
+        stage3Sub: "Scheduled & governed"
       }
-    }
-  ],
-
-  useCases: [
-    {
-      key: "health",
-      sector: "Healthcare and life sciences",
-      tone: "mint",
-      examples: [
-        "Integrating information from multiple operational systems",
-        "Improving reporting consistency",
-        "Supporting structured data workflows",
-        "Building visibility into operational and research-related information"
-      ],
-      context: "Operations and commercial analytics teams coordinating data across clinical, CRM, field and partner systems.",
-      challenge: "Records arrive in inconsistent formats from multiple sources, making reconciliation and stakeholder mapping slow and error-prone.",
-      approach: "Standardised ETL/ELT ingestion with automated completeness checks, entity matching and structured analytical tables.",
-      benefit: "Cleaner operational visibility, fewer manual reconciliation cycles and higher confidence in downstream reporting."
     },
     {
-      key: "saas",
-      sector: "SaaS and technology",
-      tone: "blue",
-      examples: [
-        "Combining product and operational data",
-        "Automating reporting workflows",
-        "Creating performance dashboards",
-        "Building reliable data foundations for growing applications"
-      ],
-      context: "Growing software teams tracking customer onboarding, subscription revenue, product usage and support activity.",
-      challenge: "Product telemetry, billing data and CRM records sit separately, leaving leadership without unified retention or cohort metrics.",
-      approach: "Modular cloud warehouse modelling linking account, subscription and usage events into a governed BI metric layer.",
-      benefit: "Consistent leadership KPIs and automated weekly reporting without pulling product engineers away from core features."
-    },
-    {
-      key: "proserv",
-      sector: "Professional services",
-      tone: "lilac",
-      examples: [
-        "Consolidating project and financial information",
-        "Monitoring utilisation and delivery metrics",
-        "Automating recurring management reports",
-        "Improving operational visibility"
-      ],
-      context: "Advisory firms, agencies and consultancies managing billable utilisation, project margins and delivery pipelines.",
-      challenge: "Time-tracking, invoicing and CRM forecasts are maintained in separate tools, turning monthly operational reviews into spreadsheet marathons.",
-      approach: "Automated API/database ingestion into a dimensional project-finance model powering scheduled Power BI or Tableau views.",
-      benefit: "Timely visibility into project health, capacity gaps and margin drivers before month-end."
-    },
-    {
-      key: "education",
-      sector: "Education and digital businesses",
-      tone: "blush",
-      examples: [
-        "Tracking enrolment and learner engagement",
-        "Consolidating information from different platforms",
-        "Creating programme performance dashboards",
-        "Improving management reporting"
-      ],
-      context: "Education providers and digital learning teams coordinating admissions, LMS engagement and completion records.",
-      challenge: "Enrolment systems, learning platforms and finance spreadsheets use different identifiers and update schedules.",
-      approach: "Unified learner-journey data model with automated quality checks for missing or mismatched student records.",
-      benefit: "Clear visibility into cohort progression, programme performance and operational capacity."
-    }
-  ],
-
-  techGroups: [
-    {
-      key: "processing",
-      title: "Programming and data processing",
-      tools: ["Python", "SQL", "PySpark"],
-      role: "Used to extract data from APIs and databases, clean and reshape records, run automated quality checks and process larger datasets reliably without manual intervention."
-    },
-    {
-      key: "platforms",
-      title: "Cloud and data platforms",
-      tools: ["AWS", "Azure", "Snowflake", "Databricks"],
-      role: "Provide scalable storage, compute, workflow orchestration and governed data warehousing so growing businesses do not outgrow local files or fragile scripts."
-    },
-    {
+      id: "cap-bi",
       key: "bi",
-      title: "Business intelligence",
-      tools: ["Power BI", "Tableau", "DAX", "Power Query"],
-      role: "Transform curated data models into clear KPI frameworks, interactive executive dashboards and automated recurring reports teams can explore safely."
+      num: "02",
+      formValue: "Business Intelligence & Analytics",
+      title: "Business Intelligence & Analytics",
+      tone: "blue",
+      tagline: "Replace conflicting spreadsheets with shared KPI definitions and decision-ready BI.",
+      description:
+        "We turn curated warehouse models into clear Power BI and Tableau reporting systems that leaders and operators can trust and explore.",
+      targetOrg: "Leadership, finance and operations teams whose departments report conflicting figures or lose hours assembling manual packs.",
+      problem: "Inconsistent metric calculations across spreadsheets, slow ad-hoc queries and crowded dashboards that obscure key drivers.",
+      solution: "Stakeholder-aligned KPI definitions backed by dimensional star schemas, DAX/Power Query logic and clean executive views.",
+      activities: [
+        "Power BI and Tableau dashboard development",
+        "Executive and operational KPI reporting frameworks",
+        "Dimensional data modelling and SQL analysis",
+        "Reporting automation and existing workbook refactoring"
+      ],
+      deliverables: [
+        "KPI dictionary and metric alignment specification",
+        "Semantic data model (SQL, DAX, Power Query)",
+        "Interactive executive & drill-down dashboards",
+        "Documentation and user walkthrough"
+      ],
+      technologies: ["Power BI", "Tableau", "SQL", "Snowflake", "Databricks", "DAX", "Power Query"],
+      visual: {
+        stage1: "Align KPIs",
+        stage1Sub: "Agreed business rules",
+        stage2: "Semantic Layer",
+        stage2Sub: "Modelled measures",
+        stage3: "Decision BI",
+        stage3Sub: "Power BI & Tableau"
+      }
     },
     {
-      key: "enterprise",
-      title: "Enterprise integration",
-      tools: ["IICS", "Workday", "Visier"],
-      role: "Support structured enterprise system integrations, workforce data reconciliation, role-based security reviews and access governance."
+      id: "cap-ai",
+      key: "ai",
+      num: "03",
+      formValue: "AI & Machine Learning",
+      title: "AI & Machine Learning",
+      tone: "lilac",
+      tagline: "Applied modelling and intelligent automation built on reliable business data.",
+      description:
+        "We build practical predictive models, machine learning workflows and targeted AI automations designed to solve concrete operational problems.",
+      targetOrg: "Teams ready to move beyond manual analysis or stalled experiments into measurable forecasting, scoring or workflow automation.",
+      problem: "Models stuck in ad-hoc notebooks, unvalidated predictions or AI ideas disconnected from clean operational data and team workflows.",
+      solution: "Well-scoped predictive and applied ML pipelines in Python and cloud data platforms, evaluated against clear baselines and integrated cleanly.",
+      activities: [
+        "Predictive modelling (forecasting, churn, propensity, risk)",
+        "Practical machine learning applications and network analytics",
+        "Applied AI solutions integrated with structured data",
+        "Intelligent workflow and classification automation"
+      ],
+      deliverables: [
+        "Feasibility & data-readiness evaluation",
+        "Reproducible Python training and scoring pipelines",
+        "Validation metrics and baseline comparison report",
+        "Operational integration and monitoring notes"
+      ],
+      technologies: ["Python", "Machine Learning", "Apache Spark", "Databricks", "SQL", "AWS", "Azure"],
+      visual: {
+        stage1: "Curated Features",
+        stage1Sub: "Validated historical data",
+        stage2: "Model & Evaluate",
+        stage2Sub: "Python & ML workflows",
+        stage3: "Operational Output",
+        stage3Sub: "Integrated into decisions"
+      }
+    },
+    {
+      id: "cap-strategy",
+      key: "strategy",
+      num: "04",
+      formValue: "Data Strategy & Consulting",
+      title: "Data Strategy & Consulting",
+      tone: "blush",
+      tagline: "Pragmatic architecture planning, governance and embedded delivery support.",
+      description:
+        "We help organisations assess their current data landscape, strengthen governance and security, and augment internal delivery capacity cleanly.",
+      targetOrg: "Businesses modernising infrastructure, teams planning analytics transformation, or consultancies needing dependable engineering capacity.",
+      problem: "Unclear technical priorities, role/access governance gaps and roadmaps stalling because specialist data capacity is stretched.",
+      solution: "Structured technical diagnostics, right-sized architecture plans, access governance reviews and hands-on engineering partnership.",
+      activities: [
+        "Data architecture assessment and roadmap planning",
+        "Analytics transformation and platform right-sizing",
+        "Data quality frameworks and role-based access governance",
+        "Technical consulting and collaborative team implementation"
+      ],
+      deliverables: [
+        "Current-state technical assessment and gap report",
+        "Prioritised target architecture and delivery plan",
+        "Data quality, lineage and access governance standards",
+        "Scoped advisory or co-delivery execution"
+      ],
+      technologies: ["SQL", "Snowflake", "Databricks", "AWS", "Azure", "Workday", "Visier", "IICS"],
+      visual: {
+        stage1: "Assess & Map",
+        stage1Sub: "Systems & governance",
+        stage2: "Practical Plan",
+        stage2Sub: "Right-sized architecture",
+        stage3: "Guided Delivery",
+        stage3Sub: "Maintainable systems"
+      }
     }
   ],
 
@@ -272,38 +216,174 @@ export const SITE = {
     {
       num: "01",
       title: "Understand",
-      subtitle: "Discovery & Context",
-      summary: "Learn about the business, existing systems, stakeholders and the actual decision bottleneck.",
-      details: "We begin by understanding what decisions are hard today, where information originates and who relies on the outputs — ensuring technical scope stays anchored to real operational value.",
-      activities: ["Stakeholder discovery conversation", "Review of current spreadsheets & tools", "Definition of practical target outcomes"],
-      output: "Shared clarity on priorities, constraints and scope boundaries."
+      subtitle: "Business & Goals",
+      summary: "Learn about the business, its goals and existing operational challenges.",
+      details: "We start by understanding how your organisation operates today, which decisions lack clear evidence and what practical outcome matters most.",
+      activities: ["Initial discovery conversation with stakeholders", "Review of current reporting pain points", "Definition of clear business objectives and scope"],
+      output: "Shared understanding of priorities, constraints and what success looks like.",
+      fill: "8%"
     },
     {
       num: "02",
       title: "Assess",
-      subtitle: "Technical Diagnosis & Scope",
-      summary: "Identify bottlenecks, dependencies, data quality risks and agree a clear proposal.",
-      details: "We inspect existing pipelines, schemas, manual handoffs and metric rules to pinpoint root causes, then agree deliverables, milestones and responsibilities in writing before building.",
-      activities: ["Pipeline & query bottleneck review", "Data quality & reconciliation gap check", "Written proposal, milestones & scope sign-off"],
-      output: "Prioritised technical plan and agreed scope of work."
+      subtitle: "Systems & Maturity",
+      summary: "Examine current systems, data workflows, quality gaps and maturity.",
+      details: "We inspect source platforms, pipelines, manual spreadsheet steps, metric definitions and governance controls to diagnose root bottlenecks.",
+      activities: ["Pipeline, schema and reconciliation audit", "Assessment of manual workflows and risk areas", "Identification of quick wins and structural fixes"],
+      output: "Clear technical diagnosis and realistic improvement options.",
+      fill: "31%"
     },
     {
       num: "03",
-      title: "Build",
-      subtitle: "Engineering & Modelling",
-      summary: "Implement the data pipelines, cloud warehouse models or BI reporting in structured increments.",
-      details: "We develop modular ETL/ELT workflows, clean dimensional tables and executive dashboards with automated validation checks and regular progress check-ins.",
-      activities: ["Modular SQL, Python or PySpark engineering", "Automated schema & completeness gates", "Power BI or Tableau semantic model & views"],
-      output: "Working, tested pipelines and reporting layers in your environment."
+      title: "Design",
+      subtitle: "Architecture & Plan",
+      summary: "Develop a practical technical architecture and transparent delivery approach.",
+      details: "We design a right-sized architecture tailored to your existing stack and team capability — agreeing milestones, deliverables and responsibilities upfront.",
+      activities: ["Target data model and pipeline design", "Tooling selection matched to actual scale", "Written scope, milestones and handover criteria"],
+      output: "Agreed technical blueprint and phased delivery roadmap.",
+      fill: "54%"
     },
     {
       num: "04",
+      title: "Build",
+      subtitle: "Implement & Validate",
+      summary: "Implement the agreed pipelines, analytics models or AI workflows in structured increments.",
+      details: "We build modular, documented code with automated data quality gates and reconcile outputs directly against business baselines with your team.",
+      activities: ["Modular pipeline, warehouse or ML implementation", "Automated validation and tie-out verification", "Power BI or Tableau semantic models and views"],
+      output: "Tested, production-ready solution running in your environment.",
+      fill: "77%"
+    },
+    {
+      num: "05",
       title: "Improve",
-      subtitle: "Validation, Handover & Evolution",
-      summary: "Validate outputs against baselines, document the system and support evolution as needs grow.",
-      details: "We reconcile figures with business owners, deliver practical operational runbooks and walk your team through day-to-day maintenance so ownership transfers cleanly.",
-      activities: ["Baseline metric tie-out & user validation", "Architecture & runbook documentation", "Team walkthrough & iterative refinement"],
-      output: "Validated outputs, clear documentation and confident ownership."
+      subtitle: "Optimise & Support",
+      summary: "Support reliability, clean team handover and iterative future development.",
+      details: "We deliver practical documentation and runbooks, walk your team through day-to-day maintenance and support ongoing optimisation as requirements evolve.",
+      activities: ["Runbook, lineage and maintenance documentation", "Knowledge transfer with internal teams", "Targeted optimisation and follow-on enhancements"],
+      output: "Maintainable systems your team owns with confidence.",
+      fill: "100%"
+    }
+  ],
+
+  principles: [
+    {
+      num: "01",
+      title: "Business outcomes before technology choices",
+      summary: "Tool selection follows the decision or operational bottleneck — never trends or unnecessary platform complexity."
+    },
+    {
+      num: "02",
+      title: "Practical solutions over unnecessary complexity",
+      summary: "If clean SQL, structured Python jobs and clear documentation solve the problem reliably, we avoid over-engineered infrastructure."
+    },
+    {
+      num: "03",
+      title: "Transparency in delivery",
+      summary: "Scope, assumptions, trade-offs and technical limitations are shared openly at every stage from assessment through handover."
+    },
+    {
+      num: "04",
+      title: "Scalable and maintainable systems",
+      summary: "Every pipeline, warehouse table and dashboard is built with modular structure and validation checks so it stays dependable as volume grows."
+    },
+    {
+      num: "05",
+      title: "Collaboration with internal teams",
+      summary: "We work alongside your analysts, engineers and domain leads so knowledge stays inside your organisation rather than creating vendor lock-in."
+    }
+  ],
+
+  techEcosystem: [
+    {
+      key: "engineering",
+      category: "Data Engineering & Processing",
+      tools: ["Python", "SQL", "Apache Spark", "Databricks", "PySpark", "IICS"],
+      purpose: "Automated extraction, large-scale transformation, pipeline orchestration and automated data quality checks across structured and semi-structured sources."
+    },
+    {
+      key: "platforms",
+      category: "Cloud Platforms & Warehousing",
+      tools: ["Snowflake", "AWS", "Azure", "Databricks"],
+      purpose: "Scalable storage, compute, warehouse/lakehouse modelling and role-based access control tailored to your existing cloud footprint."
+    },
+    {
+      key: "bi",
+      category: "Business Intelligence & Analytics",
+      tools: ["Power BI", "Tableau", "SQL", "DAX", "Power Query"],
+      purpose: "Dimensional modelling, reconciled semantic layers, KPI reporting frameworks and interactive executive dashboards."
+    },
+    {
+      key: "ai",
+      category: "AI, Machine Learning & Automation",
+      tools: ["Machine Learning", "Python", "Apache Spark", "Databricks"],
+      purpose: "Predictive modelling, analytical scoring, entity/network analysis and practical workflow automation grounded in clean, validated inputs."
+    },
+    {
+      key: "enterprise",
+      category: "Enterprise Systems & Governance",
+      tools: ["Workday", "Visier", "IICS", "SQL"],
+      purpose: "Workforce and enterprise integration support, security model reviews, data reconciliation and operational go-live readiness."
+    }
+  ],
+
+  audiences: [
+    {
+      num: "01",
+      group: "Startups & growing businesses",
+      tone: "mint",
+      need: "Replacing early ad-hoc spreadsheets with clean warehouse tables, automated reporting and dependable KPIs without enterprise bloat.",
+      focus: "Modular cloud ingestion, core KPI frameworks and fast executive visibility."
+    },
+    {
+      num: "02",
+      group: "Small and medium-sized enterprises",
+      tone: "blue",
+      need: "Connecting finance, CRM, ERP and operations tools so weekly and monthly reporting no longer relies on manual consolidation.",
+      focus: "Pipeline automation, source-to-report reconciliation and Power BI / Tableau reporting."
+    },
+    {
+      num: "03",
+      group: "Enterprise data & analytics teams",
+      tone: "lilac",
+      need: "Additional senior engineering, integration, security-model review or delivery partnership capacity during complex workstreams.",
+      focus: "Scoped ETL/ELT engineering, Databricks/Snowflake modelling and structured co-delivery."
+    },
+    {
+      num: "04",
+      group: "Healthcare & life sciences organisations",
+      tone: "blush",
+      need: "Careful handling of multi-source operational, commercial or stakeholder data requiring strict lineage and reconciliation discipline.",
+      focus: "Validated ETL workflows, entity mapping, network analytics and governance controls."
+    },
+    {
+      num: "05",
+      group: "Businesses modernising data infrastructure",
+      tone: "mint",
+      need: "Moving cleanly off fragile scripts and legacy reporting workbooks onto maintainable cloud warehouses and applied analytics.",
+      focus: "Architecture planning, phased migration, pipeline rescue and applied ML readiness."
+    }
+  ],
+
+  whyUs: [
+    {
+      title: "Technically capable, hands-on delivery",
+      detail: "Direct engineering and analytical involvement across Python, SQL, Spark, cloud data platforms and BI tools — not layers of account management."
+    },
+    {
+      title: "Practical implementation experience",
+      detail: "Grounded in real-world data engineering, healthcare/life-sciences environments, Workday integrations and Visier governance reviews."
+    },
+    {
+      title: "Cross-functional data, BI and AI fluency",
+      detail: "Bridges upstream pipeline reliability, warehouse modelling, executive dashboarding and practical machine learning workflows as one connected system."
+    },
+    {
+      title: "Flexible consulting & engagement structures",
+      detail: "Whether you need a focused diagnostic assessment, a scoped pipeline or BI project, or collaborative capacity beside internal engineers."
+    },
+    {
+      title: "Built to be maintained and understood",
+      detail: "Prioritises clean architecture, validation checks, clear naming and operational runbooks so your team can operate the solution long-term."
     }
   ],
 
@@ -311,74 +391,55 @@ export const SITE = {
     {
       num: "01",
       title: "Project-based engagement",
-      tone: "lilac",
-      forWho: "Clearly defined data engineering, integration or analytics requirements.",
-      description: "Ideal when you have a specific goal — such as rescuing an unstable pipeline, consolidating reporting into Power BI or building a cloud warehouse layer — with agreed milestones and deliverables."
+      forWho: "Clearly defined pipeline, BI, warehouse or applied ML deliverables.",
+      description: "Ideal when you have a focused objective — such as stabilising failing pipelines, consolidating reporting in Power BI/Tableau or building a cloud warehouse layer — delivered against agreed milestones."
     },
     {
       num: "02",
-      title: "Assessment and advisory",
-      tone: "mint",
-      forWho: "Organisations that need help understanding their existing data environment and identifying improvements.",
-      description: "A focused diagnostic engagement to review current workflows, uncover where data quality or reporting breaks down and outline a practical, prioritised plan before committing to a larger build."
+      title: "Assessment & advisory",
+      forWho: "Organisations wanting technical clarity before committing to a build.",
+      description: "A structured review of current systems, data quality bottlenecks and reporting rules, resulting in a clear prioritised roadmap."
     },
     {
       num: "03",
       title: "Delivery partnership",
-      tone: "blue",
-      forWho: "Technology companies and consultancies that need complementary data engineering and analytics support.",
-      description: "Structured collaboration alongside your existing software, BI or cloud team on scoped client workstreams — including behind-the-scenes support where arranged."
+      forWho: "Software, BI and cloud teams needing dependable extra engineering capacity.",
+      description: "Structured collaboration alongside your internal engineers or consulting team using your shared repositories and delivery standards."
     }
   ],
 
   faqs: [
     {
-      q: "What kind of businesses do you work with?",
-      a: "We work with small and medium-sized businesses, healthcare and life sciences teams, SaaS and technology companies, education businesses, and software or BI consultancies across the US, UK and Europe that need dependable data engineering or analytics."
+      q: "What types of projects do you take on?",
+      a: "We work across data engineering (ETL/ELT pipelines, cloud warehouses and lakehouses), business intelligence (Power BI and Tableau dashboards, KPI frameworks and semantic modelling), practical AI and machine learning applications, and data strategy or governance reviews."
     },
     {
-      q: "Do you work with small and medium-sized businesses?",
-      a: "Yes. Small and medium-sized businesses are a core focus. We design right-sized data foundations and reporting systems without enterprise bloat or unnecessary software licences."
+      q: "Can you work with our existing data infrastructure?",
+      a: "Yes. We adapt to your existing stack first whenever it supports the workload cleanly — across Python, SQL, Apache Spark, Databricks, Snowflake, AWS, Azure, Power BI, Tableau, IICS, Workday and Visier — improving reliability before recommending any platform change."
     },
     {
-      q: "Can you improve an existing data pipeline?",
-      a: "Yes. Through Data Pipeline Rescue, we audit existing ETL/ELT workflows, identify why jobs fail or run slowly, add data quality checks and stabilise integrations without forcing an unnecessary rebuild."
+      q: "Do you offer project-based engagements?",
+      a: "Yes. Many clients engage us for a scoped project with clear milestones and deliverables, or begin with a short diagnostic assessment before agreeing a wider implementation."
     },
     {
-      q: "Can you work with our current technology stack?",
-      a: "In most cases, yes. We regularly work across Python, SQL, PySpark, Snowflake, Databricks, AWS, Azure, Power BI, Tableau, IICS, Workday and Visier, adapting to the tools your team already owns where they fit the problem."
-    },
-    {
-      q: "Do we need to migrate our data to a new platform?",
-      a: "Not necessarily. If your existing database, cloud storage or BI tool can support the workload cleanly, we improve what you have first and only recommend a new platform when clear technical constraints justify it."
-    },
-    {
-      q: "Can you help us build Power BI or Tableau dashboards?",
-      a: "Yes. We handle both the underlying data modelling (SQL, Power Query, DAX) and the interactive dashboard design in Power BI or Tableau so visuals are backed by accurate, reconciled metrics."
-    },
-    {
-      q: "Do you provide project-based engagement?",
-      a: "Yes. Most engagements are structured around clearly defined project milestones and deliverables, or a short initial assessment before a build."
-    },
-    {
-      q: "Can you work alongside our existing development team?",
-      a: "Yes. Through our Data Engineering Delivery Partner model, we collaborate directly with internal product engineers, software agencies and BI consultancies using shared repositories and agreed code standards."
+      q: "Can you work with our internal engineering or analytics team?",
+      a: "Yes. We regularly collaborate directly alongside internal software engineers, analysts and technology consultancies using shared repositories, documented pull requests and transparent handover practices."
     },
     {
       q: "How does the initial consultation work?",
-      a: "It is an exploratory conversation with founder Tarun Tiwari to understand your business challenge, current systems and desired outcome, and to confirm whether Sushil Consulting is a practical fit."
+      a: "It starts with an exploratory conversation with founder Tarun Tiwari to understand your business goals, current systems, bottlenecks and timelines — so we can tell you honestly whether and how we can help."
+    },
+    {
+      q: "Do you support ongoing maintenance and improvement?",
+      a: "Yes. Every build includes documentation and team walkthroughs so you can run systems independently, and where ongoing optimisation or support is helpful, continuing arrangements can be discussed cleanly based on scope."
     },
     {
       q: "How is a project scoped and priced?",
-      a: "Scope, deliverables, timelines and commercial pricing are agreed after the discovery and assessment conversation based on the actual complexity and requirements — rather than arbitrary fixed packages."
+      a: "Scope, deliverables, timelines and commercial terms are defined after our discovery and assessment conversation according to the actual technical complexity and business goals."
     },
     {
       q: "Do you work remotely with international clients?",
-      a: "Yes. Sushil Consulting operates remotely and primarily supports clients and delivery partners in the United States, United Kingdom and Europe."
-    },
-    {
-      q: "What information should we prepare before contacting you?",
-      a: "A short summary of the problem you want to solve, the main systems or spreadsheets involved, what a useful outcome looks like and any target timelines. There is no need to share sensitive data or credentials during an initial enquiry."
+      a: "Yes. Sushil Consulting works remotely with organisations across the United States, United Kingdom and Europe."
     }
   ]
 };

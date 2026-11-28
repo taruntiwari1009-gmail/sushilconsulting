@@ -534,233 +534,62 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Functional Illustrative Analytics Demonstration
+     6. Raw Data to Business Intelligence Stepper
      ------------------------------------------------------------------------ */
-  function initStudioDashboard() {
-    const root = document.querySelector("[data-studio-dash]");
+  function initRawToBiStepper() {
+    const root = document.querySelector("[data-raw-to-bi]");
     if (!root) return;
 
-    const views = {
-      health: {
-        kpis: [
-          { label: "Pipeline Run Stability", base: 98.4, unit: "%", sub: "Scheduled jobs completed", series: [68, 76, 82, 89, 94, 98.4] },
-          { label: "Schema Compliance", base: 99.2, unit: "%", sub: "Contracts passing validation", series: [74, 81, 86, 92, 96, 99.2] },
-          { label: "Sync Latency", base: 14, unit: " min", sub: "Median extract-to-warehouse", series: [48, 39, 31, 24, 18, 14] },
-          { label: "Retry Recovery", base: 96, unit: "%", sub: "Transient errors auto-resolved", series: [52, 64, 75, 84, 91, 96] }
-        ],
-        relation: "Improving schema validation upfront prevents downstream transformation stalls and lowers manual Monday-morning triage.",
-        breakdown: [
-          { name: "ERP & Operations Connector", all: 97, ops: 98, com: 86 },
-          { name: "CRM & Subscription Sync", all: 95, ops: 84, com: 97 },
-          { name: "Warehouse Transform Layer", all: 99, ops: 99, com: 98 }
-        ]
+    const stages = [
+      {
+        num: "01 · RAW DATA & GOVERNANCE",
+        title: "Controlled ingestion, licence verification and privacy stripping",
+        detail: "Before processing starts, we audit dataset rights (CC BY 4.0), strip sensitive fields (customer names, emails, masked keys, street addresses), and isolate raw files outside production assets.",
+        why: "Prevents compliance surprises, keeps personal data out of analytical layers, and guarantees raw files never clog reporting performance."
       },
-      quality: {
-        kpis: [
-          { label: "Completeness Pass Rate", base: 99.1, unit: "%", sub: "Required fields populated", series: [70, 79, 85, 91, 96, 99.1] },
-          { label: "Key Uniqueness", base: 100, unit: "%", sub: "Duplicate primary keys blocked", series: [82, 88, 93, 97, 99, 100] },
-          { label: "Reconciliation Match", base: 99.5, unit: "%", sub: "Source-to-report tie-out", series: [71, 78, 86, 92, 97, 99.5] },
-          { label: "Quarantined Rows", base: 0.4, unit: "%", sub: "Isolated before BI refresh", series: [4.8, 3.6, 2.4, 1.5, 0.8, 0.4] }
-        ],
-        relation: "Quarantining malformed records at ingestion keeps executive totals aligned even when an upstream application changes format.",
-        breakdown: [
-          { name: "Null & Type Assertions", all: 99, ops: 99, com: 98 },
-          { name: "Cross-System ID Mapping", all: 94, ops: 92, com: 96 },
-          { name: "Financial Tie-Out Checks", all: 98, ops: 97, com: 99 }
-        ]
+      {
+        num: "02 · DATA ENGINEERING & CLEANING",
+        title: "Automated schema validation, date parsing and status isolation",
+        detail: "Python and Pandas pipelines verify unique Order Item IDs (180,519 rows), parse 37 calendar months cleanly, normalise Spanish country names, and separate canceled/fraud records from active dispatches.",
+        why: "Eliminates silent upstream failures and prevents stale or canceled records from skewing executive totals."
       },
-      operational: {
-        kpis: [
-          { label: "On-Time Fulfilment", base: 95.8, unit: "%", sub: "Orders shipped within SLA", series: [82, 85, 88, 91, 94, 95.8] },
-          { label: "Cycle Visibility", base: 4, unit: " hrs", sub: "Reporting lag after close", series: [48, 36, 24, 14, 8, 4] },
-          { label: "Exception Resolution", base: 91, unit: "%", sub: "Bottlenecks flagged same-day", series: [46, 58, 69, 78, 86, 91] },
-          { label: "Capacity Balance", base: 87, unit: "%", sub: "Team utilisation visibility", series: [62, 68, 74, 79, 84, 87] }
-        ],
-        relation: "Shrinking reporting lag from days to hours lets operations leads address regional bottlenecks before backlogs compound.",
-        breakdown: [
-          { name: "Order & Fulfilment Flow", all: 96, ops: 97, com: 89 },
-          { name: "Inventory & Capacity Sync", all: 91, ops: 94, com: 85 },
-          { name: "Service SLA Tracking", all: 93, ops: 95, com: 90 }
-        ]
+      {
+        num: "03 · DATA MODELLING",
+        title: "Order-grain deduplication and multi-dimensional cubes",
+        detail: "Because a single Order Id can span up to 5 categories, order-level metrics are deduplicated at Order Id grain (65,752 unique orders) into compact monthly/market/category/mode cubes (324 KB).",
+        why: "Eliminates subtle double-counting in dashboards while shrinking 95 MB raw CSVs by over 99% for rapid exploration."
       },
-      reporting: {
-        kpis: [
-          { label: "KPI Definition Alignment", base: 100, unit: "%", sub: "Shared semantic model rules", series: [45, 62, 78, 88, 95, 100] },
-          { label: "Automated Packs", base: 94, unit: "%", sub: "Manual spreadsheet prep removed", series: [34, 48, 64, 77, 88, 94] },
-          { label: "Refresh Cadence", base: 24, unit: "x/mo", sub: "Scheduled morning updates", series: [4, 8, 12, 16, 20, 24] },
-          { label: "Leadership Adoption", base: 92, unit: "%", sub: "Weekly active decision views", series: [42, 56, 69, 80, 87, 92] }
-        ],
-        relation: "Consolidating metric logic inside one warehouse semantic layer removes conflicting departmental spreadsheets.",
-        breakdown: [
-          { name: "Executive Performance View", all: 96, ops: 92, com: 98 },
-          { name: "Department Margin Packs", all: 91, ops: 89, com: 94 },
-          { name: "Automated Distribution", all: 95, ops: 94, com: 96 }
-        ]
+      {
+        num: "04 · ANALYTICS & KPI ENGINEERING",
+        title: "Explicit metric formulas paired with visual cross-filtering",
+        detail: "Every KPI (Realised Net Sales, AOV, Avg Delivery Days, On-Time Rate) and chart reads from the identical filtered population with clickable categories, markets and shipping modes.",
+        why: "Builds executive trust when sales, finance and operations see identical reconciled definitions across every chart."
+      },
+      {
+        num: "05 · BUSINESS DECISIONS",
+        title: "Surface real bottlenecks rather than passive numbers",
+        detail: "Dynamic observations highlight concrete gaps — such as First Class SLA promises running 100% late against multi-day physical transit — paired directly with next-step recommendations.",
+        why: "Turns passive reporting into clear operational priorities around SLAs, high-margin lines and regional planning."
       }
-    };
+    ];
 
-    const periodLabels = {
-      "30d": ["W1", "W2", "W3", "W4", "W5", "Now"],
-      "90d": ["M1", "M2", "M3", "M4", "M5", "M6"],
-      "12m": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"]
-    };
+    const btns = root.querySelectorAll("[data-exp-stage]");
+    const numEl = root.querySelector("[data-arch-num]");
+    const titleEl = root.querySelector("[data-arch-title]");
+    const detailEl = root.querySelector("[data-arch-detail]");
+    const whyEl = root.querySelector("[data-arch-why]");
 
-    const periodFactor = { "30d": 0.98, "90d": 1, "12m": 1.02 };
-    const domainOffset = { all: 0, ops: 1.1, com: -1.3 };
-
-    let currentView = "health";
-    let currentPeriod = "90d";
-    let currentDomain = "all";
-    let currentKpiIdx = 0;
-    let currentPtIdx = 5;
-
-    const viewTabs = root.querySelectorAll("[data-dash-view]");
-    const periodSelect = root.querySelector("[data-dash-period]");
-    const domainBtns = root.querySelectorAll("[data-dash-domain]");
-    const kpiBtns = root.querySelectorAll("[data-dash-kpi]");
-    const titleEl = root.querySelector("[data-dash-chart-title]");
-    const tooltipEl = root.querySelector("[data-dash-tooltip]");
-    const areaEl = root.querySelector("[data-dash-area]");
-    const lineEl = root.querySelector("[data-dash-line]");
-    const pointsGroup = root.querySelector("[data-dash-points]");
-    const xLabelsGroup = root.querySelector("[data-dash-xlabels]");
-    const breakdownEl = root.querySelector("[data-dash-breakdown]");
-    const relationEl = root.querySelector("[data-dash-relation]");
-
-    const formatVal = (val, unit) => {
-      if (unit === "%") return `${Math.min(100, Math.max(0, val)).toFixed(1).replace(/\.0$/, "")}%`;
-      return `${Math.max(1, Math.round(val))}${unit}`;
-    };
-
-    const renderDashboard = () => {
-      const v = views[currentView];
-      if (!v) return;
-
-      viewTabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.dashView === currentView)));
-      domainBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dashDomain === currentDomain)));
-      kpiBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === currentKpiIdx)));
-
-      v.kpis.forEach((k, i) => {
-        const lEl = root.querySelector(`[data-kpi-l${i}]`);
-        const vEl = root.querySelector(`[data-kpi-v${i}]`);
-        const sEl = root.querySelector(`[data-kpi-s${i}]`);
-        const adjusted = k.unit === "%" ? Math.min(100, k.base * periodFactor[currentPeriod] + domainOffset[currentDomain] * 0.4) : k.base;
-        if (lEl) lEl.textContent = k.label;
-        if (vEl) vEl.textContent = formatVal(adjusted, k.unit);
-        if (sEl) sEl.textContent = k.sub;
-      });
-
-      const activeKpi = v.kpis[currentKpiIdx] || v.kpis[0];
-      const labels = periodLabels[currentPeriod];
-      const periodName = periodSelect?.options[periodSelect.selectedIndex]?.text || "Last Quarter";
-      if (titleEl) titleEl.textContent = `${activeKpi.label} — ${periodName} (Sample)`;
-
-      const series = activeKpi.series.map((raw) =>
-        activeKpi.unit === "%" ? Math.min(100, Math.max(5, raw * periodFactor[currentPeriod] + domainOffset[currentDomain] * 0.5)) : raw
-      );
-      const minVal = Math.min(...series);
-      const maxVal = Math.max(...series);
-      const span = maxVal - minVal || 1;
-      const xs = [40, 132, 224, 316, 408, 500];
-      const ys = series.map((val) => 142 - ((val - minVal) / span) * 112);
-
-      const linePath = xs.map((x, i) => `${i === 0 ? "M" : "L"}${x} ${ys[i].toFixed(1)}`).join(" ");
-      const areaPath = `${linePath} L500 156 L40 156 Z`;
-      if (lineEl) lineEl.setAttribute("d", linePath);
-      if (areaEl) areaEl.setAttribute("d", areaPath);
-
-      if (pointsGroup) {
-        pointsGroup.replaceChildren(
-          ...xs.map((x, i) => {
-            const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-            c.setAttribute("cx", String(x));
-            c.setAttribute("cy", ys[i].toFixed(1));
-            c.setAttribute("r", i === currentPtIdx ? "6.5" : "4.5");
-            c.setAttribute("fill", i === currentPtIdx ? "#5a46a8" : "#ffffff");
-            c.setAttribute("stroke", "#5a46a8");
-            c.setAttribute("stroke-width", "2.2");
-            c.setAttribute("tabindex", "0");
-            c.setAttribute("class", "studio-point-btn");
-            c.setAttribute("aria-label", `${labels[i]} sample value ${formatVal(series[i], activeKpi.unit)}`);
-            const updatePt = () => {
-              currentPtIdx = i;
-              if (tooltipEl) tooltipEl.textContent = `Sample ${labels[i]} · ${formatVal(series[i], activeKpi.unit)}`;
-              pointsGroup.querySelectorAll("circle").forEach((pt, idx) => {
-                pt.setAttribute("r", idx === i ? "6.5" : "4.5");
-                pt.setAttribute("fill", idx === i ? "#5a46a8" : "#ffffff");
-              });
-            };
-            c.addEventListener("mouseenter", updatePt);
-            c.addEventListener("focus", updatePt);
-            c.addEventListener("click", updatePt);
-            return c;
-          })
-        );
-      }
-
-      if (xLabelsGroup) {
-        xLabelsGroup.replaceChildren(
-          ...xs.map((x, i) => {
-            const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
-            t.setAttribute("x", String(x));
-            t.setAttribute("y", "176");
-            t.setAttribute("text-anchor", "middle");
-            t.textContent = labels[i];
-            return t;
-          })
-        );
-      }
-
-      if (tooltipEl) {
-        tooltipEl.textContent = `Sample ${labels[currentPtIdx]} · ${formatVal(series[currentPtIdx], activeKpi.unit)}`;
-      }
-
-      if (breakdownEl) {
-        breakdownEl.replaceChildren(
-          ...v.breakdown.map((row) => {
-            const pct = row[currentDomain];
-            const wrap = document.createElement("div");
-            wrap.className = "breakdown-row";
-            wrap.innerHTML = `<div class="breakdown-row-head"><span>${row.name}</span><span>${pct}%</span></div><div class="breakdown-track"><div class="breakdown-fill" style="width:${pct}%"></div></div>`;
-            return wrap;
-          })
-        );
-      }
-
-      if (relationEl) {
-        relationEl.innerHTML = `<strong>Metric Relationship:</strong> ${v.relation}`;
-      }
-    };
-
-    viewTabs.forEach((t) => {
-      t.addEventListener("click", () => {
-        currentView = t.dataset.dashView;
-        currentKpiIdx = 0;
-        currentPtIdx = 5;
-        renderDashboard();
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = stages[Number(btn.dataset.expStage)];
+        if (!s) return;
+        btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        if (numEl) numEl.textContent = s.num;
+        if (titleEl) titleEl.textContent = s.title;
+        if (detailEl) detailEl.textContent = s.detail;
+        if (whyEl) whyEl.textContent = s.why;
       });
     });
-
-    periodSelect?.addEventListener("change", () => {
-      currentPeriod = periodSelect.value;
-      renderDashboard();
-    });
-
-    domainBtns.forEach((b) => {
-      b.addEventListener("click", () => {
-        currentDomain = b.dataset.dashDomain;
-        renderDashboard();
-      });
-    });
-
-    kpiBtns.forEach((b, i) => {
-      b.addEventListener("click", () => {
-        currentKpiIdx = i;
-        renderDashboard();
-      });
-    });
-
-    renderDashboard();
   }
 
   /* ------------------------------------------------------------------------
@@ -1066,66 +895,16 @@
     });
   }
 
-  function initExperienceStepper() {
-    const root = document.querySelector("[data-exp-pipeline]");
-    if (!root) return;
-
-    const stages = [
-      {
-        num: "STAGE 01",
-        title: "Verify commercial, redistribution and attribution terms before ingestion.",
-        detail: "Public datasets are audited at source. For example, Olist Kaggle data (CC BY-NC-SA 4.0) was excluded due to NonCommercial terms and substituted with DataCo (Mendeley Data, CC BY 4.0)."
-      },
-      {
-        num: "STAGE 02",
-        title: "Drop direct/masked identifiers and enforce schema and uniqueness checks.",
-        detail: "Emails, names, passwords, street addresses and image URLs are dropped immediately in Python before asserting unique Order Item IDs and valid dates."
-      },
-      {
-        num: "STAGE 03",
-        title: "Deduplicate multi-item orders to eliminate inflated KPIs and averages.",
-        detail: "Because one order can span up to 5 categories across multiple line items, order-level metrics (orders, AOV, delivery days) are deduplicated at Order Id grain."
-      },
-      {
-        num: "STAGE 04",
-        title: "Compress 95 MB raw CSV into a 324 KB filterable analytical payload.",
-        detail: "Instead of shipping millions of raw cells to the browser, Pandas aggregates exact fact cubes across months, markets, categories and shipping modes."
-      },
-      {
-        num: "STAGE 05",
-        title: "Every KPI card and chart recalculates from the same filtered slice.",
-        detail: "Lazy-loaded visualisations react instantaneously in the browser with clear formula definitions, data limitations and evidence-backed insights."
-      }
-    ];
-
-    const btns = root.querySelectorAll("[data-exp-stage]");
-    const numEl = root.querySelector("[data-arch-num]");
-    const titleEl = root.querySelector("[data-arch-title]");
-    const detailEl = root.querySelector("[data-arch-detail]");
-
-    btns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const s = stages[Number(btn.dataset.expStage)];
-        if (!s) return;
-        btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        if (numEl) numEl.textContent = s.num;
-        if (titleEl) titleEl.textContent = s.title;
-        if (detailEl) detailEl.textContent = s.detail;
-      });
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     initScrollOrientation();
     initRevealsAndMicro();
     initHeroEcosystem();
     initProblemExplorer();
     initServiceStudio();
-    initStudioDashboard();
+    initRawToBiStepper();
     initTechMatrix();
     initProcessThread();
     initAccordions();
     initContactForm();
-    initExperienceStepper();
   });
 })();

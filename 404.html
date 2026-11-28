@@ -44,16 +44,16 @@
 <body>
   <main class="card">
     <span class="eyebrow">404 · Page Not Found</span>
-    <h1>Return to our <em>consulting homepage.</em></h1>
-    <p>Everything about Sushil Consulting — our capabilities, process, technical stack, FAQs and contact — is available on the main website.</p>
-    <a class="btn" id="home-link" href="./index.html">Explore Sushil Consulting <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <h1>The Data Experience now lives on our <em>main homepage.</em></h1>
+    <p>Everything — including the interactive E-commerce Intelligence demonstration, our capabilities, process, FAQs and contact — is integrated on one seamless page.</p>
+    <a class="btn" id="home-link" href="./index.html#explore-data">Explore Sushil Consulting <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </main>
   <script>
     (function () {
       var link = document.getElementById("home-link");
       if (!link) return;
       var parts = window.location.pathname.split("/").filter(Boolean);
-      link.setAttribute("href", parts[0] === "sushilconsulting" ? "/sushilconsulting/" : "/");
+      link.setAttribute("href", parts[0] === "sushilconsulting" ? "/sushilconsulting/#explore-data" : "/#explore-data");
     })();
   </script>
 </body>

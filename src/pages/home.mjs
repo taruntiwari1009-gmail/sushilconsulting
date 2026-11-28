@@ -6,17 +6,18 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
   const firstCap = SITE.capabilities[0];
   const firstStep = SITE.processSteps[0];
   const normalizedBase = siteUrl.replace(/\/+$/, "");
+  const dashScript = `./assets/js/ecommerce-dashboard.js?v=${versions.dashJsVersion || "1"}`;
 
   const bodyContent = `
-  <!-- 01. HERO — CONCISE POSITIONING + LIVING ARCHITECTURE DIAGRAM -->
+  <!-- 01. HERO — WHO WE ARE & PROBLEMS WE SOLVE -->
   <section class="hero-opening" data-section-id="top" data-section-label="Overview">
     <div class="container hero-layout">
       <div class="hero-copy">
         <span class="eyebrow">Sushil Consulting · Data, Analytics &amp; Applied AI</span>
         <h1 class="display-xl">Turn fragmented data into <span class="serif-accent">dependable decisions.</span></h1>
-        <p class="lead">We help growing businesses and data teams unify disconnected systems, strengthen pipelines and turn raw data into reliable BI and practical AI.</p>
+        <p class="lead">We help growing businesses and data teams unify disconnected systems, fix unreliable pipelines and turn raw data into clear BI and practical AI.</p>
 
-        <ul class="hero-capabilities" aria-label="Core pillars">
+        <ul class="hero-capabilities" aria-label="Core areas of support">
           <li>Data Engineering &amp; Cloud Warehouses</li>
           <li>Power BI &amp; Tableau Decision Reporting</li>
           <li>Applied Machine Learning &amp; Automation</li>
@@ -24,7 +25,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
 
         <div class="btn-group">
           <a class="btn btn-primary" href="#contact" data-magnetic>Discuss a project ${ARROW_UP_RIGHT}</a>
-          <a class="btn btn-secondary" href="#services">Explore our capabilities</a>
+          <a class="btn btn-secondary" href="#explore-data">Explore the data</a>
         </div>
       </div>
 
@@ -122,12 +123,12 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 02. THE PROBLEMS WE SOLVE (SCANNABLE INTERACTIVE DOSSIER) -->
-  <section class="section problem-section" id="problems" data-section-id="services" data-section-label="Problems We Solve" data-problem-story>
+  <!-- 02. BUSINESS CHALLENGES -->
+  <section class="section problem-section" id="problems" data-section-id="problems" data-section-label="Challenges" data-problem-story>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
-          <span class="eyebrow">The Problems We Solve</span>
+          <span class="eyebrow">Business Challenges</span>
           <h2 class="display-lg">Spot the bottleneck slowing down decisions.</h2>
           <p class="lead">Select a challenge to compare the fragmented baseline with a connected data foundation.</p>
         </div>
@@ -219,15 +220,316 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           </div>
 
           <div class="context-cta-strip">
-            <span>Recognise this bottleneck?</span>
-            <a class="btn-inline" href="#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
+            <span>See how clean modelling resolves these issues live below.</span>
+            <a class="btn-inline" href="#explore-data">Explore real data ${ARROW_UP_RIGHT}</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03. OUR CAPABILITIES (CONCISE 4-PILLAR EXPLORER) -->
+  <!-- 03. EMBEDDED INTERACTIVE DATA EXPERIENCE (REAL PUBLIC DATASET) -->
+  <section class="section embedded-exp-section" id="explore-data" data-section-id="explore-data" data-section-label="Explore Data" data-ecom-dashboard data-json-url="./assets/data/ecommerce-intelligence.json">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-main">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span class="eyebrow">The Data Experience</span>
+            <span class="tag tag--lavender">Interactive demonstration · Public historical dataset</span>
+          </div>
+          <h2 class="display-lg" style="margin-top:12px;">Don't just look at the data. <span class="serif-accent">Explore it.</span></h2>
+          <p class="lead">Explore a real-world dataset and see how business intelligence transforms raw information into actionable insights.</p>
+        </div>
+
+        <div class="exp-meta-badges">
+          <span class="tag tag--mint">CC BY 4.0 · Verified Source</span>
+          <span class="tag" data-meta-processed>Processing metadata…</span>
+        </div>
+      </div>
+
+      <!-- Unified Filter Panel -->
+      <div class="dash-filter-bar reveal" role="region" aria-label="Interactive dashboard filters">
+        <div class="dash-filter-controls">
+          <div class="dash-filter-field">
+            <label for="f-start-month">From month</label>
+            <select id="f-start-month" data-f-start disabled></select>
+          </div>
+          <div class="dash-filter-field">
+            <label for="f-end-month">To month</label>
+            <select id="f-end-month" data-f-end disabled></select>
+          </div>
+          <div class="dash-filter-field">
+            <label for="f-category">Product Category</label>
+            <select id="f-category" data-f-category disabled>
+              <option value="all">All Categories (50)</option>
+            </select>
+          </div>
+          <div class="dash-filter-field">
+            <label for="f-market">Global Market</label>
+            <select id="f-market" data-f-market disabled>
+              <option value="all">All Markets (5)</option>
+            </select>
+          </div>
+          <div class="dash-filter-field">
+            <label for="f-mode">Shipping Mode</label>
+            <select id="f-mode" data-f-mode disabled>
+              <option value="all">All Modes (4)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary dash-reset-btn" data-f-reset disabled>Reset filters</button>
+        </div>
+        <div class="dash-active-bar">
+          <span class="dash-active-summary" data-f-summary aria-live="polite">Preparing interactive dataset (scrolls into view cleanly)…</span>
+          <span class="dash-unit-note" data-grain-note>Order-grain deduplicated · USD</span>
+        </div>
+      </div>
+
+      <!-- LoadingState -->
+      <div class="dash-state-box" data-state-loading>
+        <div class="dash-spinner" aria-hidden="true"></div>
+        <strong>Loading E-commerce &amp; Supply Chain Intelligence…</strong>
+        <p>Fetching pre-aggregated order and category cubes (` + "`324 KB`" + ` · CC BY 4.0 historical records).</p>
+      </div>
+
+      <!-- ErrorState -->
+      <div class="dash-state-box dash-state-box--error" data-state-error hidden role="alert">
+        <strong>Interactive dataset unavailable right now</strong>
+        <p data-error-msg>We could not load the aggregated data file. The rest of the website remains fully available.</p>
+        <button type="button" class="btn btn-primary" data-retry-btn>Retry loading dataset</button>
+      </div>
+
+      <!-- EmptyState -->
+      <div class="dash-state-box" data-state-empty hidden>
+        <strong>No orders match this filter combination</strong>
+        <p>Adjust your month window or reset a market, category or shipping filter to view records.</p>
+        <button type="button" class="btn btn-primary" data-empty-reset>Reset all filters</button>
+      </div>
+
+      <!-- Ready Workspace (Immediately visible upon scroll/load without needing tab clicks) -->
+      <div data-dash-ready hidden>
+        <!-- A. Executive KPI Strip (Horizontally scrollable with snap on mobile) -->
+        <div class="dash-kpi-rail-wrap">
+          <div class="dash-kpi-strip" data-kpi-cards role="region" aria-label="Executive metrics for selected slice"></div>
+          <span class="dash-scroll-hint mono-index" aria-hidden="true">SWIPE METRICS →</span>
+        </div>
+
+        <!-- Internal Segmented Navigation (Zero page navigation) -->
+        <div class="dash-view-nav" role="tablist" aria-label="Explore dashboard dimensions">
+          <button type="button" class="dash-view-tab" role="tab" aria-selected="true" data-dash-tab="overview">Overview &amp; Insights</button>
+          <button type="button" class="dash-view-tab" role="tab" aria-selected="false" data-dash-tab="sales">Sales &amp; Categories</button>
+          <button type="button" class="dash-view-tab" role="tab" aria-selected="false" data-dash-tab="customers">Geographic &amp; Markets</button>
+          <button type="button" class="dash-view-tab" role="tab" aria-selected="false" data-dash-tab="operations">Delivery &amp; Operations</button>
+        </div>
+
+        <!-- VIEW: OVERVIEW (Primary Trend + Top Categories + Live Filtered Insights — visible immediately!) -->
+        <div class="dash-tab-panel" data-tab-panel="overview">
+          <div class="dash-chart-grid-2">
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h3 data-ts-title>Monthly Realised Sales (USD)</h3>
+                  <p data-ts-sub>Excludes CANCELED &amp; SUSPECTED_FRAUD · Hover or focus points</p>
+                </div>
+                <div class="dash-metric-switch" role="group" aria-label="Switch trend metric">
+                  <button type="button" class="studio-tab-btn" aria-selected="true" data-ts-metric="net">Sales</button>
+                  <button type="button" class="studio-tab-btn" aria-selected="false" data-ts-metric="orders">Orders</button>
+                  <button type="button" class="studio-tab-btn" aria-selected="false" data-ts-metric="aov">AOV</button>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+                <div class="studio-tooltip" data-ts-tooltip aria-live="polite">—</div>
+              </div>
+              <div class="dash-svg-host" data-chart-trend></div>
+            </article>
+
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h3>Top Categories by Realised Sales</h3>
+                  <p>Click any bar to cross-filter every KPI and insight</p>
+                </div>
+              </div>
+              <div class="dash-svg-host" data-chart-categories></div>
+            </article>
+          </div>
+
+          <!-- Dynamic Filtered Insights Panel ("What the data tells us") -->
+          <div class="dash-insights-wrap">
+            <div class="dash-block-head" style="margin-bottom:14px;">
+              <div>
+                <span class="mono-index" style="color:var(--accent-violet);">WHAT THE DATA TELLS US</span>
+                <h3 class="display-md" style="margin-top:4px;">Observations calculated from your active filter slice</h3>
+              </div>
+              <span class="tag tag--mint" data-insight-scope>Full Dataset · Live Recalculation</span>
+            </div>
+            <div class="dash-insights-grid" data-insight-cards></div>
+          </div>
+        </div>
+
+        <!-- VIEW: SALES & CATEGORY EXPLORER -->
+        <div class="dash-tab-panel" data-tab-panel="sales" hidden>
+          <div class="dash-card">
+            <div class="dash-block-head" style="margin-bottom:14px;">
+              <div>
+                <h3>All 50 Product Categories (Filtered Slice)</h3>
+                <p style="margin:3px 0 0;font-size:13px;color:var(--muted-grey);">Search by category name or click Focus to isolate that line everywhere</p>
+              </div>
+              <div class="dash-search-wrap">
+                <label class="sr-only" for="cat-search-input">Search product categories</label>
+                <input id="cat-search-input" type="search" class="dash-search-input" placeholder="Search 50 categories…" data-cat-search>
+              </div>
+            </div>
+            <div class="dash-table-wrap">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col">Orders</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Realised Sales ($)</th>
+                    <th scope="col">Profit ($)</th>
+                    <th scope="col">Late Rate</th>
+                    <th scope="col">Filter</th>
+                  </tr>
+                </thead>
+                <tbody data-cat-table-body></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW: CUSTOMERS & GEOGRAPHIC MARKETS -->
+        <div class="dash-tab-panel" data-tab-panel="customers" hidden>
+          <div class="dash-chart-grid-2">
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h3>Global Markets Breakdown</h3>
+                  <p>Click a market bar to filter all metrics and charts to that region</p>
+                </div>
+              </div>
+              <div class="dash-svg-host" data-chart-markets></div>
+            </article>
+
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h3>Top Destination Countries</h3>
+                  <p>Order Country volume &amp; late-delivery rate (store coords excluded for honest buyer geography)</p>
+                </div>
+              </div>
+              <div class="dash-country-list" data-country-bars></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- VIEW: DELIVERY & OPERATIONS -->
+        <div class="dash-tab-panel" data-tab-panel="operations" hidden>
+          <div class="dash-chart-grid-2">
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h3>Actual vs Scheduled Days by Shipping Mode</h3>
+                  <p>Click a shipping mode to cross-filter · Shows SLA promise vs observed transit</p>
+                </div>
+              </div>
+              <div class="dash-svg-host" data-chart-modes></div>
+            </article>
+
+            <article class="dash-card">
+              <div class="dash-card-head">
+                <div>
+                  <h3>Delivery Timing Distribution (Actual − Scheduled)</h3>
+                  <p>Correlation reflects operational mix and does not establish causation</p>
+                </div>
+              </div>
+              <div class="dash-svg-host" data-chart-delays></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Concise Collapsible Governance & Formula Transparency -->
+        <details class="dash-gov-details">
+          <summary>Metric Definitions, CC BY 4.0 Attribution &amp; Data Limitations</summary>
+          <div class="dash-gov-grid" style="margin-top:16px;">
+            <div>
+              <h4 style="font-size:15px;">Exact KPI Formulas</h4>
+              <dl class="dash-def-list" data-kpi-defs></dl>
+            </div>
+            <div>
+              <h4 style="font-size:15px;">Source Attribution &amp; Audit Note</h4>
+              <p style="margin:8px 0 0;font-size:13px;color:var(--ink-secondary);line-height:1.55;" data-attr-text></p>
+              <p style="margin:8px 0 0;font-size:12px;color:var(--muted-grey);">Licence note: Kaggle's Olist dataset carries a NonCommercial (` + "`CC BY-NC-SA 4.0`" + `) term and was excluded from commercial showcase use in favour of verified ` + "`CC BY 4.0`" + ` DataCo Smart Supply Chain (` + "`DOI: 10.17632/8gx2fvg2k6.5`" + `).</p>
+              <ul class="dash-limit-list" data-limitations-list></ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- Contextual Conversion Bar -->
+        <div class="dash-contextual-cta">
+          <div>
+            <span class="mono-index" style="color:var(--accent-violet);">NEED SIMILAR VISIBILITY INTO YOUR BUSINESS?</span>
+            <h3>Want to automate your reporting or unify operational pipelines?</h3>
+            <p>Let's build a tailored analytics solution grounded in your systems, metrics and team workflows.</p>
+          </div>
+          <a class="btn btn-primary" href="#contact" data-magnetic>Discuss a project ${ARROW_UP_RIGHT}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. FROM RAW DATA TO BUSINESS INTELLIGENCE (ENGINEERING STORY BEHIND THE DEMO) -->
+  <section class="section surface-lilac hairline-top" id="raw-to-bi" data-section-id="explore-data" data-section-label="Raw Data to BI" data-raw-to-bi>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header-main">
+          <span class="eyebrow">Behind The Demonstration</span>
+          <h2 class="display-lg">From raw data to business intelligence.</h2>
+          <p class="lead">Select each engineering step to see how 95 MB of raw transaction rows became the responsive analytics above — and why these stages matter in production.</p>
+        </div>
+      </div>
+
+      <div class="exp-arch-strip reveal" role="tablist" aria-label="Raw data to business intelligence stages">
+        <button type="button" class="exp-arch-btn" role="tab" aria-selected="true" data-exp-stage="0">
+          <span class="mono-index">01</span>
+          <strong>Raw data</strong>
+        </button>
+        <button type="button" class="exp-arch-btn" role="tab" aria-selected="false" data-exp-stage="1">
+          <span class="mono-index">02</span>
+          <strong>Data engineering</strong>
+        </button>
+        <button type="button" class="exp-arch-btn" role="tab" aria-selected="false" data-exp-stage="2">
+          <span class="mono-index">03</span>
+          <strong>Data modelling</strong>
+        </button>
+        <button type="button" class="exp-arch-btn" role="tab" aria-selected="false" data-exp-stage="3">
+          <span class="mono-index">04</span>
+          <strong>Analytics</strong>
+        </button>
+        <button type="button" class="exp-arch-btn" role="tab" aria-selected="false" data-exp-stage="4">
+          <span class="mono-index">05</span>
+          <strong>Business decisions</strong>
+        </button>
+      </div>
+
+      <div class="exp-arch-detail reveal" aria-live="polite">
+        <div class="raw-bi-detail-grid">
+          <div>
+            <span class="mono-index" style="color:var(--accent-violet);" data-arch-num>01 · RAW DATA &amp; GOVERNANCE</span>
+            <h3 class="display-md" style="margin-top:6px;" data-arch-title>Controlled ingestion, licence verification and privacy stripping</h3>
+            <p style="margin:10px 0 0;color:var(--ink-secondary);" data-arch-detail>Before processing starts, we audit dataset rights (` + "`CC BY 4.0`" + `), strip sensitive fields (customer names, emails, masked keys, street addresses), and isolate raw files outside production assets.</p>
+          </div>
+          <div class="raw-bi-connect-card">
+            <small>WHY BUSINESSES NEED THIS</small>
+            <p data-arch-why>Prevents compliance surprises, keeps personal data out of analytical layers, and guarantees raw files never clog reporting performance.</p>
+            <a class="btn-inline" href="#contact" style="margin-top:10px;">Build clean ingestion for your stack ${ARROW_UP_RIGHT}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. OUR CAPABILITIES & TECHNICAL STACK -->
   <section class="section services-section" id="services" data-section-id="services" data-section-label="Services" data-service-studio>
     <div class="container">
       <div class="section-header reveal">
@@ -313,112 +615,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 04. INTERACTIVE ANALYTICS DEMONSTRATION (VISUAL-FIRST) -->
-  <section class="section dashboard-section" id="analytics-demo" data-section-id="services" data-section-label="BI Demo" data-studio-dash>
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-header-main">
-          <span class="eyebrow">Decision Support In Action</span>
-          <h2 class="display-lg">See how clean pipelines power clear BI.</h2>
-          <p class="lead">Switch views, periods and source filters below to explore how metric layers respond (locally computed sample data).</p>
-        </div>
-        <span class="tag tag--blue">Sample Data · Not Client Metrics</span>
-      </div>
-
-      <div class="studio-shell reveal">
-        <div class="studio-controls-bar">
-          <div class="studio-tabs" role="tablist" aria-label="Sample analytics views">
-            <button type="button" class="studio-tab-btn" role="tab" aria-selected="true" data-dash-view="health">Pipeline Health</button>
-            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-dash-view="quality">Data Quality</button>
-            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-dash-view="operational">Operations</button>
-            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-dash-view="reporting">KPI Reporting</button>
-          </div>
-
-          <div class="studio-filters">
-            <label class="sr-only" for="dash-period-select">Time period</label>
-            <select id="dash-period-select" class="studio-select" data-dash-period>
-              <option value="30d">Last 30 Days</option>
-              <option value="90d" selected>Last Quarter</option>
-              <option value="12m">12 Months</option>
-            </select>
-
-            <button type="button" class="studio-filter-btn" aria-pressed="true" data-dash-domain="all">All</button>
-            <button type="button" class="studio-filter-btn" aria-pressed="false" data-dash-domain="ops">Operations</button>
-            <button type="button" class="studio-filter-btn" aria-pressed="false" data-dash-domain="com">Commercial</button>
-          </div>
-        </div>
-
-        <div class="studio-kpi-grid" role="group" aria-label="Select KPI to focus chart">
-          <button type="button" class="studio-kpi-btn" aria-pressed="true" data-dash-kpi="0">
-            <small data-kpi-l0>Pipeline Run Stability</small>
-            <strong data-kpi-v0>98.4%</strong>
-            <span data-kpi-s0>Scheduled jobs completed</span>
-          </button>
-          <button type="button" class="studio-kpi-btn" aria-pressed="false" data-dash-kpi="1">
-            <small data-kpi-l1>Schema Compliance</small>
-            <strong data-kpi-v1>99.2%</strong>
-            <span data-kpi-s1>Contracts passing validation</span>
-          </button>
-          <button type="button" class="studio-kpi-btn" aria-pressed="false" data-dash-kpi="2">
-            <small data-kpi-l2>Sync Latency</small>
-            <strong data-kpi-v2>14 min</strong>
-            <span data-kpi-s2>Median extract-to-warehouse</span>
-          </button>
-          <button type="button" class="studio-kpi-btn" aria-pressed="false" data-dash-kpi="3">
-            <small data-kpi-l3>Retry Recovery</small>
-            <strong data-kpi-v3>96%</strong>
-            <span data-kpi-s3>Transient errors auto-resolved</span>
-          </button>
-        </div>
-
-        <div class="studio-workspace">
-          <div class="studio-chart-panel">
-            <div class="studio-chart-head">
-              <div>
-                <strong data-dash-chart-title style="font-size:16px;">Pipeline Run Stability — Last Quarter (Sample)</strong>
-                <div style="font-size:12px;color:var(--muted-grey);">Click KPI cards or hover points to inspect</div>
-              </div>
-              <div class="studio-tooltip" data-dash-tooltip aria-live="polite">Sample Pt 6 · 98.4%</div>
-            </div>
-
-            <svg class="studio-svg-chart" viewBox="0 0 520 190" fill="none" role="img" aria-label="Interactive SVG trend chart using local sample data">
-              <defs>
-                <linearGradient id="studioAreaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#5a46a8" stop-opacity="0.26"/>
-                  <stop offset="100%" stop-color="#5a46a8" stop-opacity="0.02"/>
-                </linearGradient>
-              </defs>
-              <g stroke="rgba(41,41,54,0.09)" stroke-dasharray="4 4">
-                <line x1="28" y1="22" x2="504" y2="22"/>
-                <line x1="28" y1="62" x2="504" y2="62"/>
-                <line x1="28" y1="102" x2="504" y2="102"/>
-                <line x1="28" y1="142" x2="504" y2="142"/>
-              </g>
-              <path data-dash-area d="M40 120 L132 104 L224 90 L316 74 L408 56 L500 38 L500 156 L40 156 Z" fill="url(#studioAreaFill)"/>
-              <path data-dash-line d="M40 120 L132 104 L224 90 L316 74 L408 56 L500 38" stroke="#5a46a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <g data-dash-points></g>
-              <g data-dash-xlabels fill="#777786" font-family="JetBrains Mono, monospace" font-size="10"></g>
-            </svg>
-          </div>
-
-          <aside class="studio-breakdown-panel">
-            <span class="mono-index" style="color:var(--accent-violet);">SOURCE SHARE (SAMPLE)</span>
-            <div class="breakdown-list" data-dash-breakdown></div>
-            <div class="studio-relation-note" data-dash-relation>
-              <strong>Takeaway:</strong> Automated schema validation catches errors before reporting refreshes.
-            </div>
-          </aside>
-        </div>
-
-        <div class="demo-footnote">
-          <span>DEMONSTRATION ONLY · LOCAL SAMPLE DATA</span>
-          <a class="btn-inline" href="./data-experience/ecommerce-intelligence/index.html">Explore real public dataset in The Data Experience ${ARROW_UP_RIGHT}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 05. TECHNICAL ECOSYSTEM (FILTERABLE MATRIX) -->
+  <!-- TECHNICAL ECOSYSTEM MATRIX -->
   <section class="section tech-human-section" id="technologies" data-section-id="services" data-section-label="Technical Stack" data-tech-matrix>
     <div class="container">
       <div class="section-header reveal">
@@ -461,7 +658,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 06. HOW WE WORK (5-STAGE PROCESS + COMPACT ENGAGEMENT OPTIONS) -->
+  <!-- 06. HOW WE WORK & PRINCIPLES -->
   <section class="section journey-section" id="our-approach" data-section-id="our-approach" data-section-label="Our Approach" data-journey>
     <div class="container">
       <div class="section-header reveal">
@@ -521,7 +718,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 07. OPERATING PRINCIPLES (CRISP CONTRAST GRID) -->
+  <!-- OPERATING PRINCIPLES -->
   <section class="section surface-charcoal principles-section" id="principles" data-section-id="our-approach" data-section-label="Principles">
     <div class="container">
       <div class="principles-header-bar reveal">
@@ -547,7 +744,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 08. WHO WE WORK WITH & WHY SUSHIL CONSULTING -->
+  <!-- 07. WHY SUSHIL CONSULTING & WHO WE HELP -->
   <section class="section credibility-section" id="about-us" data-section-id="about-us" data-section-label="About Us">
     <div class="container">
       <div class="section-header reveal" id="who-we-work-with">
@@ -616,7 +813,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 09. FREQUENTLY ASKED QUESTIONS -->
+  <!-- 08. FREQUENTLY ASKED QUESTIONS -->
   <section class="section faq-section" id="faq" data-section-id="about-us" data-section-label="FAQ">
     <div class="container">
       <div class="section-header reveal">
@@ -645,13 +842,13 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
     </div>
   </section>
 
-  <!-- 10. FINAL CONVERSION & PROJECT ENQUIRY -->
+  <!-- 09. CONTACT & PROJECT ENQUIRY -->
   <section class="section invitation-section" id="contact" data-section-id="contact" data-section-label="Contact">
     <div class="container invitation-grid">
       <div class="reveal">
         <span class="eyebrow">Start a Conversation</span>
-        <h2 class="display-lg" style="margin-top:12px;">Let's discuss your <span class="serif-accent">next step.</span></h2>
-        <p class="lead" style="margin-top:14px;">Share a short outline of your data bottleneck or reporting goal. No lengthy brief needed.</p>
+        <h2 class="display-lg" style="margin-top:12px;">Let's build clarity into <span class="serif-accent">your data.</span></h2>
+        <p class="lead" style="margin-top:14px;">Share a brief outline of your reporting, pipeline or analytics goal. No lengthy brief needed.</p>
 
         <div class="invitation-note">
           <small>Direct Email · ${SITE.markets}</small>
@@ -763,11 +960,12 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
   const headExtra = `<script type="application/ld+json">${JSON.stringify(orgSchema)}</script>`;
 
   return renderSinglePage({
-    title: "Sushil Consulting | Data Engineering, Analytics & Practical AI",
+    title: "Sushil Consulting | Interactive Data, Analytics & Applied AI Consultancy",
     description:
-      "Sushil Consulting helps businesses connect fragmented data, build reliable pipelines, deliver Power BI & Tableau dashboards and apply practical AI.",
+      "Explore interactive data demonstrations and see how Sushil Consulting helps businesses engineer reliable pipelines, Power BI & Tableau dashboards, and practical AI.",
     bodyContent,
     siteUrl,
+    extraScripts: [dashScript],
     cssVersion: versions.cssVersion || "1",
     jsVersion: versions.jsVersion || "1",
     headExtra
@@ -821,16 +1019,16 @@ export function build404Page() {
 <body>
   <main class="card">
     <span class="eyebrow">404 · Page Not Found</span>
-    <h1>Return to our <em>consulting homepage.</em></h1>
-    <p>Everything about Sushil Consulting — our capabilities, process, technical stack, FAQs and contact — is available on the main website.</p>
-    <a class="btn" id="home-link" href="./index.html">Explore Sushil Consulting ${ARROW_UP_RIGHT}</a>
+    <h1>The Data Experience now lives on our <em>main homepage.</em></h1>
+    <p>Everything — including the interactive E-commerce Intelligence demonstration, our capabilities, process, FAQs and contact — is integrated on one seamless page.</p>
+    <a class="btn" id="home-link" href="./index.html#explore-data">Explore Sushil Consulting ${ARROW_UP_RIGHT}</a>
   </main>
   <script>
     (function () {
       var link = document.getElementById("home-link");
       if (!link) return;
       var parts = window.location.pathname.split("/").filter(Boolean);
-      link.setAttribute("href", parts[0] === "sushilconsulting" ? "/sushilconsulting/" : "/");
+      link.setAttribute("href", parts[0] === "sushilconsulting" ? "/sushilconsulting/#explore-data" : "/#explore-data");
     })();
   </script>
 </body>

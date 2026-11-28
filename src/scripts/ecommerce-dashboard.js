@@ -1,7 +1,8 @@
 /**
- * Sushil Consulting — E-commerce & Supply Chain Intelligence Dashboard
- * Lazy-loaded only on /data-experience/ecommerce-intelligence/
- * Consumes pre-aggregated CC BY 4.0 order & category cubes via static JSON.
+ * Sushil Consulting — Embedded Homepage E-commerce Intelligence Experience
+ * Lazy-loads pre-aggregated JSON via IntersectionObserver, caches in memory,
+ * supports progressive segmented views (Overview / Sales / Customers / Operations),
+ * and dynamically recalculates KPIs, visualisations, and filtered insights together.
  */
 
 (function () {
@@ -29,6 +30,9 @@
   const grainNoteEl = root.querySelector("[data-grain-note]");
   const kpiHost = root.querySelector("[data-kpi-cards]");
 
+  const viewTabs = root.querySelectorAll("[data-dash-tab]");
+  const tabPanels = root.querySelectorAll("[data-tab-panel]");
+
   const tsMetricBtns = root.querySelectorAll("[data-ts-metric]");
   const tsTitleEl = root.querySelector("[data-ts-title]");
   const tsTipEl = root.querySelector("[data-ts-tooltip]");
@@ -41,12 +45,12 @@
   const catSearchInput = root.querySelector("[data-cat-search]");
   const catTableBody = root.querySelector("[data-cat-table-body]");
   const insightHost = root.querySelector("[data-insight-cards]");
+  const insightScopeEl = root.querySelector("[data-insight-scope]");
   const kpiDefsHost = root.querySelector("[data-kpi-defs]");
   const attrTextEl = root.querySelector("[data-attr-text]");
   const limitsHost = root.querySelector("[data-limitations-list]");
 
-  const fmtMoney = (n) =>
-    "$" + Math.round(n).toLocaleString("en-US");
+  const fmtMoney = (n) => "$" + Math.round(n).toLocaleString("en-US");
   const fmtMoney2 = (n) =>
     "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
@@ -60,13 +64,17 @@
       .replaceAll('"', "&quot;");
   }
 
-  let dataset = null;
+  let cachedDataset = null;
+  let fetchPromise = null;
+  let hasTriggeredLoad = false;
+
   let state = {
     startIdx: 0,
     endIdx: 0,
     market: "all",
     category: "all",
     mode: "all",
+    activeTab: "overview",
     tsMetric: "net",
     catSearch: ""
   };
@@ -83,22 +91,8 @@
     state.startIdx = 0;
     state.endIdx = months.length - 1;
 
-    startSel.replaceChildren(
-      ...months.map((m, i) => {
-        const o = document.createElement("option");
-        o.value = String(i);
-        o.textContent = m;
-        return o;
-      })
-    );
-    endSel.replaceChildren(
-      ...months.map((m, i) => {
-        const o = document.createElement("option");
-        o.value = String(i);
-        o.textContent = m;
-        return o;
-      })
-    );
+    startSel.replaceChildren(...months.map((m, i) => new Option(m, String(i))));
+    endSel.replaceChildren(...months.map((m, i) => new Option(m, String(i))));
     startSel.value = "0";
     endSel.value = String(months.length - 1);
 
@@ -110,7 +104,7 @@
 
     fillSelect(mktSel, `All Markets (${markets.length})`, markets);
     fillSelect(catSel, `All Categories (${categories.length})`, categories);
-    fillSelect(modeSel, `All Shipping Modes (${modes.length})`, modes);
+    fillSelect(modeSel, `All Modes (${modes.length})`, modes);
 
     [startSel, endSel, mktSel, catSel, modeSel, resetBtn].forEach((el) => {
       el.disabled = false;
@@ -118,16 +112,12 @@
 
     const procBadge = document.querySelector("[data-meta-processed]");
     if (procBadge && data.meta?.lastProcessedUtc) {
-      procBadge.textContent = `Processed: ${data.meta.lastProcessedUtc}`;
-    }
-    const covBadge = document.querySelector("[data-meta-coverage]");
-    if (covBadge && data.meta?.coverage) {
-      covBadge.textContent = data.meta.coverage;
+      procBadge.textContent = `Updated: ${data.meta.lastProcessedUtc}`;
     }
   }
 
   function aggregateFiltered() {
-    const { months, markets, categories, modes } = dataset.dims;
+    const { months, markets, categories, modes } = cachedDataset.dims;
     const minM = Math.min(state.startIdx, state.endIdx);
     const maxM = Math.max(state.startIdx, state.endIdx);
     const fMkt = state.market === "all" ? null : Number(state.market);
@@ -165,8 +155,7 @@
     const byMode = modes.map(() => initBucket());
     const byCategory = categories.map(() => initBucket());
 
-    // Always aggregate categories from catCube respecting (months, fMkt, fMode) — and if fCat is set, only that category
-    for (const r of dataset.catCube) {
+    for (const r of cachedDataset.catCube) {
       const m = r[0], mk = r[1], c = r[2], md = r[3];
       if (m < minM || m > maxM) continue;
       if (fMkt !== null && mk !== fMkt) continue;
@@ -180,9 +169,8 @@
       }
     }
 
-    // When All Categories is selected, compute executive totals, monthly trend, markets, and modes from deduplicated orderCube
     if (fCat === null) {
-      for (const r of dataset.orderCube) {
+      for (const r of cachedDataset.orderCube) {
         const m = r[0], mk = r[1], md = r[2];
         if (m < minM || m > maxM) continue;
         if (fMkt !== null && mk !== fMkt) continue;
@@ -211,29 +199,29 @@
 
     const cards = [
       {
-        label: agg.fCat === null ? "Total Orders (Unique)" : "Orders Involving Category",
+        label: agg.fCat === null ? "Total Orders" : "Category Orders",
         value: fmtInt(t.totOrd),
-        sub: `${fmtInt(t.actOrd)} active · ${fmtInt(t.canOrd)} canceled/fraud`
+        sub: `${fmtInt(t.actOrd)} active · ${fmtInt(t.canOrd)} canceled`
       },
       {
         label: "Realised Net Sales",
         value: fmtMoney(t.net),
-        sub: `Gross before discount: ${fmtMoney(t.gross)}`
+        sub: `Gross: ${fmtMoney(t.gross)}`
       },
       {
         label: "Average Order Value",
         value: fmtMoney2(aov),
-        sub: "Net sales / non-cancelled orders"
+        sub: "Net sales / active orders"
       },
       {
         label: "Avg Actual Delivery",
         value: `${avgReal.toFixed(2)} days`,
-        sub: `Scheduled SLA avg: ${avgSched.toFixed(2)} days`
+        sub: `Scheduled SLA: ${avgSched.toFixed(2)}d`
       },
       {
         label: "On-Time / Early Rate",
         value: fmtPct(onTimeRate),
-        sub: `${fmtPct(lateRate)} marked late dispatch`
+        sub: `${fmtPct(lateRate)} late dispatch`
       }
     ];
 
@@ -272,27 +260,27 @@
     const w = 540, h = 210, padL = 56, padR = 16, padT = 18, padB = 34;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
-    const vals = series.map((s) => s.val);
-    const maxV = Math.max(...vals, 1);
-    const minV = 0;
+    const maxV = Math.max(...series.map((s) => s.val), 1);
     const stepX = series.length > 1 ? plotW / (series.length - 1) : 0;
 
     const pts = series.map((s, i) => ({
       x: series.length === 1 ? padL + plotW / 2 : padL + i * stepX,
-      y: padT + plotH - ((s.val - minV) / (maxV - minV || 1)) * plotH,
+      y: padT + plotH - (s.val / (maxV || 1)) * plotH,
       ...s
     }));
 
     const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
     const areaD = pts.length > 1 ? `${lineD} L${pts[pts.length - 1].x.toFixed(1)} ${padT + plotH} L${pts[0].x.toFixed(1)} ${padT + plotH} Z` : "";
 
-    const ticksY = [0, 0.5, 1].map((r) => {
-      const y = padT + plotH - r * plotH;
-      const v = maxV * r;
-      const lbl = metric === "orders" ? fmtInt(v) : v >= 1000 ? `$${Math.round(v / 1000)}k` : fmtMoney(v);
-      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(41,41,54,0.09)" stroke-dasharray="4 4"/>
-              <text x="${padL - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">${esc(lbl)}</text>`;
-    }).join("");
+    const ticksY = [0, 0.5, 1]
+      .map((r) => {
+        const y = padT + plotH - r * plotH;
+        const v = maxV * r;
+        const lbl = metric === "orders" ? fmtInt(v) : v >= 1000 ? `$${Math.round(v / 1000)}k` : fmtMoney(v);
+        return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="rgba(41,41,54,0.09)" stroke-dasharray="4 4"/>
+                <text x="${padL - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">${esc(lbl)}</text>`;
+      })
+      .join("");
 
     const labelStep = Math.max(1, Math.ceil(pts.length / 6));
     const xLbls = pts
@@ -301,11 +289,11 @@
       .join("");
 
     trendHost.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(titles[metric])} line chart across ${pts.length} months">
+      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(titles[metric])} across ${pts.length} months">
         ${ticksY}
         ${areaD ? `<path d="${areaD}" fill="rgba(90,70,168,0.14)"/>` : ""}
         ${pts.length > 1 ? `<path d="${lineD}" fill="none" stroke="#5a46a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
-        <g data-ts-pts>
+        <g>
           ${pts
             .map(
               (p, i) => `
@@ -338,19 +326,14 @@
   function renderHorizontalBarChart(host, rows, options) {
     const { valueKey, maxVal, activeIdx, onSelect, fmtValue, subFn, barColor } = options;
     if (!rows.length || maxVal <= 0) {
-      host.innerHTML = `<p style="font-size:13px;color:var(--muted-grey);margin:8px 0;">No data in current filter slice.</p>`;
+      host.innerHTML = `<p style="font-size:13px;color:var(--muted-grey);margin:8px 0;">No records in current filter slice.</p>`;
       return;
     }
 
-    const w = 520;
-    const rowH = 34;
-    const h = rows.length * rowH + 8;
-    const labelW = 148;
-    const valW = 112;
-    const trackW = w - labelW - valW;
+    const w = 520, rowH = 34, h = rows.length * rowH + 8, labelW = 148, valW = 114, trackW = w - labelW - valW;
 
     host.innerHTML = `
-      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(options.ariaLabel || "Comparison bar chart")}">
+      <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(options.ariaLabel || "Bar comparison")}">
         ${rows
           .map((r, i) => {
             const y = i * rowH + 4;
@@ -383,13 +366,13 @@
   }
 
   function renderCategoryAndMarketCharts(agg) {
-    const { categories, markets } = dataset.dims;
+    const { categories, markets } = cachedDataset.dims;
     const totalCatSales = agg.byCategory.reduce((s, c) => s + c.net, 0) || 1;
     const topCats = agg.byCategory
       .map((c, idx) => ({ idx, name: categories[idx], ...c }))
       .filter((c) => c.totOrd > 0)
       .sort((a, b) => b.net - a.net)
-      .slice(0, 9);
+      .slice(0, 8);
 
     renderHorizontalBarChart(catChartHost, topCats, {
       valueKey: "net",
@@ -408,6 +391,7 @@
 
     const mktRows = agg.byMarket
       .map((m, idx) => ({ idx, name: markets[idx], ...m }))
+      .filter((m) => m.totOrd > 0)
       .sort((a, b) => b.net - a.net);
 
     renderHorizontalBarChart(mktChartHost, mktRows, {
@@ -427,8 +411,8 @@
   }
 
   function renderCountryList(agg) {
-    const selectedMarketName = agg.fMkt !== null ? dataset.dims.markets[agg.fMkt] : null;
-    const rows = dataset.topCountries
+    const selectedMarketName = agg.fMkt !== null ? cachedDataset.dims.markets[agg.fMkt] : null;
+    const rows = cachedDataset.topCountries
       .filter((c) => !selectedMarketName || c.market === selectedMarketName)
       .slice(0, 7);
     const maxSales = Math.max(...rows.map((r) => r.netSales), 1);
@@ -448,19 +432,19 @@
   }
 
   function renderOperationalCharts(agg) {
-    const { modes } = dataset.dims;
-    const modeRows = agg.byMode.map((m, idx) => ({
-      idx,
-      name: modes[idx],
-      orders: m.actOrd,
-      avgReal: m.actOrd > 0 ? m.realSum / m.actOrd : 0,
-      avgSched: m.actOrd > 0 ? m.schedSum / m.actOrd : 0,
-      latePct: m.actOrd > 0 ? (100 * m.lateOrd) / m.actOrd : 0
-    }));
+    const { modes } = cachedDataset.dims;
+    const modeRows = agg.byMode
+      .map((m, idx) => ({
+        idx,
+        name: modes[idx],
+        orders: m.actOrd,
+        avgReal: m.actOrd > 0 ? m.realSum / m.actOrd : 0,
+        avgSched: m.actOrd > 0 ? m.schedSum / m.actOrd : 0,
+        latePct: m.actOrd > 0 ? (100 * m.lateOrd) / m.actOrd : 0
+      }))
+      .filter((m) => m.orders > 0);
 
-    const w = 520, rowH = 54, h = modeRows.length * rowH + 30;
-    const labelW = 122, trackW = 240;
-    const maxDays = 5.5;
+    const w = 520, rowH = 54, h = modeRows.length * rowH + 30, labelW = 122, trackW = 240, maxDays = 5.5;
 
     modeHost.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Actual versus scheduled shipping days across shipping modes">
@@ -527,7 +511,7 @@
 
   function renderCategoryTable(agg) {
     const q = state.catSearch.trim().toLowerCase();
-    const { categories } = dataset.dims;
+    const { categories } = cachedDataset.dims;
     const rows = agg.byCategory
       .map((c, idx) => ({ idx, name: categories[idx], ...c }))
       .filter((c) => c.totOrd > 0 && (!q || c.name.toLowerCase().includes(q)))
@@ -535,7 +519,7 @@
       .slice(0, 15);
 
     if (!rows.length) {
-      catTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted-grey);">No categories match "${esc(state.catSearch)}" in this filter slice.</td></tr>`;
+      catTableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted-grey);">No categories match "${esc(state.catSearch)}" in this slice.</td></tr>`;
       return;
     }
 
@@ -570,8 +554,97 @@
     });
   }
 
-  function renderStaticGovernanceSections() {
-    insightHost.innerHTML = dataset.insights
+  /**
+   * Computes crisp evidence-based observations directly from the ACTIVE filtered population.
+   */
+  function renderFilteredInsights(agg) {
+    const { months, markets, categories, modes } = cachedDataset.dims;
+    const t = agg.totals;
+    const periodLabel = `${months[agg.minM]} – ${months[agg.maxM]}`;
+
+    const latePct = t.actOrd > 0 ? (100 * t.lateOrd) / t.actOrd : 0;
+    const avgReal = t.actOrd > 0 ? t.realSum / t.actOrd : 0;
+    const avgSched = t.actOrd > 0 ? t.schedSum / t.actOrd : 0;
+
+    // Worst SLA shipping mode in active slice
+    const activeModes = agg.byMode
+      .map((m, idx) => ({
+        name: modes[idx],
+        actOrd: m.actOrd,
+        latePct: m.actOrd > 0 ? (100 * m.lateOrd) / m.actOrd : 0
+      }))
+      .filter((m) => m.actOrd > 0)
+      .sort((a, b) => b.latePct - a.latePct);
+    const worstMode = activeModes[0];
+
+    // Top category in active slice
+    const totalCatSales = agg.byCategory.reduce((s, c) => s + c.net, 0) || 1;
+    const sortedCats = agg.byCategory
+      .map((c, idx) => ({ name: categories[idx], ...c }))
+      .filter((c) => c.totOrd > 0)
+      .sort((a, b) => b.net - a.net);
+    const topCat = sortedCats[0];
+    const topCatShare = topCat ? (100 * topCat.net) / totalCatSales : 0;
+
+    // Peak month in active slice
+    const peakM = [...agg.activeMonths].sort((a, b) => b.net - a.net)[0];
+
+    // Leading market in active slice
+    const sortedMkts = agg.byMarket
+      .map((m, idx) => ({ name: markets[idx], ...m }))
+      .filter((m) => m.totOrd > 0)
+      .sort((a, b) => b.net - a.net);
+    const topMkt = sortedMkts[0];
+    const topMktShare = topMkt && t.net > 0 ? (100 * topMkt.net) / t.net : 0;
+
+    const dynamicInsights = [
+      {
+        period: `${periodLabel} · ${fmtInt(t.actOrd)} active orders`,
+        title: worstMode
+          ? `${worstMode.name} records highest late rate in this slice`
+          : "Fulfilment SLA variance",
+        metric: `${latePct.toFixed(1)}% late overall · Avg ${avgReal.toFixed(2)}d vs ${avgSched.toFixed(2)}d SLA`,
+        finding: worstMode
+          ? `${worstMode.name} hits ${worstMode.latePct.toFixed(1)}% late across ${fmtInt(worstMode.actOrd)} active orders in the selected window.`
+          : "Insufficient active dispatches in this slice to compare modes.",
+        relevance: "Separates carrier/tier scheduling promise gaps from aggregate warehouse transit."
+      },
+      {
+        period: `${periodLabel} · ${agg.fCat === null ? `${sortedCats.length} categories` : categories[agg.fCat]}`,
+        title: agg.fCat === null && topCat ? `${topCat.name} leads filtered category revenue` : "Filtered category performance",
+        metric: topCat ? `${fmtMoney(topCat.net)} (${topCatShare.toFixed(1)}% of slice)` : "—",
+        finding:
+          agg.fCat === null && topCat
+            ? `${topCat.name} generates ${fmtMoney(topCat.net)} across ${fmtInt(topCat.totOrd)} category orders in this window.`
+            : `${categories[agg.fCat]} accounts for ${fmtMoney(t.net)} net sales across ${fmtInt(t.totOrd)} orders containing it.`,
+        relevance: "Helps inventory and commercial teams concentrate margin monitoring on core drivers."
+      },
+      {
+        period: `${periodLabel} · Monthly trend`,
+        title: peakM ? `Peak monthly volume falls in ${peakM.label}` : "Monthly sales trajectory",
+        metric: peakM ? `${fmtMoney(peakM.net)} across ${fmtInt(peakM.totOrd)} orders` : "—",
+        finding: peakM
+          ? `Highest realised sales in the filtered period occurred in ${peakM.label} (${fmtInt(peakM.totOrd)} total orders).`
+          : "No monthly records available.",
+        relevance: "Supports seasonal inventory staging and staffing plans before demand peaks."
+      },
+      {
+        period: `${periodLabel} · Geographic slice`,
+        title: topMkt ? `${topMkt.name} represents ${topMktShare.toFixed(1)}% of active net sales` : "Market share breakdown",
+        metric: topMkt ? `${fmtInt(topMkt.totOrd)} orders · ${fmtMoney(topMkt.net)}` : "—",
+        finding:
+          agg.fMkt === null && topMkt
+            ? `${topMkt.name} is the largest contributor in this slice out of ${sortedMkts.length} active global markets.`
+            : `Filtered to market ${markets[agg.fMkt]} with ${fmtInt(t.totOrd)} orders (${fmtPct(t.actOrd > 0 ? (100 * (t.onOrd + t.advOrd)) / t.actOrd : 0)} on-time/early).`,
+        relevance: "Reveals regional scale and fulfilment variance without conflating store coordinates with buyer addresses."
+      }
+    ];
+
+    if (insightScopeEl) {
+      insightScopeEl.textContent = `${periodLabel} · n = ${fmtInt(t.totOrd)} orders`;
+    }
+
+    insightHost.innerHTML = dynamicInsights
       .map(
         (ins) => `
       <article class="dash-insight-card">
@@ -583,28 +656,23 @@
       </article>`
       )
       .join("");
+  }
 
-    kpiDefsHost.innerHTML = dataset.meta.kpiDefinitions
-      .map(
-        (k) => `
-      <div>
-        <dt>${esc(k.name)}</dt>
-        <dd>${esc(k.formula)}</dd>
-      </div>`
-      )
+  function renderStaticGovernance() {
+    kpiDefsHost.innerHTML = cachedDataset.meta.kpiDefinitions
+      .map((k) => `<div><dt>${esc(k.name)}</dt><dd>${esc(k.formula)}</dd></div>`)
       .join("");
-
-    if (attrTextEl) attrTextEl.textContent = dataset.meta.attribution;
-    limitsHost.innerHTML = dataset.meta.limitations.map((l) => `<li>${esc(l)}</li>`).join("");
+    if (attrTextEl) attrTextEl.textContent = cachedDataset.meta.attribution;
+    limitsHost.innerHTML = cachedDataset.meta.limitations.map((l) => `<li>${esc(l)}</li>`).join("");
   }
 
   function renderAll() {
     const agg = aggregateFiltered();
-    const { months, markets, categories, modes } = dataset.dims;
+    const { months, markets, categories, modes } = cachedDataset.dims;
     const parts = [
       `${months[agg.minM]} → ${months[agg.maxM]}`,
-      agg.fMkt === null ? "All Markets" : `Market: ${markets[agg.fMkt]}`,
       agg.fCat === null ? "All Categories" : `Category: ${categories[agg.fCat]}`,
+      agg.fMkt === null ? "All Markets" : `Market: ${markets[agg.fMkt]}`,
       agg.fMode === null ? "All Modes" : `Mode: ${modes[agg.fMode]}`
     ];
     summaryEl.textContent = `Active Slice: ${parts.join(" · ")} (${fmtInt(agg.totals.totOrd)} orders)`;
@@ -612,8 +680,8 @@
     if (grainNoteEl) {
       grainNoteEl.textContent =
         agg.fCat === null
-          ? "Order-grain deduplicated (multi-category orders counted once) · Currency: USD"
-          : `Filtered to "${categories[agg.fCat]}" — counts orders containing this category · Currency: USD`;
+          ? "Order-grain deduplicated · USD"
+          : `Filtered to "${categories[agg.fCat]}" (orders containing category) · USD`;
     }
 
     if (agg.totals.totOrd === 0) {
@@ -628,11 +696,20 @@
     renderCountryList(agg);
     renderOperationalCharts(agg);
     renderCategoryTable(agg);
+    renderFilteredInsights(agg);
+  }
+
+  function switchDashTab(tabKey) {
+    state.activeTab = tabKey;
+    viewTabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.dashTab === tabKey)));
+    tabPanels.forEach((p) => {
+      p.hidden = p.dataset.tabPanel !== tabKey;
+    });
   }
 
   function resetAllFilters() {
     state.startIdx = 0;
-    state.endIdx = dataset.dims.months.length - 1;
+    state.endIdx = cachedDataset.dims.months.length - 1;
     state.market = "all";
     state.category = "all";
     state.mode = "all";
@@ -646,20 +723,60 @@
     renderAll();
   }
 
-  async function loadDataset() {
+  async function ensureDatasetLoaded() {
+    if (cachedDataset) return;
     setViewState("loading");
+    if (!fetchPromise) {
+      fetchPromise = fetch(jsonUrl).then((resp) => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} loading dataset`);
+        return resp.json();
+      });
+    }
     try {
-      const resp = await fetch(jsonUrl);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status} loading dataset`);
-      dataset = await resp.json();
-      populateSelectors(dataset);
-      renderStaticGovernanceSections();
+      cachedDataset = await fetchPromise;
+      populateSelectors(cachedDataset);
+      renderStaticGovernance();
       renderAll();
     } catch (err) {
-      if (errorMsg) errorMsg.textContent = err instanceof Error ? err.message : "Failed to load JSON payload.";
+      fetchPromise = null;
+      if (errorMsg) {
+        errorMsg.textContent = err instanceof Error ? err.message : "Could not load analytical dataset.";
+      }
       setViewState("error");
     }
   }
+
+  function initLazyFetch() {
+    const startNow = () => {
+      if (hasTriggeredLoad) return;
+      hasTriggeredLoad = true;
+      ensureDatasetLoaded();
+    };
+
+    if (window.location.hash === "#explore-data" || !("IntersectionObserver" in window)) {
+      startNow();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          startNow();
+        }
+      },
+      { rootMargin: "650px 0px" }
+    );
+    observer.observe(root);
+
+    document.querySelectorAll('a[href="#explore-data"]').forEach((a) => {
+      a.addEventListener("click", startNow);
+    });
+  }
+
+  viewTabs.forEach((btn) => {
+    btn.addEventListener("click", () => switchDashTab(btn.dataset.dashTab));
+  });
 
   startSel?.addEventListener("change", () => {
     state.startIdx = Number(startSel.value);
@@ -683,20 +800,23 @@
   });
   catSearchInput?.addEventListener("input", () => {
     state.catSearch = catSearchInput.value;
-    renderCategoryTable(aggregateFiltered());
+    if (cachedDataset) renderCategoryTable(aggregateFiltered());
   });
 
   tsMetricBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       state.tsMetric = btn.dataset.tsMetric;
       tsMetricBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-      renderTrendChart(aggregateFiltered());
+      if (cachedDataset) renderTrendChart(aggregateFiltered());
     });
   });
 
   resetBtn?.addEventListener("click", resetAllFilters);
   emptyResetBtn?.addEventListener("click", resetAllFilters);
-  retryBtn?.addEventListener("click", loadDataset);
+  retryBtn?.addEventListener("click", () => {
+    fetchPromise = null;
+    ensureDatasetLoaded();
+  });
 
-  loadDataset();
+  initLazyFetch();
 })();

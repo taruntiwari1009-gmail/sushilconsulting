@@ -100,10 +100,11 @@
 
 .nav-anchor-link {
   position: relative;
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ink-secondary);
   transition: color var(--t-fast), background-color var(--t-fast);
 }
@@ -201,13 +202,13 @@
   color: var(--warm-ivory);
 }
 
-@media (max-width: 1020px) {
+@media (max-width: 1120px) {
   .nav-cta-pill {
     display: none;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .nav-anchors {
     display: none;
   }

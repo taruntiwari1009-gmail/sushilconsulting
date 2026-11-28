@@ -7,24 +7,12 @@ export function renderSinglePage({
   description,
   bodyContent,
   siteUrl = SITE.baseUrl,
-  canonicalPath = "/",
-  basePrefix = ".",
-  activeNav = "top",
   extraScripts = [],
   cssVersion = "1",
   jsVersion = "1",
   headExtra = ""
 }) {
   const normalizedBase = siteUrl.replace(/\/+$/, "");
-  const cleanCanonicalPath = canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`;
-  const fullCanonical = `${normalizedBase}${cleanCanonicalPath}`;
-  const isHome = canonicalPath === "/";
-  const homeHref = isHome ? "" : `${basePrefix}/index.html`;
-  const expHref = canonicalPath === "/data-experience/"
-    ? "#top"
-    : `${basePrefix}/data-experience/index.html`;
-
-  const navClass = (key) => `nav-anchor-link${activeNav === key ? " is-current" : ""}`;
 
   return `<!doctype html>
 <html lang="en">
@@ -37,14 +25,14 @@ export function renderSinglePage({
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="${fullCanonical}">
+  <meta property="og:url" content="${normalizedBase}/">
   <meta property="og:site_name" content="${SITE.brand}">
-  <link rel="canonical" href="${fullCanonical}">
-  <link rel="icon" href="${basePrefix}/assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="${normalizedBase}/">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${basePrefix}/assets/css/main.css?v=${cssVersion}">
+  <link rel="stylesheet" href="./assets/css/main.css?v=${cssVersion}">
   ${headExtra}
 </head>
 <body id="top">
@@ -52,7 +40,7 @@ export function renderSinglePage({
 
   <header class="site-header" id="site-header">
     <div class="container nav-bar">
-      <a class="brand" href="${isHome ? "#top" : `${basePrefix}/index.html`}" aria-label="${SITE.brand} — Home">
+      <a class="brand" href="#top" aria-label="${SITE.brand} — Return to top">
         <span class="brand-mark" aria-hidden="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
             <path d="M6 7.5C6 5.57 7.57 4 9.5 4H14.5C16.43 4 18 5.57 18 7.5C18 9.43 16.43 11 14.5 11H9.5C7.57 11 6 12.57 6 14.5V16.5C6 18.43 7.57 20 9.5 20H14.5C16.43 20 18 18.43 18 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -67,17 +55,17 @@ export function renderSinglePage({
       </a>
 
       <nav class="nav-anchors" aria-label="Primary navigation">
-        <a class="${navClass("top")}" href="${isHome ? "#top" : `${basePrefix}/index.html`}"${isHome ? ' data-nav-section="top"' : ""}>Home</a>
-        <a class="${navClass("services")}" href="${homeHref}#services"${isHome ? ' data-nav-section="services"' : ""}>Services</a>
-        <a class="${navClass("our-approach")}" href="${homeHref}#our-approach"${isHome ? ' data-nav-section="our-approach"' : ""}>Our Approach</a>
-        <a class="${navClass("about-us")}" href="${homeHref}#about-us"${isHome ? ' data-nav-section="about-us"' : ""}>About Us</a>
-        <a class="${navClass("data-experience")}" href="${expHref}">Data Experience</a>
-        <a class="${navClass("contact")}" href="${homeHref}#contact"${isHome ? ' data-nav-section="contact"' : ""}>Contact</a>
+        <a class="nav-anchor-link is-current" href="#top" data-nav-section="top">Home</a>
+        <a class="nav-anchor-link" href="#explore-data" data-nav-section="explore-data">Explore the Data</a>
+        <a class="nav-anchor-link" href="#services" data-nav-section="services">Services</a>
+        <a class="nav-anchor-link" href="#our-approach" data-nav-section="our-approach">Our Approach</a>
+        <a class="nav-anchor-link" href="#about-us" data-nav-section="about-us">About Us</a>
+        <a class="nav-anchor-link" href="#contact" data-nav-section="contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
-        <span class="nav-step-badge" data-active-label aria-live="polite">${isHome ? "Overview" : "Data Experience"}</span>
-        <a class="btn btn-primary nav-cta-pill" href="${homeHref}#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
+        <span class="nav-step-badge" data-active-label aria-live="polite">Overview</span>
+        <a class="btn btn-primary nav-cta-pill" href="#contact">Discuss a project ${ARROW_UP_RIGHT}</a>
         <button
           type="button"
           class="menu-toggle"
@@ -103,14 +91,15 @@ export function renderSinglePage({
 
   <div class="mobile-nav-sheet" id="mobile-nav-sheet" aria-label="Mobile navigation" hidden>
     <div class="mobile-anchor-list">
-      <a href="${isHome ? "#top" : `${basePrefix}/index.html`}"${isHome ? ' data-nav-section="top"' : ""}>Home</a>
-      <a href="${homeHref}#services"${isHome ? ' data-nav-section="services"' : ""}>Capabilities</a>
-      <a href="${homeHref}#our-approach"${isHome ? ' data-nav-section="our-approach"' : ""}>How We Work</a>
-      <a href="${homeHref}#about-us"${isHome ? ' data-nav-section="about-us"' : ""}>About Us</a>
-      <a href="${expHref}">Data Experience</a>
-      <a href="${basePrefix}/data-experience/ecommerce-intelligence/index.html">E-commerce Demo</a>
-      <a href="${homeHref}#faq">FAQ</a>
-      <a href="${homeHref}#contact" class="mobile-cta-link">Discuss a project</a>
+      <a href="#top" data-nav-section="top">Home</a>
+      <a href="#problems" data-nav-section="problems">Business Challenges</a>
+      <a href="#explore-data" data-nav-section="explore-data">Explore the Data</a>
+      <a href="#raw-to-bi" data-nav-section="explore-data">Raw Data to BI</a>
+      <a href="#services" data-nav-section="services">Capabilities</a>
+      <a href="#our-approach" data-nav-section="our-approach">How We Work</a>
+      <a href="#about-us" data-nav-section="about-us">About Us</a>
+      <a href="#faq" data-nav-section="about-us">FAQ</a>
+      <a href="#contact" data-nav-section="contact" class="mobile-cta-link">Discuss a project</a>
     </div>
   </div>
 
@@ -122,7 +111,7 @@ export function renderSinglePage({
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand-col">
-          <a class="brand footer-brand" href="${isHome ? "#top" : `${basePrefix}/index.html`}">
+          <a class="brand footer-brand" href="#top">
             <span class="brand-mark" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
                 <path d="M6 7.5C6 5.57 7.57 4 9.5 4H14.5C16.43 4 18 5.57 18 7.5C18 9.43 16.43 11 14.5 11H9.5C7.57 11 6 12.57 6 14.5V16.5C6 18.43 7.57 20 9.5 20H14.5C16.43 20 18 18.43 18 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -141,22 +130,23 @@ export function renderSinglePage({
         <div class="footer-col">
           <h3>Navigation</h3>
           <ul>
-            <li><a href="${isHome ? "#top" : `${basePrefix}/index.html`}">Home</a></li>
-            <li><a href="${homeHref}#our-approach">Our Approach</a></li>
-            <li><a href="${homeHref}#about-us">About Us</a></li>
-            <li><a href="${basePrefix}/data-experience/index.html">Data Experience</a></li>
-            <li><a href="${homeHref}#faq">FAQ</a></li>
-            <li><a href="${homeHref}#contact">Discuss a Project</a></li>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#explore-data">Explore the Data</a></li>
+            <li><a href="#raw-to-bi">Raw Data to BI</a></li>
+            <li><a href="#our-approach">Our Approach</a></li>
+            <li><a href="#about-us">About Us</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Discuss a Project</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h3>Capabilities</h3>
           <ul>
-            <li><a href="${homeHref}#services" data-footer-cap="0">Data Engineering</a></li>
-            <li><a href="${homeHref}#services" data-footer-cap="1">Business Intelligence &amp; Analytics</a></li>
-            <li><a href="${homeHref}#services" data-footer-cap="2">AI &amp; Machine Learning</a></li>
-            <li><a href="${homeHref}#services" data-footer-cap="3">Data Strategy &amp; Consulting</a></li>
+            <li><a href="#services" data-footer-cap="0">Data Engineering</a></li>
+            <li><a href="#services" data-footer-cap="1">Business Intelligence &amp; Analytics</a></li>
+            <li><a href="#services" data-footer-cap="2">AI &amp; Machine Learning</a></li>
+            <li><a href="#services" data-footer-cap="3">Data Strategy &amp; Consulting</a></li>
           </ul>
         </div>
 
@@ -177,7 +167,7 @@ export function renderSinglePage({
     </div>
   </footer>
 
-  <script src="${basePrefix}/assets/js/main.js?v=${jsVersion}" defer></script>
+  <script src="./assets/js/main.js?v=${jsVersion}" defer></script>
   ${extraScripts.map((src) => `<script src="${src}" defer></script>`).join("\n  ")}
 </body>
 </html>

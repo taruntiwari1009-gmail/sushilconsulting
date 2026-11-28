@@ -3,8 +3,6 @@ import { access, cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/pro
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../src/data/site.mjs";
-import { buildDataExperiencePage } from "../src/pages/data-experience.mjs";
-import { buildEcommercePage } from "../src/pages/ecommerce-intelligence.mjs";
 import { build404Page, buildHomePage } from "../src/pages/home.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,8 +42,6 @@ async function buildAssets() {
 async function buildSite(versions) {
   const routes = [
     { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions) },
-    { out: "data-experience/index.html", html: buildDataExperiencePage(RESOLVED_SITE_URL, versions) },
-    { out: "data-experience/ecommerce-intelligence/index.html", html: buildEcommercePage(RESOLVED_SITE_URL, versions) },
     { out: "404.html", html: build404Page() }
   ];
 
@@ -72,9 +68,9 @@ async function buildSite(versions) {
     }
   }
 
-  // Verify no prohibited backend or secret tokens exist in built JS
+  // Verify no prohibited tokens exist in built JS
   const jsOutput = await readFile(path.join(ROOT, "assets", "js", "main.js"), "utf8");
-  for (const token of ["supabase", "firebase", "localStorage", "sessionStorage", "fetch(", "KAGGLE_KEY", "SERVICE_ROLE"]) {
+  for (const token of ["supabase", "firebase", "localStorage", "sessionStorage", "fetch(", "KAGGLE", "SERVICE_ROLE"]) {
     if (jsOutput.toLowerCase().includes(token.toLowerCase())) {
       throw new Error(`Prohibited token "${token}" found in built main.js`);
     }
@@ -87,16 +83,7 @@ async function buildSite(versions) {
     }
   }
 
-  const sitemapXml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    `  <url><loc>${RESOLVED_SITE_URL}/</loc></url>`,
-    `  <url><loc>${RESOLVED_SITE_URL}/data-experience/</loc></url>`,
-    `  <url><loc>${RESOLVED_SITE_URL}/data-experience/ecommerce-intelligence/</loc></url>`,
-    "</urlset>",
-    ""
-  ].join("\n");
-
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n</urlset>\n`;
   await writeFile(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
   await writeFile(
     path.join(ROOT, "robots.txt"),
@@ -108,7 +95,6 @@ async function buildSite(versions) {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(path.join(ROOT, "index.html"), path.join(DIST, "index.html"));
-  await cp(path.join(ROOT, "data-experience"), path.join(DIST, "data-experience"), { recursive: true });
   await cp(path.join(ROOT, "404.html"), path.join(DIST, "404.html"));
   await cp(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
   await cp(path.join(ROOT, "sitemap.xml"), path.join(DIST, "sitemap.xml"));

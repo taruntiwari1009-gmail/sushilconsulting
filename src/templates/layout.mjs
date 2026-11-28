@@ -8,7 +8,8 @@ export function renderSinglePage({
   bodyContent,
   siteUrl = SITE.baseUrl,
   cssVersion = "1",
-  jsVersion = "1"
+  jsVersion = "1",
+  headExtra = ""
 }) {
   const normalizedBase = siteUrl.replace(/\/+$/, "");
   return `<!doctype html>
@@ -30,6 +31,7 @@ export function renderSinglePage({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/main.css?v=${cssVersion}">
+  ${headExtra}
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -55,6 +57,7 @@ export function renderSinglePage({
         <a class="nav-anchor-link" href="#what-we-do" data-nav-section="what-we-do">Services</a>
         <a class="nav-anchor-link" href="#how-we-work" data-nav-section="how-we-work">Process</a>
         <a class="nav-anchor-link" href="#experience" data-nav-section="experience">Experience</a>
+        <a class="nav-anchor-link" href="#insights" data-nav-section="insights">The Data Brief</a>
         <a class="nav-anchor-link" href="#faq" data-nav-section="faq">FAQ</a>
         <a class="nav-anchor-link" href="#contact" data-nav-section="contact">Contact</a>
       </nav>
@@ -92,7 +95,7 @@ export function renderSinglePage({
       <a href="#use-cases" data-nav-section="what-we-do">Use Cases</a>
       <a href="#how-we-work" data-nav-section="how-we-work">Process</a>
       <a href="#experience" data-nav-section="experience">Experience</a>
-      <a href="#insights" data-nav-section="faq">Insights</a>
+      <a href="#insights" data-nav-section="insights">The Data Brief</a>
       <a href="#faq" data-nav-section="faq">FAQ</a>
       <a href="#contact" data-nav-section="contact">Contact</a>
     </div>
@@ -125,6 +128,7 @@ export function renderSinglePage({
           <a href="#use-cases">Use Cases</a>
           <a href="#how-we-work">Process</a>
           <a href="#experience">Experience</a>
+          <a href="#insights">The Data Brief</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
           <a href="mailto:${SITE.email}">${SITE.email}</a>

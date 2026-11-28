@@ -3,6 +3,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../src/data/site.mjs";
+import { loadDataBriefFeed } from "../src/lib/substack.mjs";
 import { build404Page, buildHomePage } from "../src/pages/home.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -26,6 +27,7 @@ async function buildAssets() {
 
   await mkdir(path.join(ROOT, "assets", "css"), { recursive: true });
   await mkdir(path.join(ROOT, "assets", "js"), { recursive: true });
+  await mkdir(path.join(ROOT, "assets", "data"), { recursive: true });
 
   await writeFile(path.join(ROOT, "assets", "css", "main.css"), cssBundle, "utf8");
   await writeFile(path.join(ROOT, "assets", "js", "main.js"), jsSource, "utf8");
@@ -36,9 +38,27 @@ async function buildAssets() {
   };
 }
 
-async function buildSite(versions) {
+async function buildSite(versions, feedData) {
+  await writeFile(
+    path.join(ROOT, "assets", "data", "data-brief.json"),
+    JSON.stringify(
+      {
+        status: feedData.status,
+        statusMessage: feedData.statusMessage,
+        publicationUrl: feedData.publicationUrl,
+        rssUrl: feedData.rssUrl,
+        subscribeUrl: feedData.subscribeUrl,
+        articleCount: feedData.articles.length,
+        articles: feedData.articles
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
   const routes = [
-    { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions) },
+    { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions, feedData) },
     { out: "404.html", html: build404Page() }
   ];
 
@@ -90,8 +110,11 @@ async function buildSite(versions) {
   await cp(path.join(ROOT, "_headers"), path.join(DIST, "_headers"));
   await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
 
-  console.log(`Built and verified production assets in root and dist/ (css v=${versions.cssVersion}, js v=${versions.jsVersion}, canonical: ${RESOLVED_SITE_URL}/).`);
+  console.log(
+    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, Data Brief status=${feedData.status}, articles=${feedData.articles.length}).`
+  );
 }
 
 const versions = await buildAssets();
-await buildSite(versions);
+const feedData = await loadDataBriefFeed();
+await buildSite(versions, feedData);

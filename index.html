@@ -16,7 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/main.css?v=975a14ea">
+  <link rel="stylesheet" href="./assets/css/main.css?v=5d8b3d46">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"The Data Brief by Sushil Consulting","description":"Practical perspectives on data engineering, analytics, cybersecurity, cloud technology and building better digital systems.","publisher":{"@type":"Organization","name":"Sushil Consulting"}}</script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -42,6 +43,7 @@
         <a class="nav-anchor-link" href="#what-we-do" data-nav-section="what-we-do">Services</a>
         <a class="nav-anchor-link" href="#how-we-work" data-nav-section="how-we-work">Process</a>
         <a class="nav-anchor-link" href="#experience" data-nav-section="experience">Experience</a>
+        <a class="nav-anchor-link" href="#insights" data-nav-section="insights">The Data Brief</a>
         <a class="nav-anchor-link" href="#faq" data-nav-section="faq">FAQ</a>
         <a class="nav-anchor-link" href="#contact" data-nav-section="contact">Contact</a>
       </nav>
@@ -79,7 +81,7 @@
       <a href="#use-cases" data-nav-section="what-we-do">Use Cases</a>
       <a href="#how-we-work" data-nav-section="how-we-work">Process</a>
       <a href="#experience" data-nav-section="experience">Experience</a>
-      <a href="#insights" data-nav-section="faq">Insights</a>
+      <a href="#insights" data-nav-section="insights">The Data Brief</a>
       <a href="#faq" data-nav-section="faq">FAQ</a>
       <a href="#contact" data-nav-section="contact">Contact</a>
     </div>
@@ -836,124 +838,286 @@
     </div>
   </section>
 
-  <!-- 08. INSIGHTS & FAQ -->
-  <section class="section insights-section" id="insights" data-section-id="faq" data-section-label="Insights">
+  
+  <!-- 08. THE DATA BRIEF BY SUSHIL CONSULTING -->
+  <section class="section insights-section" id="insights" data-section-id="insights" data-section-label="The Data Brief" data-brief-section>
     <div class="container">
-      <div class="section-header reveal">
-        <div class="section-header-main">
-          <span class="eyebrow">Knowledge Library</span>
-          <h2 class="display-lg">Thinking beyond the dashboard.</h2>
-          <p class="lead">Practical perspectives on data quality, pipelines, KPIs and cloud platforms — expand any topic below to read the full note.</p>
+      <div class="brief-masthead reveal">
+        <div class="brief-masthead-copy">
+          <span class="eyebrow">The Data Brief by Sushil Consulting</span>
+          <h2 class="display-lg">The Data Brief</h2>
+          <p class="lead">Ideas, perspectives and practical insights on the technologies shaping modern businesses.</p>
+        </div>
+
+        <div class="brief-intro-box">
+          <p>Technology moves quickly. Good decisions require more than keeping up with trends. The Data Brief explores the practical side of data, analytics, security and technology, helping business leaders and technology professionals understand what matters and why.</p>
+          <div class="brief-masthead-actions">
+            <span class="tag tag--lavender">Editorial Launch State · Substack Publication Pending</span>
+          </div>
         </div>
       </div>
 
-      <div class="insights-accordion reveal">
+      <!-- Four Distinct Editorial Categories -->
+      <div class="brief-categories-grid reveal" role="group" aria-label="Editorial categories">
         
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-0" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Business Intelligence</span>
-              <h3>Why your business dashboard might be showing the wrong numbers.</h3>
-              <p>Most dashboard errors start long before the chart is built — in unvalidated joins, silent pipeline skips or mismatched metric definitions.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-0" hidden>
-            <p>When two departments see different revenue or margin figures in the same week, the problem is rarely the visualisation tool itself. Common culprits include duplicate rows created by many-to-many joins, partial refreshes after an upstream API timeout, or different filters saved in separate spreadsheets. Fixing dashboard trust starts by tracing metrics back to a single modelled table and adding automated row-count and uniqueness checks before reports refresh.</p>
+        <button type="button" class="brief-cat-card brief-cat-card--lilac" data-brief-cat-card="data-engineering-platforms" aria-pressed="false">
+          <span class="mono-index" style="color:var(--accent-violet);">CATEGORY</span>
+          <h3>Data Engineering &amp; Platforms</h3>
+          <div class="brief-cat-topics">
+            <span>Data engineering</span><span>SQL and Python</span><span>ETL and ELT</span><span>Snowflake</span><span>Databricks</span><span>Cloud data platforms</span><span>Data integration</span><span>Data architecture</span>
           </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-1" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Data Engineering</span>
-              <h3>ETL vs ELT: What should your business actually choose?</h3>
-              <p>Understanding when to transform data before loading versus transforming inside a cloud warehouse.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-1" hidden>
-            <p>Traditional ETL transforms data on a separate processing server before loading it into a target database — useful when sensitive records must be masked before storage or when target compute is limited. Modern ELT loads raw data into cloud platforms such as Snowflake or Databricks first and runs modular SQL or PySpark transformations inside the warehouse. For most growing businesses using cloud warehouses, ELT simplifies maintenance and preserves raw auditability, while ETL remains valuable for strict pre-load filtering or legacy system integrations.</p>
+        </button>
+        <button type="button" class="brief-cat-card brief-cat-card--blue" data-brief-cat-card="analytics-intelligence" aria-pressed="false">
+          <span class="mono-index" style="color:var(--accent-violet);">CATEGORY</span>
+          <h3>Analytics &amp; Intelligence</h3>
+          <div class="brief-cat-topics">
+            <span>Business intelligence</span><span>Power BI and Tableau</span><span>Data modelling</span><span>Reporting automation</span><span>KPI frameworks</span><span>Decision intelligence</span>
           </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-2" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Pipeline Reliability</span>
-              <h3>Five signs your data pipeline needs attention.</h3>
-              <p>Early operational symptoms that show a data workflow is becoming fragile.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-2" hidden>
-            <p>Five practical warning signs: (1) someone has to manually re-run jobs or patch CSVs every Monday morning; (2) downstream reports silently show stale dates after an upstream change; (3) row counts or financial totals drift without explanation; (4) only one person understands how the scripts fit together; and (5) adding a new data source requires editing fragile code across multiple files.</p>
+        </button>
+        <button type="button" class="brief-cat-card brief-cat-card--blush" data-brief-cat-card="security-trust" aria-pressed="false">
+          <span class="mono-index" style="color:var(--accent-violet);">CATEGORY</span>
+          <h3>Security &amp; Trust</h3>
+          <div class="brief-cat-topics">
+            <span>Application security</span><span>Penetration testing concepts</span><span>Network security</span><span>Cybersecurity awareness</span><span>Data protection</span><span>Governance and compliance</span>
           </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-3" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Data Quality</span>
-              <h3>Why data quality should be addressed before dashboard development.</h3>
-              <p>Polished visuals on top of inconsistent records only accelerate confusion.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-3" hidden>
-            <p>Building executive dashboards before validating source data often backfires: stakeholders quickly spot missing records or duplicate customers and lose confidence in the project. Lightweight validation gates — checking for null keys, unexpected duplicates, date gaps and schema changes — take far less effort than rebuilding trust after launch.</p>
+        </button>
+        <button type="button" class="brief-cat-card brief-cat-card--mint" data-brief-cat-card="building-better-systems" aria-pressed="false">
+          <span class="mono-index" style="color:var(--accent-violet);">CATEGORY</span>
+          <h3>Building Better Systems</h3>
+          <div class="brief-cat-topics">
+            <span>Technology strategy</span><span>Automation</span><span>Digital transformation</span><span>System architecture</span><span>Practical technology decisions</span><span>Business and technology alignment</span>
           </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-4" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Automation</span>
-              <h3>How small businesses can approach data automation.</h3>
-              <p>Practical first steps that avoid over-engineering.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-4" hidden>
-            <p>Small and mid-sized businesses do not need an enterprise big-data platform on day one. Start by listing the three recurring reports or exports that consume the most manual hours each week, standardising their source inputs, and automating extraction and transformation with straightforward SQL, Python or cloud connectors before layering BI dashboards on top.</p>
-          </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-5" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Analytics</span>
-              <h3>What makes a good KPI framework?</h3>
-              <p>Moving from dozens of vanity metrics to clear, decision-linked measures.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-5" hidden>
-            <p>A practical KPI framework pairs every number with three things: an unambiguous calculation formula, an operational owner, and the decision it informs. Rather than crowding 30 charts onto one screen, organise metrics into a small executive summary supported by clear operational drill-downs.</p>
-          </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-6" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Cloud Platforms</span>
-              <h3>Snowflake vs Databricks: Understanding their different roles.</h3>
-              <p>How two leading platforms differ in day-to-day data work.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-6" hidden>
-            <p>Snowflake excels as a managed cloud data warehouse optimised for SQL analytics, business intelligence models and structured data sharing with minimal infrastructure tuning. Databricks is built around Apache Spark and Lakehouse architecture, making it especially strong for heavy Python/PySpark engineering, unstructured or streaming data, and machine learning workloads. Many organisations use either — or combine them — depending on whether their bottleneck is SQL reporting or large-scale engineering.</p>
-          </div>
-        </article>
-        <article class="insight-panel">
-          <button type="button" class="insight-trigger" aria-expanded="false" aria-controls="insight-body-7" data-accordion-trigger>
-            <div>
-              <span class="tag tag--lavender">Data Architecture</span>
-              <h3>Why disconnected business systems create reporting problems.</h3>
-              <p>How isolated tools produce conflicting definitions across teams.</p>
-            </div>
-            <span class="mono-index" style="color:var(--accent-violet);padding-top:4px;" data-accordion-sign>+</span>
-          </button>
-          <div class="insight-body" id="insight-body-7" hidden>
-            <p>Every SaaS tool defines concepts like 'active customer', 'order date' or 'gross revenue' in its own way. When finance pulls from billing, sales pulls from CRM and operations pulls from fulfilment logs without a shared integration layer, each team gets a slightly different answer. Connecting those sources into one documented model reconciles the definitions once for everyone.</p>
-          </div>
-        </article>
+        </button>
       </div>
+
+      <!-- Interactive Category Filters -->
+      <div class="brief-filter-row reveal">
+        <div class="brief-filter-pills" role="group" aria-label="Filter articles and topics by category">
+          <button type="button" class="brief-filter-btn" data-brief-filter="all" aria-pressed="true">All (10)</button>
+          
+          <button type="button" class="brief-filter-btn" data-brief-filter="data-engineering-platforms" aria-pressed="false">Data Engineering &amp; Platforms</button>
+          <button type="button" class="brief-filter-btn" data-brief-filter="analytics-intelligence" aria-pressed="false">Analytics &amp; Intelligence</button>
+          <button type="button" class="brief-filter-btn" data-brief-filter="security-trust" aria-pressed="false">Security &amp; Trust</button>
+          <button type="button" class="brief-filter-btn" data-brief-filter="building-better-systems" aria-pressed="false">Building Better Systems</button>
+        </div>
+        <span class="mono-index" style="color:var(--muted-grey);" data-brief-count>
+          Editorial Launch · 10 planned topics
+        </span>
+      </div>
+
+      
+        <article class="brief-featured" data-brief-item data-brief-category="analytics-intelligence">
+          <div class="brief-cover-frame">
+            <div class="brief-cover-fallback">
+              <span class="tag tag--lavender">Editorial Launch · Topic in Focus</span>
+              <strong>Why Your Business Dashboard Might Be Showing the Wrong Numbers.</strong>
+              <span class="mono-index" style="color:var(--accent-violet);">PLANNED TOPIC 01 · NOT YET PUBLISHED</span>
+            </div>
+          </div>
+          <div>
+            <div class="brief-meta-line">
+              <span class="tag tag--blue">Analytics &amp; Intelligence</span>
+              <span>Planned Editorial Topic</span>
+            </div>
+            <h3 class="display-md" style="margin-top:12px;">Why Your Business Dashboard Might Be Showing the Wrong Numbers.</h3>
+            <p style="margin-top:10px;color:var(--ink-secondary);">Tracing dashboard discrepancies back to unvalidated joins, partial loads and conflicting metric definitions across spreadsheets.</p>
+            <div style="margin-top:14px;">
+              <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-outline-lead" data-accordion-trigger>
+                Preview topic outline <span data-accordion-sign>+</span>
+              </button>
+              <div class="brief-outline-panel" id="brief-outline-lead" hidden>
+                Most reporting errors happen long before a chart is designed. This upcoming brief explores common failure points — duplicate keys from joins, silent upstream skips and unaligned business rules — and practical checks that prevent them.
+              </div>
+            </div>
+          </div>
+        </article>
+
+      <div class="brief-editorial-grid">
+        
+          <article class="brief-article-item" data-brief-item data-brief-category="data-engineering-platforms">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Data Engineering &amp; Platforms</span>
+                <span>Planned Topic 02 · Not yet published</span>
+              </div>
+              <h3>ETL vs ELT: What Should Your Business Actually Choose?</h3>
+              <p>Comparing pre-load transformation and in-warehouse transformation for growing cloud teams.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-0" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-0" hidden>
+                When should data be reshaped before entering your warehouse versus inside Snowflake or Databricks? A plain-English breakdown covering cost, governance, raw auditability and team skillsets.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="data-engineering-platforms">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Data Engineering &amp; Platforms</span>
+                <span>Planned Topic 03 · Not yet published</span>
+              </div>
+              <h3>Five Signs Your Data Pipeline Needs Attention.</h3>
+              <p>Early operational symptoms that show a data workflow is becoming fragile or overly dependent on manual intervention.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-1" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-1" hidden>
+                Covers Monday-morning manual re-runs, silent schema drift, unexplained row-count shifts, single-person script knowledge and brittle cross-file dependencies.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="analytics-intelligence">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Analytics &amp; Intelligence</span>
+                <span>Planned Topic 04 · Not yet published</span>
+              </div>
+              <h3>Why Data Quality Should Come Before Dashboard Development.</h3>
+              <p>Why polished visuals built over unvalidated inputs quickly erode stakeholder trust.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-2" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-2" hidden>
+                Explains how lightweight upstream checks — completeness, uniqueness and reconciliation — save teams from rebuilding credibility after a dashboard launch.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="building-better-systems">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Building Better Systems</span>
+                <span>Planned Topic 05 · Not yet published</span>
+              </div>
+              <h3>How Small Businesses Can Approach Data Automation.</h3>
+              <p>Practical automation steps for small and mid-sized organisations without over-engineering.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-3" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-3" hidden>
+                A pragmatic path starting with high-friction recurring spreadsheets, standardising source extracts and automating core refreshes before adopting heavier platforms.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="analytics-intelligence">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Analytics &amp; Intelligence</span>
+                <span>Planned Topic 06 · Not yet published</span>
+              </div>
+              <h3>What Makes a Good KPI Framework?</h3>
+              <p>Connecting metrics to explicit ownership, shared definitions and operational decisions.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-4" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-4" hidden>
+                Shows how to move from crowded metric walls to a focused set of unambiguously defined KPIs linked directly to leadership actions.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="data-engineering-platforms">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Data Engineering &amp; Platforms</span>
+                <span>Planned Topic 07 · Not yet published</span>
+              </div>
+              <h3>Snowflake vs Databricks: Understanding Their Different Roles.</h3>
+              <p>How cloud data warehousing and lakehouse engineering platforms differ in everyday practice.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-5" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-5" hidden>
+                Separates marketing hype from practical workload fit across SQL analytics, Python/PySpark engineering and team maintainability.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="security-trust">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Security &amp; Trust</span>
+                <span>Planned Topic 08 · Not yet published</span>
+              </div>
+              <h3>Understanding the OWASP Top 10: What Business Owners Should Know.</h3>
+              <p>A non-jargon introduction to the most common web and application security risks.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-6" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-6" hidden>
+                Translates core application risks — broken access control, injection, misconfiguration and authentication gaps — into business-risk language for founders and product leaders.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="security-trust">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Security &amp; Trust</span>
+                <span>Planned Topic 09 · Not yet published</span>
+              </div>
+              <h3>Why Application Security Should Be Part of Software Development.</h3>
+              <p>Building security thinking into architecture and engineering workflows rather than bolting it on at launch.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-7" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-7" hidden>
+                Explores why early threat modelling, dependency hygiene and secure defaults cost far less than remediating issues in production.
+              </div>
+            </div>
+          </article>
+          <article class="brief-article-item" data-brief-item data-brief-category="security-trust">
+            <div class="brief-article-inner">
+              <div class="brief-meta-line">
+                <span class="tag">Security &amp; Trust</span>
+                <span>Planned Topic 10 · Not yet published</span>
+              </div>
+              <h3>What Businesses Should Understand About Network Security.</h3>
+              <p>Practical fundamentals around segmentation, access boundaries and protecting connected business systems.</p>
+              <div class="brief-article-actions">
+                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-topic-outline-8" data-accordion-trigger>
+                  Preview topic outline <span data-accordion-sign>+</span>
+                </button>
+              </div>
+              <div class="brief-outline-panel" id="brief-topic-outline-8" hidden>
+                Covers least-privilege network boundaries, encrypted transit, credential separation and everyday hygiene for modern cloud-connected teams.
+              </div>
+            </div>
+          </article>
+      </div>
+
+      <div class="brief-empty-state" data-brief-empty hidden>
+        <p style="margin:0;font-weight:600;color:var(--deep-charcoal);">No articles are available in this category yet.</p>
+        <p style="margin:6px 0 16px;font-size:14px;color:var(--ink-secondary);">Explore another category or view all upcoming and published perspectives.</p>
+        <button type="button" class="btn btn-secondary" data-brief-reset>Show all topics</button>
+      </div>
+
+      <!-- Newsletter Subscription Invitation (Substack Direct Handoff) -->
+      <div class="brief-subscribe-box reveal">
+        <div>
+          <span class="eyebrow">Newsletter · Substack</span>
+          <h3 class="display-md" style="margin-top:8px;">Get better perspectives on data and technology.</h3>
+          <p style="margin:10px 0 0;color:var(--ink-secondary);max-width:520px;">Subscribe to The Data Brief for practical ideas, technical perspectives and useful insights from Sushil Consulting.</p>
+        </div>
+        <div class="brief-subscribe-actions">
+          <span class="btn btn-secondary" aria-disabled="true" style="cursor:default;">Substack subscription opens at launch</span>
+                 <span style="font-size:12px;color:var(--ink-secondary);">Once our Substack URL is configured in <code>src/config/publication.mjs</code>, this button will take you directly to Substack to subscribe.</span>
+        </div>
+      </div>
+
+      <p class="brief-disclaimer">Topics explored in The Data Brief span broader technology, data, analytics and security awareness; not every subject represents a currently offered consulting service.</p>
     </div>
   </section>
 
@@ -1210,6 +1374,7 @@
           <a href="#use-cases">Use Cases</a>
           <a href="#how-we-work">Process</a>
           <a href="#experience">Experience</a>
+          <a href="#insights">The Data Brief</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
           <a href="mailto:sushil.mediation@gmail.com">sushil.mediation@gmail.com</a>
@@ -1223,6 +1388,6 @@
     </div>
   </footer>
 
-  <script src="./assets/js/main.js?v=8d3a8177" defer></script>
+  <script src="./assets/js/main.js?v=b7f333af" defer></script>
 </body>
 </html>

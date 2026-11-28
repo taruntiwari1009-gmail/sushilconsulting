@@ -1,0 +1,9 @@
+{
+  "status": "not-configured",
+  "statusMessage": "Publication URL pending configuration in src/config/publication.mjs.",
+  "publicationUrl": "",
+  "rssUrl": "",
+  "subscribeUrl": "",
+  "articleCount": 0,
+  "articles": []
+}

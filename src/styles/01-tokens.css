@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Sushil Consulting — Pastel Editorial Design System Tokens
+   Warm Ivory · Lavender · Soft Lilac · Powder Blue · Mint · Blush Pink
+   ========================================================================== */
+
+:root {
+  /* Core Pastel Palette */
+  --lavender: #dcd3fa;
+  --soft-lilac: #eae4fc;
+  --powder-blue: #d9eaf7;
+  --mint: #d8efe5;
+  --blush-pink: #f7dde8;
+  --warm-ivory: #faf9f6;
+  --deep-charcoal: #292936;
+  --muted-grey: #777786;
+
+  /* Supporting Tonal Steps (Derived for Contrast & Layering) */
+  --surface-ivory: #faf9f6;
+  --surface-white: #ffffff;
+  --surface-lilac-tint: #f4f1fd;
+  --surface-blue-tint: #eff6fc;
+  --surface-mint-tint: #eef8f3;
+  --surface-blush-tint: #fcf1f6;
+
+  /* Accessible Ink & Accent Shades on Pastel Surfaces */
+  --ink-primary: #292936;
+  --ink-secondary: #4e4e5e;
+  --ink-muted: #777786;
+  --accent-violet: #5a46a8;
+  --accent-violet-hover: #46348c;
+  --accent-blue: #2f6599;
+  --accent-mint: #216e54;
+  --accent-blush: #8c3f61;
+
+  /* Borders & Elevation */
+  --border-subtle: rgba(41, 41, 54, 0.1);
+  --border-strong: rgba(41, 41, 54, 0.18);
+  --border-lavender: rgba(90, 70, 168, 0.24);
+
+  --shadow-soft: 0 8px 28px rgba(41, 41, 54, 0.05);
+  --shadow-card: 0 18px 46px rgba(41, 41, 54, 0.08);
+  --shadow-lift: 0 24px 56px rgba(41, 41, 54, 0.12);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-pad: clamp(68px, 8vw, 116px);
+  --header-height: 78px;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 200ms var(--ease-out);
+  --t-med: 360ms var(--ease-out);
+}

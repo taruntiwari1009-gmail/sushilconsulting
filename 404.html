@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Page Not Found | Sushil Consulting</title>
+  <meta name="description" content="Return to Sushil Consulting.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse 55% 65% at 85% 18%, rgba(220, 211, 250, 0.65), transparent 62%),
+        radial-gradient(ellipse 45% 55% at 15% 85%, rgba(216, 239, 229, 0.55), transparent 62%),
+        #faf9f6;
+      color: #292936;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .card {
+      max-width: 620px;
+      width: 100%;
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(41, 41, 54, 0.14);
+      box-shadow: 0 18px 46px rgba(41, 41, 54, 0.08);
+    }
+    .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5a46a8; font-weight: 600; }
+    h1 { margin: 14px 0 0; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.06; letter-spacing: -0.035em; }
+    h1 em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; color: #5a46a8; }
+    p { margin: 16px 0 0; font-size: 16px; line-height: 1.65; color: #4e4e5e; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 13px 23px; border-radius: 999px; background: #292936; color: #faf9f6; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .btn:hover { background: #5a46a8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="eyebrow">404 · Page Not Found</span>
+    <h1>This page has moved into our <em>single experience.</em></h1>
+    <p>Everything about Sushil Consulting — our services, process, use cases, FAQs and contact — is now on one continuous homepage.</p>
+    <a class="btn" id="home-link" href="./index.html">Explore Sushil Consulting <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </main>
+  <script>
+    (function () {
+      var link = document.getElementById("home-link");
+      if (!link) return;
+      var parts = window.location.pathname.split("/").filter(Boolean);
+      link.setAttribute("href", parts[0] === "sushilconsulting" ? "/sushilconsulting/" : "/");
+    })();
+  </script>
+</body>
+</html>

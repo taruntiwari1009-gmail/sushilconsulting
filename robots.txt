@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taruntiwari1009-gmail.github.io/sushilconsulting/sitemap.xml

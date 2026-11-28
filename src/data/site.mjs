@@ -12,10 +12,11 @@ export const SITE = {
       num: "01",
       title: "Disconnected data systems",
       short: "Information lives across multiple platforms, spreadsheets and applications.",
-      looksLike: "Sales data sits in a CRM, billing lives in accounting software, operations run in spreadsheets, and customer activity sits in another tool. Teams spend hours exporting CSVs and matching names or IDs by hand.",
+      looksLike: "Sales data sits in a CRM, billing lives in accounting software, operations run in spreadsheets, and customer activity sits in another tool. Teams export CSVs and match IDs by hand.",
       whyMatters: "When systems do not share a common structure, every report requires manual assembly and no single view reflects the whole business.",
-      ifUnresolved: "Time lost to reconciliation grows as transaction volume rises, and teams make decisions from partial or out-of-date snapshots.",
-      howWeHelp: "We design reliable ingestion and integration workflows that bring key operational systems into one structured, consistent data foundation."
+      ifUnresolved: "Time lost to reconciliation grows as transaction volume rises, and leaders make decisions from partial or out-of-date snapshots.",
+      howWeHelp: "We design reliable ingestion and integration workflows that bring key operational systems into one structured, consistent data foundation.",
+      litNode: "sources"
     },
     {
       key: "unreliable",
@@ -25,7 +26,8 @@ export const SITE = {
       looksLike: "Scheduled jobs fail quietly overnight, duplicate rows creep into summary tables, or minor changes in a source system break downstream spreadsheets without warning.",
       whyMatters: "Once business leaders spot incorrect figures in a weekly report, confidence in the entire analytics setup drops quickly.",
       ifUnresolved: "Technical and finance teams end up firefighting broken loads every week instead of improving operations or answering strategic questions.",
-      howWeHelp: "We diagnose bottlenecks, refactor brittle transformations and add automated data quality and schema checks so issues are caught early."
+      howWeHelp: "We diagnose bottlenecks, refactor brittle transformations and add automated data quality and schema checks so issues are caught early.",
+      litNode: "pipeline"
     },
     {
       key: "visibility",
@@ -35,7 +37,8 @@ export const SITE = {
       looksLike: "Teams receive dense tables or dozens of disconnected charts each month, yet still cannot answer basic questions about margin by segment, fulfilment delays or retention.",
       whyMatters: "Reporting is only valuable when it clarifies what changed, why it changed and where attention is needed.",
       ifUnresolved: "Decisions rely on gut feel or late hindsight rather than timely, shared operational evidence.",
-      howWeHelp: "We align KPI definitions with decision-makers first, then build structured data models and clear dashboards focused on actionable measures."
+      howWeHelp: "We align KPI definitions with decision-makers first, then build structured data models and clear dashboards focused on actionable measures.",
+      litNode: "reporting"
     },
     {
       key: "complexity",
@@ -45,7 +48,8 @@ export const SITE = {
       looksLike: "Early scripts and one-off spreadsheets worked when the company was smaller, but new products, regions or enterprise tools have turned the setup into a maze only one person understands.",
       whyMatters: "Undocumented, tightly coupled workflows slow down new initiatives and create operational risk around data access and security.",
       ifUnresolved: "Every new reporting request takes longer to deliver, and onboarding new team members or tools becomes fragile.",
-      howWeHelp: "We introduce modular cloud data architecture, clear naming conventions, role-based access practices and clean documentation."
+      howWeHelp: "We introduce modular cloud data architecture, clear naming conventions, role-based access practices and clean documentation.",
+      litNode: "warehouse"
     },
     {
       key: "manual",
@@ -55,7 +59,8 @@ export const SITE = {
       looksLike: "Skilled analysts or operations managers spend Monday mornings or month-end copying files, fixing date formats, running VLOOKUPs and pasting charts into slide decks.",
       whyMatters: "Skilled people get stuck doing repetitive data plumbing, and manual formatting introduces avoidable human error.",
       ifUnresolved: "Reporting bottlenecks delay leadership reviews and prevent teams from exploring higher-value improvements.",
-      howWeHelp: "We automate extraction, cleansing, transformation and dashboard refresh schedules so recurring reports run reliably without manual assembly."
+      howWeHelp: "We automate extraction, cleansing, transformation and dashboard refresh schedules so recurring reports run reliably without manual assembly.",
+      litNode: "reporting"
     }
   ],
 
@@ -66,24 +71,19 @@ export const SITE = {
       formValue: "Data Pipeline Rescue",
       title: "Data Pipeline Rescue",
       tone: "mint",
+      tagline: "Turn fragile scripts and failing loads into dependable data workflows.",
       description:
         "When data pipelines become unreliable, reporting and downstream operations suffer. We help businesses understand, troubleshoot and improve their existing data workflows.",
-      capabilities: [
+      targetOrg: "Organisations where scheduled loads break, numbers fail to reconcile across platforms, or analysts spend hours patching CSVs by hand.",
+      problem: "Broken scheduled jobs, silent schema drift, duplicate records and point-to-point scripts that only one person knows how to restart.",
+      solution: "We trace end-to-end lineage, isolate failure bottlenecks, refactor transformations for idempotency and introduce automated validation gates.",
+      activities: [
         "ETL and ELT pipeline assessment",
         "Data integration troubleshooting",
         "Data transformation improvements",
         "Data quality checks and validation",
         "Pipeline monitoring and reliability improvements",
-        "Workflow automation",
-        "Documentation and maintainability improvements",
-        "Cloud data integration support"
-      ],
-      situations: [
-        "A scheduled pipeline regularly fails",
-        "Data from multiple systems does not reconcile",
-        "Teams depend on manual spreadsheet processes",
-        "Existing integrations have become difficult to maintain",
-        "Reporting teams do not trust the underlying data"
+        "Workflow automation & documentation"
       ],
       deliverables: [
         "Pipeline and workflow assessment",
@@ -91,7 +91,16 @@ export const SITE = {
         "Recommended remediation plan",
         "Improved pipeline implementation, where agreed",
         "Validation and documentation"
-      ]
+      ],
+      technologies: ["Python", "SQL", "PySpark", "IICS", "AWS", "Azure"],
+      visual: {
+        stage1: "Audit & Trace",
+        stage1Sub: "Failure points isolated",
+        stage2: "Refactor & Validate",
+        stage2Sub: "Schema + tie-out gates",
+        stage3: "Automated Run",
+        stage3Sub: "Monitored & documented"
+      }
     },
     {
       id: "service-analytics",
@@ -99,25 +108,19 @@ export const SITE = {
       formValue: "Analytics & Reporting",
       title: "Analytics & Reporting Accelerator",
       tone: "blue",
+      tagline: "Replace conflicting spreadsheets with shared KPIs and decision-ready BI.",
       description:
         "Businesses need more than dashboards. They need accurate, consistent and understandable information that helps people make better decisions.",
-      capabilities: [
+      targetOrg: "Leadership, finance and operations teams whose departments report conflicting figures or wait days for manual management packs.",
+      problem: "Metrics calculated differently inside separate spreadsheets, slow ad-hoc queries and crowded dashboards that hide what actually changed.",
+      solution: "We align KPI definitions with stakeholders first, model clean warehouse tables and build automated Power BI or Tableau views on top.",
+      activities: [
         "Business intelligence dashboard development",
         "KPI design and reporting frameworks",
-        "Data modelling",
-        "Power BI and Tableau development",
-        "SQL-based analysis",
-        "DAX and Power Query",
-        "Reporting automation",
-        "Data consolidation and visualisation",
+        "Dimensional data modelling & SQL analysis",
+        "Power BI, Tableau, DAX & Power Query builds",
+        "Reporting automation & consolidation",
         "Existing dashboard improvement"
-      ],
-      situations: [
-        "Management reports take hours or days to prepare",
-        "Different departments report different numbers",
-        "Leadership lacks a consolidated view of performance",
-        "Dashboards contain too much information but too little insight",
-        "Business metrics are not consistently defined"
       ],
       deliverables: [
         "Reporting requirements assessment",
@@ -125,7 +128,16 @@ export const SITE = {
         "Data model and dashboard design",
         "Interactive reporting dashboards",
         "Documentation and handover"
-      ]
+      ],
+      technologies: ["Snowflake", "Databricks", "SQL", "Power BI", "Tableau", "DAX", "Power Query"],
+      visual: {
+        stage1: "Align Metrics",
+        stage1Sub: "Shared KPI rules",
+        stage2: "Semantic Model",
+        stage2Sub: "Clean star schema",
+        stage3: "Executive BI",
+        stage3Sub: "Automated refresh"
+      }
     },
     {
       id: "service-partner",
@@ -133,34 +145,36 @@ export const SITE = {
       formValue: "Data Engineering Partnership",
       title: "Data Engineering Delivery Partner",
       tone: "blush",
+      tagline: "Complementary technical engineering capacity integrated into your delivery rhythm.",
       description:
         "For businesses and technology consultancies that need additional data engineering and analytics delivery capacity, Sushil Consulting can work as a complementary delivery partner.",
-      capabilities: [
-        "ETL and ELT development",
-        "Data transformation",
-        "Cloud data integration",
-        "Python and SQL development",
-        "Databricks and Snowflake workflows",
-        "AWS and Azure data services",
-        "Analytics engineering",
-        "Reporting and dashboard delivery",
-        "Technical documentation"
+      targetOrg: "Software development companies, BI and analytics consultancies, cloud implementation partners, SaaS businesses and teams with temporary delivery gaps.",
+      problem: "Client commitments or product roadmaps stall when specialist ETL, cloud integration or analytics engineering workloads spike ahead of hiring.",
+      solution: "We plug cleanly into your repository, sprint cadence and quality standards — owning scoped data workstreams with clear documentation and handover.",
+      activities: [
+        "ETL/ELT & cloud data integration",
+        "Python, SQL, Databricks & Snowflake workflows",
+        "AWS and Azure data services delivery",
+        "Analytics engineering & dashboard delivery",
+        "Defined project-based or scoped support",
+        "Behind-the-scenes delivery (subject to arrangement)"
       ],
-      situationsTitle: "Who This Is For",
-      situations: [
-        "Software development companies",
-        "BI and analytics consultancies",
-        "Cloud implementation partners",
-        "SaaS businesses",
-        "Businesses with temporary delivery capacity gaps"
-      ],
-      deliverablesTitle: "Collaboration Structures",
       deliverables: [
         "Defined project-based delivery",
         "Scoped implementation support",
-        "Additional engineering capacity",
-        "White-label or behind-the-scenes delivery, subject to an agreed arrangement"
-      ]
+        "Production-ready code & PR reviews",
+        "Architecture & runbook documentation",
+        "Smooth handover to your team"
+      ],
+      technologies: ["Python", "SQL", "PySpark", "Snowflake", "Databricks", "AWS", "Azure", "Workday", "Visier"],
+      visual: {
+        stage1: "Align Scope",
+        stage1Sub: "Shared Git & standards",
+        stage2: "Co-Deliver",
+        stage2Sub: "Pipelines & BI layers",
+        stage3: "Clean Handover",
+        stage3Sub: "Runbooks & review"
+      }
     }
   ],
 
@@ -257,38 +271,39 @@ export const SITE = {
   processSteps: [
     {
       num: "01",
-      title: "Discovery",
-      summary: "Understand the business context, existing systems, stakeholders and objectives.",
-      details: "We start with a focused conversation around what decisions are currently difficult, where data originates and who relies on the outputs.",
-      output: "Shared clarity on business priorities and problem boundaries."
+      title: "Understand",
+      subtitle: "Discovery & Context",
+      summary: "Learn about the business, existing systems, stakeholders and the actual decision bottleneck.",
+      details: "We begin by understanding what decisions are hard today, where information originates and who relies on the outputs — ensuring technical scope stays anchored to real operational value.",
+      activities: ["Stakeholder discovery conversation", "Review of current spreadsheets & tools", "Definition of practical target outcomes"],
+      output: "Shared clarity on priorities, constraints and scope boundaries."
     },
     {
       num: "02",
-      title: "Assessment",
-      summary: "Review the current environment, identify technical constraints and establish priorities.",
-      details: "We inspect existing pipelines, spreadsheets, data quality pain points and platform capabilities to pinpoint root causes rather than symptoms.",
-      output: "Clear technical diagnosis and prioritised options for moving forward."
+      title: "Assess",
+      subtitle: "Technical Diagnosis & Scope",
+      summary: "Identify bottlenecks, dependencies, data quality risks and agree a clear proposal.",
+      details: "We inspect existing pipelines, schemas, manual handoffs and metric rules to pinpoint root causes, then agree deliverables, milestones and responsibilities in writing before building.",
+      activities: ["Pipeline & query bottleneck review", "Data quality & reconciliation gap check", "Written proposal, milestones & scope sign-off"],
+      output: "Prioritised technical plan and agreed scope of work."
     },
     {
       num: "03",
-      title: "Proposal and scope",
-      summary: "Agree on deliverables, responsibilities, milestones and the scope of work.",
-      details: "Before implementation begins, both sides align on what will be built, how success will be checked, realistic timelines and commercial terms.",
-      output: "Written scope with clear deliverables and milestones."
+      title: "Build",
+      subtitle: "Engineering & Modelling",
+      summary: "Implement the data pipelines, cloud warehouse models or BI reporting in structured increments.",
+      details: "We develop modular ETL/ELT workflows, clean dimensional tables and executive dashboards with automated validation checks and regular progress check-ins.",
+      activities: ["Modular SQL, Python or PySpark engineering", "Automated schema & completeness gates", "Power BI or Tableau semantic model & views"],
+      output: "Working, tested pipelines and reporting layers in your environment."
     },
     {
       num: "04",
-      title: "Implementation",
-      summary: "Build, improve or integrate the required data solution.",
-      details: "We develop modular pipelines, data models or dashboards in structured increments with regular check-ins so there are no late surprises.",
-      output: "Working pipelines, models or reporting components in your environment."
-    },
-    {
-      num: "05",
-      title: "Validation and handover",
-      summary: "Test the solution, validate outputs, document the work and hand over agreed deliverables.",
-      details: "We reconcile figures against agreed baselines, write practical runbooks and walk your team through day-to-day operation and maintenance.",
-      output: "Validated outputs, clear documentation and confident internal handover."
+      title: "Improve",
+      subtitle: "Validation, Handover & Evolution",
+      summary: "Validate outputs against baselines, document the system and support evolution as needs grow.",
+      details: "We reconcile figures with business owners, deliver practical operational runbooks and walk your team through day-to-day maintenance so ownership transfers cleanly.",
+      activities: ["Baseline metric tie-out & user validation", "Architecture & runbook documentation", "Team walkthrough & iterative refinement"],
+      output: "Validated outputs, clear documentation and confident ownership."
     }
   ],
 

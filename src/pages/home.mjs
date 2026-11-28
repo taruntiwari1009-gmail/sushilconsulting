@@ -3,11 +3,12 @@ import { ARROW_UP_RIGHT, renderSinglePage } from "../templates/layout.mjs";
 
 export function buildHomePage(siteUrl = SITE.baseUrl) {
   const firstProblem = SITE.problems[0];
+  const firstService = SITE.services[0];
   const firstTech = SITE.techGroups[0];
   const firstStep = SITE.processSteps[0];
 
   const bodyContent = `
-  <!-- 1A. HERO -->
+  <!-- 01. LIVING INTERACTIVE DATA ECOSYSTEM HERO -->
   <section class="hero-opening" data-section-id="top" data-section-label="Overview">
     <div class="container hero-layout">
       <div class="hero-copy">
@@ -23,93 +24,117 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
         </ul>
 
         <div class="btn-group">
-          <a class="btn btn-primary" href="#contact">Let's talk about your data ${ARROW_UP_RIGHT}</a>
-          <a class="btn btn-secondary" href="#what-we-do">Explore what we do</a>
+          <a class="btn btn-primary" href="#contact" data-magnetic>Let's talk about your data ${ARROW_UP_RIGHT}</a>
+          <a class="btn btn-secondary" href="#what-we-do" data-magnetic>Explore what we do</a>
         </div>
       </div>
 
-      <div class="eco-stage" data-hero-stage>
+      <div class="hero-eco-shell" data-hero-shell>
         <div class="eco-stage-bar">
           <div class="eco-status">
             <span class="eco-dot" aria-hidden="true"></span>
-            <span>Interactive Data Ecosystem</span>
+            <span>Living Data Ecosystem</span>
           </div>
-          <span class="mono-index" style="color:var(--muted-grey);">HOVER OR TAP NODES</span>
+          <span class="mono-index" style="color:var(--muted-grey);">HOVER OR TAP ANY NODE</span>
         </div>
 
-        <div class="eco-canvas">
-          <svg viewBox="0 0 540 162" fill="none" role="img" aria-label="Connected data ecosystem diagram">
-            <rect x="8" y="14" width="116" height="34" rx="8" fill="#ffffff" stroke="rgba(41,41,54,0.16)"/>
-            <text x="20" y="35" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">OPERATIONS</text>
+        <div class="eco-graph-wrap">
+          <svg class="eco-graph-svg" viewBox="0 0 560 212" fill="none" role="img" aria-label="Interactive ecosystem graph showing data flowing from business systems through validation and warehousing into analytics">
+            <!-- Base Wires & Animated Data Streams -->
+            <path class="eco-wire" data-wire="operations-pipeline" d="M126 38 C178 38, 178 106, 218 106"/>
+            <path class="eco-wire-flow" data-wire="operations-pipeline" d="M126 38 C178 38, 178 106, 218 106"/>
 
-            <rect x="8" y="64" width="116" height="34" rx="8" fill="#ffffff" stroke="rgba(41,41,54,0.16)"/>
-            <text x="20" y="85" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">CRM &amp; FINANCE</text>
+            <path class="eco-wire" data-wire="crm-pipeline" d="M126 106 L218 106"/>
+            <path class="eco-wire-flow" data-wire="crm-pipeline" d="M126 106 L218 106"/>
 
-            <rect x="8" y="114" width="116" height="34" rx="8" fill="#ffffff" stroke="rgba(41,41,54,0.16)"/>
-            <text x="20" y="135" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">APPLICATIONS</text>
+            <path class="eco-wire" data-wire="apps-pipeline" d="M126 174 C178 174, 178 106, 218 106"/>
+            <path class="eco-wire-flow" data-wire="apps-pipeline" d="M126 174 C178 174, 178 106, 218 106"/>
 
-            <path d="M124 31 C170 31, 170 81, 212 81" stroke="#5a46a8" stroke-width="1.8" class="stream-line"/>
-            <path d="M124 81 L212 81" stroke="#2f6599" stroke-width="1.8" class="stream-line"/>
-            <path d="M124 131 C170 131, 170 81, 212 81" stroke="#216e54" stroke-width="1.8" class="stream-line"/>
+            <path class="eco-wire" data-wire="pipeline-warehouse" d="M352 106 C386 106, 386 64, 418 64"/>
+            <path class="eco-wire-flow" data-wire="pipeline-warehouse" d="M352 106 C386 106, 386 64, 418 64"/>
 
-            <rect x="212" y="35" width="136" height="92" rx="12" fill="#eae4fc" stroke="#5a46a8" stroke-width="1.4"/>
-            <text x="228" y="59" fill="#5a46a8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">PIPELINE CORE</text>
-            <text x="228" y="81" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Validated Data</text>
-            <rect x="228" y="95" width="104" height="16" rx="8" fill="#d8efe5"/>
-            <text x="237" y="106" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">QA CHECKS: ON</text>
+            <path class="eco-wire" data-wire="pipeline-analytics" d="M352 106 C386 106, 386 148, 418 148"/>
+            <path class="eco-wire-flow" data-wire="pipeline-analytics" d="M352 106 C386 106, 386 148, 418 148"/>
 
-            <path d="M348 81 C382 81, 382 47, 412 47" stroke="#5a46a8" stroke-width="1.8" class="stream-line"/>
-            <path d="M348 81 C382 81, 382 115, 412 115" stroke="#216e54" stroke-width="1.8" class="stream-line"/>
+            <path class="eco-wire" data-wire="warehouse-analytics" d="M484 94 L484 118"/>
+            <path class="eco-wire-flow" data-wire="warehouse-analytics" d="M484 94 L484 118"/>
 
-            <rect x="412" y="20" width="120" height="52" rx="10" fill="#d9eaf7" stroke="#2f6599" stroke-opacity="0.32"/>
-            <text x="424" y="41" fill="#2f6599" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">FOUNDATION</text>
-            <text x="424" y="58" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Connected Layer</text>
+            <!-- Source Nodes -->
+            <g class="eco-svg-node is-active" tabindex="0" role="button" aria-label="Inspect Operations and ERP node" data-eco-node="operations">
+              <rect class="node-bg" x="8" y="16" width="118" height="44" rx="10" fill="#ffffff" stroke="rgba(41,41,54,0.18)"/>
+              <text x="20" y="34" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">SOURCE 01</text>
+              <text x="20" y="49" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Operations &amp; ERP</text>
+            </g>
 
-            <rect x="412" y="89" width="120" height="52" rx="10" fill="#d8efe5" stroke="#216e54" stroke-opacity="0.32"/>
-            <text x="424" y="110" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">INTELLIGENCE</text>
-            <text x="424" y="127" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Actionable BI</text>
+            <g class="eco-svg-node" tabindex="0" role="button" aria-label="Inspect CRM and Finance node" data-eco-node="crm">
+              <rect class="node-bg" x="8" y="84" width="118" height="44" rx="10" fill="#ffffff" stroke="rgba(41,41,54,0.18)"/>
+              <text x="20" y="102" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">SOURCE 02</text>
+              <text x="20" y="117" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">CRM &amp; Finance</text>
+            </g>
+
+            <g class="eco-svg-node" tabindex="0" role="button" aria-label="Inspect Cloud and Apps node" data-eco-node="apps">
+              <rect class="node-bg" x="8" y="152" width="118" height="44" rx="10" fill="#ffffff" stroke="rgba(41,41,54,0.18)"/>
+              <text x="20" y="170" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">SOURCE 03</text>
+              <text x="20" y="185" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Cloud &amp; Apps</text>
+            </g>
+
+            <!-- Core Pipeline & Quality Gate -->
+            <g class="eco-svg-node" tabindex="0" role="button" aria-label="Inspect Pipeline and Quality Core node" data-eco-node="pipeline">
+              <rect class="node-bg" x="218" y="54" width="134" height="104" rx="14" fill="#eae4fc" stroke="rgba(90,70,168,0.45)"/>
+              <text x="233" y="78" fill="#5a46a8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">TRANSFORM + QA</text>
+              <text x="233" y="101" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">Pipeline Core</text>
+              <rect x="233" y="116" width="104" height="22" rx="7" fill="#d8efe5"/>
+              <text x="242" y="130" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">SCHEMA: VERIFIED</text>
+            </g>
+
+            <!-- Structured Warehouse & Reporting -->
+            <g class="eco-svg-node" tabindex="0" role="button" aria-label="Inspect Structured Warehouse node" data-eco-node="warehouse">
+              <rect class="node-bg" x="418" y="34" width="134" height="60" rx="12" fill="#d9eaf7" stroke="rgba(47,101,153,0.35)"/>
+              <text x="432" y="56" fill="#2f6599" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">FOUNDATION</text>
+              <text x="432" y="75" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Structured Layer</text>
+            </g>
+
+            <g class="eco-svg-node" tabindex="0" role="button" aria-label="Inspect Decision and BI Reporting node" data-eco-node="analytics">
+              <rect class="node-bg" x="418" y="118" width="134" height="60" rx="12" fill="#d8efe5" stroke="rgba(33,110,84,0.35)"/>
+              <text x="432" y="140" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">DECISION LAYER</text>
+              <text x="432" y="159" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Actionable BI</text>
+            </g>
           </svg>
 
-          <div class="eco-nodes">
-            <button type="button" class="eco-node-btn eco-node-btn--lilac is-active" data-hero-node="sources">
-              <span>01 · Connect</span>
-              <strong>Data Ecosystems</strong>
-            </button>
-            <button type="button" class="eco-node-btn eco-node-btn--blue" data-hero-node="foundation">
-              <span>02 · Strengthen</span>
-              <strong>Reliable Pipelines</strong>
-            </button>
-            <button type="button" class="eco-node-btn eco-node-btn--mint" data-hero-node="decisions">
-              <span>03 · Act</span>
-              <strong>Actionable BI</strong>
-            </button>
+          <div class="eco-quick-pills" aria-label="Quick node selection">
+            <button type="button" class="eco-pill-btn" data-eco-pill="operations" aria-pressed="true">Operations</button>
+            <button type="button" class="eco-pill-btn" data-eco-pill="crm" aria-pressed="false">CRM &amp; Finance</button>
+            <button type="button" class="eco-pill-btn" data-eco-pill="apps" aria-pressed="false">Cloud &amp; Apps</button>
+            <button type="button" class="eco-pill-btn" data-eco-pill="pipeline" aria-pressed="false">Pipeline Core</button>
+            <button type="button" class="eco-pill-btn" data-eco-pill="warehouse" aria-pressed="false">Warehouse</button>
+            <button type="button" class="eco-pill-btn" data-eco-pill="analytics" aria-pressed="false">Actionable BI</button>
           </div>
         </div>
 
         <div class="eco-inspector" aria-live="polite">
           <div>
-            <small data-hero-label>01 · CONNECTED ECOSYSTEMS</small>
-            <strong data-hero-title>Bring scattered business systems together</strong>
-            <p data-hero-desc>Connect applications, spreadsheets and operational databases into one consistent foundation.</p>
+            <small data-hero-label>SOURCE 01 · OPERATIONS &amp; ERP</small>
+            <strong data-hero-title>Connect operational records without manual exports</strong>
+            <p data-hero-desc>Inventory, scheduling and ERP tables flow into automated extraction pipelines with tracked lineage.</p>
           </div>
           <div class="eco-bars" aria-hidden="true">
-            <div class="eco-bar-row"><span>SYNC</span><div class="eco-bar-track"><div class="eco-bar-fill" data-bar-1 style="width:88%;background:#5a46a8;"></div></div></div>
+            <div class="eco-bar-row"><span>SYNC</span><div class="eco-bar-track"><div class="eco-bar-fill" data-bar-1 style="width:90%;background:#5a46a8;"></div></div></div>
             <div class="eco-bar-row"><span>QUALITY</span><div class="eco-bar-track"><div class="eco-bar-fill" data-bar-2 style="width:94%;background:#2f6599;"></div></div></div>
-            <div class="eco-bar-row"><span>INSIGHT</span><div class="eco-bar-track"><div class="eco-bar-fill" data-bar-3 style="width:91%;background:#216e54;"></div></div></div>
+            <div class="eco-bar-row"><span>CLARITY</span><div class="eco-bar-track"><div class="eco-bar-fill" data-bar-3 style="width:88%;background:#216e54;"></div></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 1B. THE PROBLEMS WE SOLVE -->
+  <!-- 02. STICKY PROBLEM-TO-SOLUTION STORYTELLING -->
   <section class="section problem-section" id="problems" data-section-id="what-we-do" data-section-label="Problems We Solve" data-problem-story>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
           <span class="eyebrow">The Problems We Solve</span>
           <h2 class="display-lg">Your business has data. Does your data work for your business?</h2>
-          <p class="lead">Select a challenge to see what it looks like in day-to-day operations, why it matters and how Sushil Consulting helps resolve it.</p>
+          <p class="lead">Select a challenge to see what is happening underneath, why it hurts decisions and how a connected architecture resolves it.</p>
         </div>
       </div>
 
@@ -133,63 +158,63 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
           <div class="problem-canvas-head">
             <span class="mono-index" style="color:var(--accent-violet);" data-prob-header>${firstProblem.num} · ${firstProblem.title.toUpperCase()}</span>
             <div class="state-toggle" role="group" aria-label="Compare fragmented and connected states">
-              <button type="button" data-eco-view="fragmented" aria-pressed="true">Fragmented</button>
-              <button type="button" data-eco-view="connected" aria-pressed="false">Connected</button>
+              <button type="button" data-eco-view="fragmented" aria-pressed="true">Before</button>
+              <button type="button" data-eco-view="connected" aria-pressed="false">After</button>
             </div>
           </div>
 
           <div class="problem-svg-box">
-            <svg data-svg-fragmented viewBox="0 0 460 146" fill="none" role="img" aria-label="Fragmented data silos with manual exports and inconsistent outputs">
-              <rect x="12" y="14" width="96" height="32" rx="7" fill="#faf9f6" stroke="rgba(41,41,54,0.2)"/>
+            <svg data-svg-fragmented viewBox="0 0 460 144" fill="none" role="img" aria-label="Before state showing fragmented silos and broken reporting flows">
+              <rect x="12" y="14" width="96" height="32" rx="7" fill="#ffffff" stroke="rgba(41,41,54,0.2)"/>
               <text x="26" y="34" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SYSTEM A</text>
-              <rect x="12" y="57" width="96" height="32" rx="7" fill="#faf9f6" stroke="rgba(41,41,54,0.2)"/>
-              <text x="26" y="77" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SYSTEM B</text>
-              <rect x="12" y="100" width="96" height="32" rx="7" fill="#faf9f6" stroke="rgba(41,41,54,0.2)"/>
-              <text x="26" y="120" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SHEETS</text>
-              <path d="M108 30 L184 50 M108 73 L184 62 M108 116 L184 102" stroke="#8c3f61" stroke-width="1.6" stroke-dasharray="4 4"/>
-              <rect x="184" y="24" width="118" height="44" rx="8" fill="#fcf1f6" stroke="#8c3f61" stroke-opacity="0.4"/>
+              <rect x="12" y="56" width="96" height="32" rx="7" fill="#ffffff" stroke="rgba(41,41,54,0.2)"/>
+              <text x="26" y="76" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SYSTEM B</text>
+              <rect x="12" y="98" width="96" height="32" rx="7" fill="#ffffff" stroke="rgba(41,41,54,0.2)"/>
+              <text x="26" y="118" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SHEETS</text>
+              <path d="M108 30 L184 50 M108 72 L184 62 M108 114 L184 100" stroke="#8c3f61" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <rect x="184" y="24" width="118" height="44" rx="8" fill="#fcf1f6" stroke="#8c3f61" stroke-opacity="0.45"/>
               <text x="198" y="43" fill="#8c3f61" font-family="JetBrains Mono, monospace" font-size="9">MANUAL WORK</text>
-              <text x="198" y="58" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">CSV Assembly</text>
-              <rect x="184" y="78" width="118" height="44" rx="8" fill="#fcf1f6" stroke="#8c3f61" stroke-opacity="0.4"/>
-              <text x="198" y="97" fill="#8c3f61" font-family="JetBrains Mono, monospace" font-size="9">NO CHECKS</text>
-              <text x="198" y="112" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Fragile Logic</text>
-              <path d="M302 46 L348 46 M302 100 L348 100" stroke="#8c3f61" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <rect x="348" y="20" width="100" height="106" rx="9" fill="#faf9f6" stroke="rgba(41,41,54,0.2)"/>
+              <text x="198" y="58" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">CSV Stitching</text>
+              <rect x="184" y="76" width="118" height="44" rx="8" fill="#fcf1f6" stroke="#8c3f61" stroke-opacity="0.45"/>
+              <text x="198" y="95" fill="#8c3f61" font-family="JetBrains Mono, monospace" font-size="9">NO CHECKS</text>
+              <text x="198" y="110" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Fragile Logic</text>
+              <path d="M302 46 L348 46 M302 98 L348 98" stroke="#8c3f61" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <rect x="348" y="20" width="100" height="104" rx="9" fill="#ffffff" stroke="rgba(41,41,54,0.2)"/>
               <text x="362" y="45" fill="#8c3f61" font-family="JetBrains Mono, monospace" font-size="9">CONFLICT</text>
               <text x="362" y="67" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Report V1</text>
-              <text x="362" y="89" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Report V2?</text>
-              <text x="362" y="112" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">DELAYED</text>
+              <text x="362" y="88" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Report V2?</text>
+              <text x="362" y="110" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">DELAYED</text>
             </svg>
 
-            <svg data-svg-connected style="display:none" viewBox="0 0 460 146" fill="none" role="img" aria-label="Organised data ecosystem with automated pipelines and consistent reporting">
-              <rect x="12" y="14" width="94" height="32" rx="7" fill="#eff6fc" stroke="#2f6599" stroke-opacity="0.4"/>
+            <svg data-svg-connected style="display:none" viewBox="0 0 460 144" fill="none" role="img" aria-label="After state showing connected sources, validated pipelines and consistent reporting">
+              <rect x="12" y="14" width="94" height="32" rx="7" fill="#eff6fc" stroke="#2f6599" stroke-opacity="0.45"/>
               <text x="26" y="34" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SYSTEM A</text>
-              <rect x="12" y="57" width="94" height="32" rx="7" fill="#eff6fc" stroke="#2f6599" stroke-opacity="0.4"/>
-              <text x="26" y="77" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SYSTEM B</text>
-              <rect x="12" y="100" width="94" height="32" rx="7" fill="#eff6fc" stroke="#2f6599" stroke-opacity="0.4"/>
-              <text x="26" y="120" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SHEETS</text>
-              <path d="M106 30 C144 30, 144 73, 180 73 M106 73 L180 73 M106 116 C144 116, 144 73, 180 73" stroke="#5a46a8" stroke-width="1.8" class="stream-line"/>
-              <rect x="180" y="24" width="128" height="98" rx="11" fill="#eae4fc" stroke="#5a46a8" stroke-width="1.4"/>
-              <text x="195" y="48" fill="#5a46a8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">UNIFIED CORE</text>
-              <text x="195" y="71" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Validated Data</text>
-              <text x="195" y="94" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9">QA GATES: PASS</text>
-              <text x="195" y="110" fill="#2f6599" font-family="JetBrains Mono, monospace" font-size="9">LINEAGE: CLEAR</text>
-              <path d="M308 73 H348" stroke="#216e54" stroke-width="1.8" class="stream-line"/>
-              <rect x="348" y="24" width="100" height="98" rx="11" fill="#d8efe5" stroke="#216e54" stroke-opacity="0.45"/>
-              <text x="362" y="48" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">RELIABLE BI</text>
-              <text x="362" y="71" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Shared KPIs</text>
-              <text x="362" y="94" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Automated</text>
-              <text x="362" y="110" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9">ON SCHEDULE</text>
+              <rect x="12" y="56" width="94" height="32" rx="7" fill="#eff6fc" stroke="#2f6599" stroke-opacity="0.45"/>
+              <text x="26" y="76" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SYSTEM B</text>
+              <rect x="12" y="98" width="94" height="32" rx="7" fill="#eff6fc" stroke="#2f6599" stroke-opacity="0.45"/>
+              <text x="26" y="118" fill="#292936" font-family="JetBrains Mono, monospace" font-size="10">SHEETS</text>
+              <path d="M106 30 C144 30, 144 72, 180 72 M106 72 L180 72 M106 114 C144 114, 144 72, 180 72" stroke="#5a46a8" stroke-width="1.8" class="eco-wire-flow is-lit"/>
+              <rect x="180" y="24" width="128" height="96" rx="11" fill="#eae4fc" stroke="#5a46a8" stroke-width="1.4"/>
+              <text x="195" y="47" fill="#5a46a8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">UNIFIED CORE</text>
+              <text x="195" y="70" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Validated Data</text>
+              <text x="195" y="93" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9">QA GATES: PASS</text>
+              <text x="195" y="109" fill="#2f6599" font-family="JetBrains Mono, monospace" font-size="9">LINEAGE: CLEAR</text>
+              <path d="M308 72 H348" stroke="#216e54" stroke-width="1.8" class="eco-wire-flow is-lit"/>
+              <rect x="348" y="24" width="100" height="96" rx="11" fill="#d8efe5" stroke="#216e54" stroke-opacity="0.45"/>
+              <text x="362" y="47" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">RELIABLE BI</text>
+              <text x="362" y="70" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Shared KPIs</text>
+              <text x="362" y="93" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Automated</text>
+              <text x="362" y="109" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9">ON SCHEDULE</text>
             </svg>
           </div>
 
           <div class="problem-dimensions">
             <div class="problem-dim-card">
-              <small>What it looks like in a real business</small>
+              <small>What is happening</small>
               <p data-prob-looks>${firstProblem.looksLike}</p>
             </div>
             <div class="problem-dim-card">
-              <small>Why it matters</small>
+              <small>Why it is a problem</small>
               <p data-prob-matters>${firstProblem.whyMatters}</p>
             </div>
             <div class="problem-dim-card">
@@ -197,7 +222,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
               <p data-prob-unresolved>${firstProblem.ifUnresolved}</p>
             </div>
             <div class="problem-dim-card problem-dim-card--help">
-              <small>How Sushil Consulting can help</small>
+              <small>How it can be addressed</small>
               <p data-prob-help>${firstProblem.howWeHelp}</p>
             </div>
           </div>
@@ -206,130 +231,208 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 1C. SERVICES WITH REAL DEPTH -->
-  <section class="section services-section" id="what-we-do" data-section-id="what-we-do" data-section-label="Services">
+  <!-- 03. INTERACTIVE PRODUCT-STYLE SERVICE EXPLORER -->
+  <section class="section services-section" id="what-we-do" data-section-id="what-we-do" data-section-label="Services" data-service-studio>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
-          <span class="eyebrow">Core Services</span>
+          <span class="eyebrow">Interactive Service Explorer</span>
           <h2 class="display-lg">We turn complexity <span class="serif-accent">into clarity.</span></h2>
-          <p class="lead">Three focused service offerings — each structured around what it includes, when it is useful and what tangible deliverables your team receives.</p>
+          <p class="lead">Select a service area to inspect its architecture flow, the business problem it resolves, relevant activities, deliverables and supporting tools.</p>
         </div>
       </div>
 
-      <div class="service-deep-list">
-        ${SITE.services
-          .map(
-            (svc) => `
-        <article class="service-deep-card service-deep-card--${svc.tone} reveal" id="${svc.id}">
-          <div class="service-deep-header">
-            <div>
-              <span class="mono-index" style="color:var(--accent-violet);">${svc.num} · SERVICE OFFERING</span>
+      <div class="service-studio reveal">
+        <div>
+          <div class="service-selector-rail" role="tablist" aria-label="Sushil Consulting service offerings">
+            ${SITE.services
+              .map(
+                (svc, i) => `
+            <button type="button" class="service-select-btn" role="tab" aria-selected="${i === 0}" data-svc-idx="${i}">
+              <span class="mono-index">${svc.num} · SERVICE OFFERING</span>
               <h3>${svc.title}</h3>
               <p>${svc.description}</p>
+            </button>`
+              )
+              .join("")}
+          </div>
+
+          <div class="service-org-callout" aria-live="polite">
+            <small>Who Might Need This</small>
+            <p data-svc-org>${firstService.targetOrg}</p>
+          </div>
+        </div>
+
+        <div class="service-stage-board" aria-live="polite">
+          <div class="service-blueprint-visual" data-svc-visual data-tone="${firstService.tone}">
+            <svg viewBox="0 0 500 124" fill="none" role="img" aria-label="Dynamic service architecture schematic">
+              <rect x="8" y="30" width="132" height="64" rx="11" fill="#ffffff" stroke="rgba(41,41,54,0.18)"/>
+              <text x="22" y="54" fill="#777786" font-family="JetBrains Mono, monospace" font-size="9">STAGE 01</text>
+              <text x="22" y="74" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" data-svc-s1>${firstService.visual.stage1}</text>
+              <text x="22" y="88" fill="#777786" font-family="Plus Jakarta Sans, sans-serif" font-size="10" data-svc-s1-sub>${firstService.visual.stage1Sub}</text>
+
+              <path class="eco-wire-flow is-lit" d="M140 62 H184"/>
+
+              <rect x="184" y="24" width="138" height="76" rx="13" fill="#eae4fc" stroke="#5a46a8" stroke-width="1.4"/>
+              <text x="198" y="48" fill="#5a46a8" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">STAGE 02</text>
+              <text x="198" y="70" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" data-svc-s2>${firstService.visual.stage2}</text>
+              <text x="198" y="86" fill="#4e4e5e" font-family="Plus Jakarta Sans, sans-serif" font-size="10" data-svc-s2-sub>${firstService.visual.stage2Sub}</text>
+
+              <path class="eco-wire-flow is-lit" d="M322 62 H364"/>
+
+              <rect x="364" y="30" width="128" height="64" rx="11" fill="#d8efe5" stroke="rgba(33,110,84,0.4)"/>
+              <text x="378" y="54" fill="#216e54" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">STAGE 03</text>
+              <text x="378" y="74" fill="#292936" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" data-svc-s3>${firstService.visual.stage3}</text>
+              <text x="378" y="88" fill="#216e54" font-family="Plus Jakarta Sans, sans-serif" font-size="10" data-svc-s3-sub>${firstService.visual.stage3Sub}</text>
+            </svg>
+          </div>
+
+          <div class="service-ps-grid">
+            <div>
+              <h4>The Business Problem</h4>
+              <p data-svc-problem>${firstService.problem}</p>
             </div>
-            <div class="service-cap-grid" aria-label="${svc.title} capabilities">
-              ${svc.capabilities.map((cap) => `<span class="service-cap-pill">${cap}</span>`).join("")}
+            <div>
+              <h4>The Solution</h4>
+              <p data-svc-solution>${firstService.solution}</p>
             </div>
           </div>
 
-          <div class="service-deep-columns">
-            <div class="service-subpanel">
-              <h4>${svc.situationsTitle || "Common Situations Where This Helps"}</h4>
-              <ul>
-                ${svc.situations.map((s) => `<li>${s}</li>`).join("")}
+          <div class="service-ad-grid">
+            <div class="service-ad-col">
+              <h4>Relevant Activities</h4>
+              <ul data-svc-activities>
+                ${firstService.activities.map((a) => `<li>${a}</li>`).join("")}
               </ul>
             </div>
-            <div class="service-subpanel">
-              <h4>${svc.deliverablesTitle || "Potential Deliverables"}</h4>
-              <ul>
-                ${svc.deliverables.map((d) => `<li>${d}</li>`).join("")}
+            <div class="service-ad-col">
+              <h4>Potential Deliverables</h4>
+              <ul data-svc-deliverables>
+                ${firstService.deliverables.map((d) => `<li>${d}</li>`).join("")}
               </ul>
             </div>
           </div>
 
-          <div class="service-deep-footer">
-            <span style="font-size:13px;color:var(--muted-grey);">Scope and deliverables are agreed transparently around your environment.</span>
-            <a class="btn btn-primary" href="#contact" data-prefill-service="${svc.formValue}">Discuss ${svc.title} ${ARROW_UP_RIGHT}</a>
+          <div class="service-stage-foot">
+            <div>
+              <span class="mono-index" style="color:var(--muted-grey);display:block;margin-bottom:6px;">TECHNOLOGIES INVOLVED</span>
+              <div class="tech-context-pills" data-svc-tech>
+                ${firstService.technologies.map((t) => `<span class="tech-pill">${t}</span>`).join("")}
+              </div>
+            </div>
+            <a class="btn btn-primary" href="#contact" data-magnetic data-svc-cta data-prefill-service="${firstService.formValue}">Discuss ${firstService.title} ${ARROW_UP_RIGHT}</a>
           </div>
-        </article>`
-          )
-          .join("")}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ILLUSTRATIVE PRODUCT DASHBOARD -->
-  <section class="section dashboard-section" id="outcomes" data-section-id="what-we-do" data-section-label="Product Demo" data-product-demo>
+  <!-- 04. FUNCTIONAL ILLUSTRATIVE ANALYTICS DEMONSTRATION -->
+  <section class="section dashboard-section" id="outcomes" data-section-id="what-we-do" data-section-label="Analytics Demo" data-studio-dash>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
-          <span class="eyebrow">Illustrative Product Demonstration</span>
+          <span class="eyebrow">Interactive Analytics Demonstration</span>
           <h2 class="display-lg">From fragmented information to decisions you can trust.</h2>
-          <p class="lead">An interactive illustration of the pipeline monitoring, data quality visibility and KPI reporting that structured engineering enables. All values shown are locally defined sample data.</p>
+          <p class="lead">Switch views, change time periods, filter domains and select KPIs to see how different operational metrics relate. All calculations run locally in the browser on sample demonstration data.</p>
         </div>
-        <span class="tag tag--blue">Illustrative Demo · Sample Data</span>
+        <span class="tag tag--blue">Demonstration Data · Not Client Metrics</span>
       </div>
 
-      <div class="product-shell reveal">
-        <div class="product-topbar">
-          <div class="product-tabs" role="tablist" aria-label="Dashboard focus areas">
-            <button type="button" class="product-tab-btn" role="tab" aria-selected="true" data-demo-tab="health">Pipeline Health</button>
-            <button type="button" class="product-tab-btn" role="tab" aria-selected="false" data-demo-tab="quality">Data Quality</button>
-            <button type="button" class="product-tab-btn" role="tab" aria-selected="false" data-demo-tab="performance">Business Performance</button>
-            <button type="button" class="product-tab-btn" role="tab" aria-selected="false" data-demo-tab="automation">Reporting Automation</button>
+      <div class="studio-shell reveal">
+        <div class="studio-controls-bar">
+          <div class="studio-tabs" role="tablist" aria-label="Dashboard views">
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="true" data-dash-view="health">Pipeline Health</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-dash-view="quality">Data Quality</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-dash-view="operational">Operational Performance</button>
+            <button type="button" class="studio-tab-btn" role="tab" aria-selected="false" data-dash-view="reporting">Business Reporting</button>
           </div>
 
-          <div class="product-views" role="group" aria-label="View comparison mode">
-            <button type="button" class="product-view-btn" aria-pressed="true" data-demo-view="snapshot">Current View</button>
-            <button type="button" class="product-view-btn" aria-pressed="false" data-demo-view="compare">Before vs After</button>
+          <div class="studio-filters">
+            <label class="sr-only" for="dash-period-select">Time period</label>
+            <select id="dash-period-select" class="studio-select" data-dash-period>
+              <option value="30d">Last 30 Days</option>
+              <option value="90d" selected>Last Quarter</option>
+              <option value="12m">12 Months</option>
+            </select>
+
+            <button type="button" class="studio-filter-btn" aria-pressed="true" data-dash-domain="all">All Sources</button>
+            <button type="button" class="studio-filter-btn" aria-pressed="false" data-dash-domain="ops">Operations</button>
+            <button type="button" class="studio-filter-btn" aria-pressed="false" data-dash-domain="com">Commercial</button>
           </div>
         </div>
 
-        <div class="source-strip">
-          <div class="source-status-item"><small>Connected Sources</small><strong data-demo-k1>4 / 4</strong><span data-demo-s1>ERP, CRM, Billing, Ops (Sample)</span></div>
-          <div class="source-status-item"><small>Quality Checks</small><strong data-demo-k2>98.6%</strong><span data-demo-s2>Schema &amp; completeness gates</span></div>
-          <div class="source-status-item"><small>Sync Cadence</small><strong data-demo-k3>Scheduled</strong><span data-demo-s3>Automated daily &amp; hourly runs</span></div>
-          <div class="source-status-item"><small>Reporting State</small><strong data-demo-k4>Aligned</strong><span data-demo-s4>Single KPI layer across teams</span></div>
+        <div class="studio-kpi-grid" role="group" aria-label="Select KPI to focus chart">
+          <button type="button" class="studio-kpi-btn" aria-pressed="true" data-dash-kpi="0">
+            <small data-kpi-l0>Pipeline Run Stability</small>
+            <strong data-kpi-v0>98.4%</strong>
+            <span data-kpi-s0>Scheduled jobs completed</span>
+          </button>
+          <button type="button" class="studio-kpi-btn" aria-pressed="false" data-dash-kpi="1">
+            <small data-kpi-l1>Schema Compliance</small>
+            <strong data-kpi-v1>99.2%</strong>
+            <span data-kpi-s1>Contracts passing validation</span>
+          </button>
+          <button type="button" class="studio-kpi-btn" aria-pressed="false" data-dash-kpi="2">
+            <small data-kpi-l2>Sync Latency</small>
+            <strong data-kpi-v2>14 min</strong>
+            <span data-kpi-s2>Median extract-to-warehouse</span>
+          </button>
+          <button type="button" class="studio-kpi-btn" aria-pressed="false" data-dash-kpi="3">
+            <small data-kpi-l3>Manual Interventions</small>
+            <strong data-kpi-v3>Low</strong>
+            <span data-kpi-s3>Automated retry coverage</span>
+          </button>
         </div>
 
-        <div class="dashboard-body">
-          <div class="chart-stage">
-            <div class="chart-head">
+        <div class="studio-workspace">
+          <div class="studio-chart-panel">
+            <div class="studio-chart-head">
               <div>
-                <strong data-demo-chart-title style="font-size:16px;">Illustrative Pipeline Reliability Trend</strong>
-                <div style="font-size:12px;color:var(--muted-grey);">Hover or tap any bar to inspect details</div>
+                <strong data-dash-chart-title style="font-size:16px;">Pipeline Run Stability — Last Quarter (Sample)</strong>
+                <div style="font-size:12px;color:var(--muted-grey);" data-dash-chart-sub>Click any KPI card above or hover data points below</div>
               </div>
-              <div class="chart-tooltip" data-demo-tooltip aria-live="polite">Sample P6 · 96% scheduled run consistency</div>
+              <div class="studio-tooltip" data-dash-tooltip aria-live="polite">Sample Pt 6 · 98.4%</div>
             </div>
 
-            <div class="bars-grid">
-              <div class="bar-col"><button type="button" class="bar-btn" style="height:54%" data-demo-bar="0" aria-label="Sample period 1"></button><span class="bar-lbl">P1</span></div>
-              <div class="bar-col"><button type="button" class="bar-btn" style="height:63%" data-demo-bar="1" aria-label="Sample period 2"></button><span class="bar-lbl">P2</span></div>
-              <div class="bar-col"><button type="button" class="bar-btn" style="height:74%" data-demo-bar="2" aria-label="Sample period 3"></button><span class="bar-lbl">P3</span></div>
-              <div class="bar-col"><button type="button" class="bar-btn" style="height:83%" data-demo-bar="3" aria-label="Sample period 4"></button><span class="bar-lbl">P4</span></div>
-              <div class="bar-col"><button type="button" class="bar-btn" style="height:91%" data-demo-bar="4" aria-label="Sample period 5"></button><span class="bar-lbl">P5</span></div>
-              <div class="bar-col"><button type="button" class="bar-btn is-active" style="height:96%" data-demo-bar="5" aria-label="Sample period 6"></button><span class="bar-lbl">P6</span></div>
-            </div>
+            <svg class="studio-svg-chart" viewBox="0 0 520 190" fill="none" role="img" aria-label="Interactive SVG trend chart using local sample data">
+              <defs>
+                <linearGradient id="studioAreaFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5a46a8" stop-opacity="0.26"/>
+                  <stop offset="100%" stop-color="#5a46a8" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(41,41,54,0.09)" stroke-dasharray="4 4">
+                <line x1="28" y1="22" x2="504" y2="22"/>
+                <line x1="28" y1="62" x2="504" y2="62"/>
+                <line x1="28" y1="102" x2="504" y2="102"/>
+                <line x1="28" y1="142" x2="504" y2="142"/>
+              </g>
+              <path data-dash-area d="M40 120 L132 104 L224 90 L316 74 L408 56 L500 38 L500 156 L40 156 Z" fill="url(#studioAreaFill)"/>
+              <path data-dash-line d="M40 120 L132 104 L224 90 L316 74 L408 56 L500 38" stroke="#5a46a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <g data-dash-points></g>
+              <g data-dash-xlabels fill="#777786" font-family="JetBrains Mono, monospace" font-size="10"></g>
+            </svg>
           </div>
 
-          <aside class="insight-rail">
-            <span class="mono-index" style="color:var(--accent-violet);">WHAT THIS ENABLES</span>
-            <div class="insight-block" style="background:var(--surface-blush-tint);"><small>Without Foundation</small><strong data-demo-before>Manual CSV exports &amp; conflicting reports</strong></div>
-            <div class="insight-block" style="background:var(--surface-mint-tint);"><small>With Connected Layer</small><strong data-demo-after>Validated warehouse &amp; automated BI</strong></div>
-            <div class="insight-block"><small>Decision Benefit</small><strong data-demo-benefit>Leaders act on trusted metrics immediately</strong></div>
+          <aside class="studio-breakdown-panel">
+            <span class="mono-index" style="color:var(--accent-violet);">SOURCE CONTRIBUTION (SAMPLE)</span>
+            <div class="breakdown-list" data-dash-breakdown></div>
+            <div class="studio-relation-note" data-dash-relation>
+              <strong>Metric Relationship:</strong> Higher automated schema compliance directly reduces Monday-morning manual reporting delays.
+            </div>
           </aside>
         </div>
 
         <div class="demo-footnote">
-          <span>DEMONSTRATION ONLY · LOCALLY DEFINED ILLUSTRATIVE DATA</span>
-          <span>NOT REAL CLIENT METRICS OR LIVE TELEMETRY</span>
+          <span>DEMONSTRATION ONLY · LOCALLY COMPUTED SAMPLE FIGURES</span>
+          <span>NOT REAL CLIENT METRICS OR EXTERNAL DATA</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. PRACTICAL USE-CASE LIBRARY -->
+  <!-- 05. PRACTICAL USE-CASE LIBRARY -->
   <section class="section usecases-section" id="use-cases" data-section-id="what-we-do" data-section-label="Use Cases">
     <div class="container">
       <div class="section-header reveal">
@@ -366,7 +469,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 3. TECHNOLOGIES IN HUMAN LANGUAGE -->
+  <!-- TECHNOLOGIES IN HUMAN LANGUAGE -->
   <section class="section tech-human-section" id="technologies" data-section-id="what-we-do" data-section-label="Technologies" data-tech-explorer>
     <div class="container">
       <div class="section-header reveal">
@@ -403,44 +506,54 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 4 & 5. DETAILED 5-STEP ENGAGEMENT PROCESS & ENGAGEMENT MODELS -->
+  <!-- 06. CONNECTED 4-STAGE PROCESS THREAD & ENGAGEMENT MODELS -->
   <section class="section journey-section" id="how-we-work" data-section-id="how-we-work" data-section-label="How We Work" data-journey>
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
-          <span class="eyebrow">Engagement Process</span>
+          <span class="eyebrow">Engagement Journey</span>
           <h2 class="display-lg">From the first conversation to a working solution.</h2>
-          <p class="lead">Five transparent steps from initial discovery through validation and handover — designed to keep scope, responsibilities and outcomes clear.</p>
+          <p class="lead">Four connected stages — Understand, Assess, Build and Improve — keeping scope, previous context and next milestones visible throughout.</p>
         </div>
       </div>
 
-      <div class="process-5-rail reveal" role="tablist" aria-label="Five-step engagement process">
-        ${SITE.processSteps
-          .map(
-            (st, i) => `
-        <button type="button" class="journey-step-btn" role="tab" aria-selected="${i === 0}" data-journey-step="${st.num}">
-          <span class="journey-step-num">${st.num}</span>
-          <strong>${st.title}</strong>
-          <small>${st.summary}</small>
-        </button>`
-          )
-          .join("")}
+      <div class="process-thread-wrap reveal">
+        <div class="process-thread-line" aria-hidden="true">
+          <div class="process-thread-fill" data-thread-fill style="width:12%;"></div>
+        </div>
+        <div class="process-4-nodes" role="tablist" aria-label="Four-stage process journey">
+          ${SITE.processSteps
+            .map(
+              (st, i) => `
+          <button type="button" class="thread-node-btn" role="tab" aria-selected="${i === 0}" data-journey-step="${st.num}">
+            <span class="thread-badge">${st.num}</span>
+            <strong>${st.title}</strong>
+            <small>${st.subtitle}</small>
+          </button>`
+            )
+            .join("")}
+        </div>
       </div>
 
-      <div class="process-detail-split reveal">
-        <div class="process-active-card" aria-live="polite">
-          <span class="mono-index" style="color:var(--accent-violet);" data-j-kicker>STEP ${firstStep.num} · ${firstStep.title.toUpperCase()}</span>
+      <div class="process-stage-view reveal">
+        <div class="process-stage-card" aria-live="polite">
+          <span class="mono-index" style="color:var(--accent-violet);" data-j-kicker>STAGE ${firstStep.num} · ${firstStep.title.toUpperCase()}</span>
           <h3 class="display-md" style="margin-top:8px;" data-j-title>${firstStep.summary}</h3>
           <p style="margin-top:12px;color:var(--ink-secondary);" data-j-details>${firstStep.details}</p>
-          <div style="margin-top:18px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-mint-tint);border:1px solid rgba(33,110,84,0.22);">
-            <span class="mono-index" style="color:var(--accent-mint);font-size:10px;">STEP OUTPUT</span>
-            <p style="margin:4px 0 0;font-weight:600;" data-j-output>${firstStep.output}</p>
+
+          <ul style="margin:16px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--deep-charcoal);" data-j-activities>
+            ${firstStep.activities.map((a) => `<li>${a}</li>`).join("")}
+          </ul>
+
+          <div class="process-stage-visual">
+            <span class="mono-index" style="color:var(--accent-mint);font-size:10px;">STAGE OUTPUT</span>
+            <p style="margin:4px 0 0;font-weight:600;color:var(--deep-charcoal);" data-j-output>${firstStep.output}</p>
           </div>
         </div>
 
         <aside class="prep-checklist-card">
-          <span class="mono-index" style="color:var(--accent-violet);">BEFORE WE SPEAK</span>
-          <h3 style="margin-top:8px;font-size:20px;">What to prepare before your first conversation</h3>
+          <span class="mono-index" style="color:var(--accent-violet);">BEFORE OUR FIRST CONVERSATION</span>
+          <h3 style="margin-top:8px;font-size:20px;">What helps us make the first call productive</h3>
           <ul>
             <li>A short description of the business challenge or bottleneck.</li>
             <li>An overview of the key systems, platforms or spreadsheets involved.</li>
@@ -451,24 +564,27 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
         </aside>
       </div>
 
-      <!-- 5. ENGAGEMENT MODELS -->
-      <div style="margin-top:52px;" id="engagement-models">
-        <div class="reveal" style="max-width:700px;">
+      <div class="models-strip reveal" id="engagement-models">
+        <div>
           <span class="eyebrow">Engagement Models</span>
           <h3 class="display-md" style="margin-top:10px;">Flexible ways to work together.</h3>
           <p style="margin-top:10px;color:var(--ink-secondary);">Scope, pricing, timelines and deliverables are discussed and agreed transparently based on your actual requirements.</p>
         </div>
 
-        <div class="models-grid">
+        <div class="models-rows">
           ${SITE.engagementModels
             .map(
               (m) => `
-          <article class="model-card model-card--${m.tone} reveal">
-            <span class="mono-index" style="color:var(--accent-violet);">${m.num} · MODEL</span>
-            <h3>${m.title}</h3>
-            <p style="font-weight:600;color:var(--deep-charcoal);">${m.forWho}</p>
-            <p>${m.description}</p>
-          </article>`
+          <div class="model-row">
+            <div>
+              <span class="mono-index" style="color:var(--accent-violet);">${m.num}</span>
+              <h4>${m.title}</h4>
+            </div>
+            <div>
+              <strong style="font-size:14px;">${m.forWho}</strong>
+              <p>${m.description}</p>
+            </div>
+          </div>`
             )
             .join("")}
         </div>
@@ -476,19 +592,18 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 7. FOUNDER CREDIBILITY & EXPERIENCE -->
+  <!-- 07. EDITORIAL FOUNDER & CREDIBILITY NARRATIVE -->
   <section class="section credibility-section" id="experience" data-section-id="experience" data-section-label="Experience">
     <div class="container">
       <div class="section-header reveal">
         <div class="section-header-main">
           <span class="eyebrow">Founder &amp; Background</span>
           <h2 class="display-lg">Experience that goes beyond the tools.</h2>
-          <p class="lead">Sushil Consulting is led directly by founder Tarun Tiwari — combining practical data engineering execution with exposure to complex enterprise and analytics environments.</p>
         </div>
       </div>
 
-      <div class="founder-intro-grid">
-        <aside class="founder-card reveal">
+      <div class="founder-editorial-grid">
+        <aside class="founder-portrait-frame reveal">
           <div class="founder-monogram" aria-hidden="true">TT</div>
           <h3>Tarun Tiwari</h3>
           <span class="mono-index">Founder · Data &amp; Analytics Professional</span>
@@ -501,31 +616,34 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
         </aside>
 
         <div class="reveal">
-          <span class="tag tag--lavender">Areas of Prior Professional Exposure</span>
-          <div class="founder-exp-grid">
-            <div class="founder-exp-box">
-              <h4>Data engineering &amp; ETL workflows</h4>
-              <p>Designing and maintaining ingestion, transformation, SQL/PySpark processing and automated data quality controls.</p>
+          <blockquote class="founder-philosophy">
+            "Data work succeeds when engineering reliability, thoughtful governance and commercial clarity sit together — not in separate silos."
+          </blockquote>
+
+          <div class="founder-ruled-list">
+            <div class="founder-ruled-row">
+              <strong>Data engineering &amp; ETL workflows</strong>
+              <span>Designing and maintaining ingestion, transformation, SQL/PySpark processing and automated data quality controls.</span>
             </div>
-            <div class="founder-exp-box">
-              <h4>Healthcare &amp; life sciences data</h4>
-              <p>Working within complex pharmaceutical and healthcare data environments requiring careful lineage and reconciliation.</p>
+            <div class="founder-ruled-row">
+              <strong>Healthcare &amp; life sciences data</strong>
+              <span>Working within complex pharmaceutical and healthcare data environments requiring careful lineage and reconciliation.</span>
             </div>
-            <div class="founder-exp-box">
-              <h4>Enterprise data integrations</h4>
-              <p>Experience supporting Workday-related integrations, cloud data pipelines and structured operational workflows.</p>
+            <div class="founder-ruled-row">
+              <strong>Enterprise data integrations</strong>
+              <span>Experience supporting Workday-related integrations, cloud data pipelines and structured operational workflows.</span>
             </div>
-            <div class="founder-exp-box">
-              <h4>Analytics &amp; reporting</h4>
-              <p>Translating operational data into KPI frameworks, reconciled reporting layers and decision-focused BI views.</p>
+            <div class="founder-ruled-row">
+              <strong>Analytics &amp; reporting</strong>
+              <span>Translating operational data into KPI frameworks, reconciled reporting layers and decision-focused BI views.</span>
             </div>
-            <div class="founder-exp-box">
-              <h4>Data governance &amp; security</h4>
-              <p>Contributing to Visier security model reviews, role and group governance, access management and go-live readiness.</p>
+            <div class="founder-ruled-row">
+              <strong>Data governance &amp; security</strong>
+              <span>Contributing to Visier security model reviews, role and group governance, access management and go-live readiness.</span>
             </div>
-            <div class="founder-exp-box">
-              <h4>Network analytics &amp; insights</h4>
-              <p>Applying network centrality techniques across healthcare professional networks and key opinion leader relationships.</p>
+            <div class="founder-ruled-row">
+              <strong>Network analytics &amp; insights</strong>
+              <span>Applying network centrality techniques across healthcare professional networks and key opinion leader relationships.</span>
             </div>
           </div>
         </div>
@@ -533,7 +651,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 8. INSIGHTS: THINKING BEYOND THE DASHBOARD -->
+  <!-- 08. INSIGHTS & FAQ -->
   <section class="section insights-section" id="insights" data-section-id="faq" data-section-label="Insights">
     <div class="container">
       <div class="section-header reveal">
@@ -544,7 +662,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
         </div>
       </div>
 
-      <div class="insights-accordion reveal" data-accordion-group>
+      <div class="insights-accordion reveal">
         ${SITE.insights
           .map(
             (art, idx) => `
@@ -567,7 +685,6 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 6. MEANINGFUL FAQ SECTION -->
   <section class="section faq-section" id="faq" data-section-id="faq" data-section-label="FAQ">
     <div class="container">
       <div class="section-header reveal">
@@ -578,7 +695,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
         </div>
       </div>
 
-      <div class="faq-list reveal" data-accordion-group>
+      <div class="faq-list reveal">
         ${SITE.faqs
           .map(
             (item, idx) => `
@@ -597,7 +714,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
     </div>
   </section>
 
-  <!-- 9. FINAL INVITATION & FUNCTIONAL MAILTO CONTACT FORM -->
+  <!-- 09. CONTACT INVITATION & FUNCTIONAL MAILTO FORM -->
   <section class="section invitation-section" id="contact" data-section-id="contact" data-section-label="Contact">
     <div class="container invitation-grid">
       <div class="reveal">
@@ -683,7 +800,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl) {
           </div>
           <span class="field-error" id="enquiry-consent-error" role="alert" style="display:block;margin:-10px 0 14px;"></span>
 
-          <button type="submit" class="btn btn-primary">Prepare &amp; Open Email ${ARROW_UP_RIGHT}</button>
+          <button type="submit" class="btn btn-primary" data-magnetic>Prepare &amp; Open Email ${ARROW_UP_RIGHT}</button>
         </form>
 
         <div class="enquiry-handoff-box" id="enquiry-prepared" hidden aria-live="polite">

@@ -2582,3 +2582,352 @@ h4 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   The Data Brief — Monocle / Stripe Press Editorial Journal Experience
+   Restrained, intellectual, typographic, high negative space
+   ========================================================================== */
+
+/* Shared Journal Rows (Used on Homepage & Publication Hub) */
+.journal-ruled-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.journal-row {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 14px 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: start;
+  transition: background-color var(--t-fast);
+}
+
+.journal-row:hover {
+  background: rgba(234, 228, 252, 0.24);
+}
+
+.journal-row.is-hidden {
+  display: none;
+}
+
+.journal-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-grey);
+}
+
+.journal-row-main h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+
+.journal-row-main p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  max-width: 640px;
+}
+
+.journal-row-media {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.journal-row-thumb {
+  width: 148px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--soft-lilac);
+}
+
+.journal-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 880px) {
+  .journal-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .journal-row-media {
+    align-items: flex-start;
+  }
+}
+
+/* Dedicated Publication Hub (/the-data-brief/) */
+.pub-hero {
+  padding: clamp(54px, 7vw, 96px) 0 clamp(46px, 6vw, 76px);
+  background:
+    radial-gradient(ellipse 45% 60% at 88% 14%, rgba(220, 211, 250, 0.45), transparent 64%),
+    var(--warm-ivory);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.pub-hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+
+.pub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-violet);
+}
+
+.pub-hero-copy h1 {
+  margin-top: 16px;
+}
+
+.pub-hero-copy .lead {
+  margin-top: 18px;
+  max-width: 580px;
+}
+
+/* Geometric Editorial Folio Motif (Restrained, Typographic) */
+.pub-folio-panel {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  border: 1px solid var(--border-strong);
+  position: relative;
+}
+
+.pub-folio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-grey);
+}
+
+.pub-folio-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.pub-folio-divider {
+  background: var(--border-subtle);
+}
+
+.pub-folio-panel h2 {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+  line-height: 1.2;
+}
+
+/* Featured Editorial Spread */
+.pub-feature-section {
+  padding: clamp(56px, 6.5vw, 88px) 0;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pub-feature-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.pub-feature-cover {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(155deg, var(--soft-lilac), var(--warm-ivory));
+  border: 1px solid var(--border-strong);
+}
+
+.pub-feature-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pub-feature-typographic {
+  padding: 28px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pub-feature-typographic strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--deep-charcoal);
+}
+
+/* Category Navigation Strip (Subtle Editorial Index) */
+.pub-categories-section {
+  padding: clamp(52px, 6vw, 82px) 0;
+  background: var(--warm-ivory);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pub-cat-columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.pub-cat-col {
+  padding: 24px 20px;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  text-align: left;
+  transition: background-color var(--t-fast);
+}
+
+.pub-cat-col:last-child {
+  border-right: 0;
+}
+
+.pub-cat-col:hover,
+.pub-cat-col[aria-pressed="true"] {
+  background: var(--surface-white);
+}
+
+.pub-cat-col[aria-pressed="true"] {
+  box-shadow: inset 0 3px 0 var(--accent-violet);
+}
+
+.pub-cat-col h3 {
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+.pub-cat-col ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* Latest Articles / Editorial Archive */
+.pub-latest-section {
+  padding: clamp(56px, 6.5vw, 90px) 0;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Subscription Section */
+.pub-subscribe-section {
+  padding: clamp(56px, 6.5vw, 88px) 0;
+  background: linear-gradient(135deg, var(--soft-lilac) 0%, var(--warm-ivory) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pub-subscribe-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Editorial Footer (Specific to The Data Brief Hub) */
+.pub-footer {
+  background: var(--deep-charcoal);
+  color: rgba(250, 249, 246, 0.78);
+  padding: 58px 0 34px;
+}
+
+.pub-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.14);
+}
+
+.pub-footer h3 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.54);
+  margin-bottom: 14px;
+}
+
+.pub-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.pub-footer a {
+  color: rgba(250, 249, 246, 0.82);
+  transition: color var(--t-fast);
+}
+
+.pub-footer a:hover {
+  color: var(--lavender);
+}
+
+@media (max-width: 960px) {
+  .pub-hero-grid,
+  .pub-feature-spread,
+  .pub-subscribe-layout,
+  .pub-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-cat-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pub-cat-col {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 580px) {
+  .pub-cat-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-cat-col {
+    border-right: 0;
+  }
+}

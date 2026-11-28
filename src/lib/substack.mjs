@@ -96,18 +96,25 @@ function extractCoverImage(block, rawHtmlContent) {
   return "";
 }
 
-function mapCategoryToEditorial(rawCategories, title, excerpt) {
-  const combined = `${rawCategories.join(" ")} ${title} ${excerpt}`.toLowerCase();
+function mapCategoryFromRssTags(rawCategories) {
+  const tags = rawCategories.map((t) => t.trim()).filter(Boolean);
+  if (!tags.length) {
+    return { key: "", label: "" };
+  }
+  const combined = tags.join(" ").toLowerCase();
   if (/(owasp|security|penetration|cyber|governance|compliance|network security|trust)/.test(combined)) {
     return { key: "security-trust", label: "Security & Trust" };
   }
-  if (/(power bi|tableau|kpi|dashboard|dax|power query|business intelligence|decision intelligence|modelling)/.test(combined)) {
+  if (/(power bi|tableau|kpi|dashboard|dax|power query|business intelligence|decision intelligence|analytics|modelling)/.test(combined)) {
     return { key: "analytics-intelligence", label: "Analytics & Intelligence" };
   }
-  if (/(strategy|transformation|system architecture|automation|alignment)/.test(combined)) {
+  if (/(strategy|transformation|system architecture|automation|alignment|better systems)/.test(combined)) {
     return { key: "building-better-systems", label: "Building Better Systems" };
   }
-  return { key: "data-engineering-platforms", label: "Data Engineering & Platforms" };
+  if (/(data engineering|sql|python|pyspark|etl|elt|snowflake|databricks|cloud|integration|architecture)/.test(combined)) {
+    return { key: "data-engineering-platforms", label: "Data Engineering & Platforms" };
+  }
+  return { key: "other", label: tags[0] };
 }
 
 function estimateReadingMinutes(plainFullText) {
@@ -147,7 +154,7 @@ export function parseSubstackRssXml(xml) {
     const rawCats = [...block.matchAll(/<category(?:\s[^>]*)?>([\s\S]*?)<\/category>/gi)].map((m) =>
       sanitizePlainText(m[1])
     );
-    const mappedCategory = mapCategoryToEditorial(rawCats, title, excerpt);
+    const mappedCategory = mapCategoryFromRssTags(rawCats);
     const coverImage = extractCoverImage(block, stripCdata(rawBody));
     const readingMinutes = estimateReadingMinutes(fullPlain);
 

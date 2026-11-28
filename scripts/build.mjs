@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
-import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../src/data/site.mjs";
 import { loadDataBriefFeed } from "../src/lib/substack.mjs";
 import { build404Page, buildHomePage } from "../src/pages/home.mjs";
+import { buildPublicationPage } from "../src/pages/publication.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -59,11 +60,13 @@ async function buildSite(versions, feedData) {
 
   const routes = [
     { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions, feedData) },
+    { out: "the-data-brief/index.html", html: buildPublicationPage(RESOLVED_SITE_URL, versions, feedData) },
     { out: "404.html", html: build404Page() }
   ];
 
   for (const route of routes) {
     const outPath = path.join(ROOT, route.out);
+    await mkdir(path.dirname(outPath), { recursive: true });
     await writeFile(outPath, route.html, "utf8");
 
     const titleMatch = route.html.match(/<title>([^<]+)<\/title>/);
@@ -74,12 +77,13 @@ async function buildSite(versions, feedData) {
     }
   }
 
-  // Verify all anchor links in index.html match real element IDs
-  const homeHtml = routes[0].html;
-  const anchorRefs = [...homeHtml.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
-  for (const id of new Set(anchorRefs)) {
-    if (!homeHtml.includes(`id="${id}"`)) {
-      throw new Error(`Broken same-page anchor #${id} in index.html`);
+  // Verify all same-page anchor links across every route match real element IDs
+  for (const route of routes) {
+    const anchorRefs = [...route.html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    for (const id of new Set(anchorRefs)) {
+      if (!route.html.includes(`id="${id}"`)) {
+        throw new Error(`Broken same-page anchor #${id} in ${route.out}`);
+      }
     }
   }
 
@@ -92,7 +96,7 @@ async function buildSite(versions, feedData) {
     }
   }
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n  <url>\n    <loc>${RESOLVED_SITE_URL}/insights/green-pipeline-trusted-data/</loc>\n  </url>\n</urlset>\n`;
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n  <url>\n    <loc>${RESOLVED_SITE_URL}/the-data-brief/</loc>\n  </url>\n  <url>\n    <loc>${RESOLVED_SITE_URL}/insights/green-pipeline-trusted-data/</loc>\n  </url>\n</urlset>\n`;
   await writeFile(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
   await writeFile(
     path.join(ROOT, "robots.txt"),
@@ -104,11 +108,31 @@ async function buildSite(versions, feedData) {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(path.join(ROOT, "index.html"), path.join(DIST, "index.html"));
+  await cp(path.join(ROOT, "the-data-brief"), path.join(DIST, "the-data-brief"), { recursive: true });
   await cp(path.join(ROOT, "404.html"), path.join(DIST, "404.html"));
   await cp(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
   await cp(path.join(ROOT, "sitemap.xml"), path.join(DIST, "sitemap.xml"));
   await cp(path.join(ROOT, "_headers"), path.join(DIST, "_headers"));
-  await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });\n  await cp(path.join(ROOT, "insights"), path.join(DIST, "insights"), { recursive: true });
+  await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
+  await cp(path.join(ROOT, "insights"), path.join(DIST, "insights"), { recursive: true });
+
+  // Verify every local relative asset/page reference resolves inside dist/
+  for (const route of routes) {
+    const routeDir = path.dirname(path.join(DIST, route.out));
+    const localRefs = [...route.html.matchAll(/\b(?:href|src)="([^"]+)"/g)]
+      .map((m) => m[1])
+      .filter((ref) => !/^(?:https?:|mailto:|#|data:)/i.test(ref));
+    for (const ref of localRefs) {
+      const cleanRef = ref.split("#")[0].split("?")[0];
+      if (!cleanRef) continue;
+      const target = path.resolve(routeDir, cleanRef);
+      try {
+        await access(target);
+      } catch {
+        throw new Error(`Broken local reference "${ref}" in ${route.out} -> ${target}`);
+      }
+    }
+  }
 
   console.log(
     `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, Data Brief status=${feedData.status}, articles=${feedData.articles.length}).`

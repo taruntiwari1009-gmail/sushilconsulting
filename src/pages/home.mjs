@@ -6,25 +6,25 @@ import { ARROW_UP_RIGHT, renderSinglePage } from "../templates/layout.mjs";
 function renderDataBriefSection(feedData) {
   const articles = Array.isArray(feedData?.articles) ? feedData.articles : [];
   const hasPublished = articles.length > 0;
-  const pubUrl = feedData?.publicationUrl || "";
-  const subscribeUrl = feedData?.subscribeUrl || "";
+  const pubUrl = feedData?.publicationUrl || PUBLICATION.publicationUrl;
+  const subscribeUrl = feedData?.subscribeUrl || PUBLICATION.subscribeUrl;
 
   const featuredContent = hasPublished
     ? (() => {
         const lead = articles[0];
         const metaParts = [lead.formattedDate, lead.readingMinutes ? `${lead.readingMinutes} min read` : ""].filter(Boolean);
         return `
-        <article class="brief-featured" data-brief-item data-brief-category="${escapeHtml(lead.category)}">
+        <article class="brief-featured">
           <div class="brief-cover-frame">
             ${
               lead.coverImage
                 ? `<img src="${escapeHtml(lead.coverImage)}" alt="Cover image for ${escapeHtml(lead.title)}" loading="lazy">`
-                : `<div class="brief-cover-fallback"><span class="tag tag--lavender">${escapeHtml(lead.categoryLabel)}</span><strong>${escapeHtml(lead.title)}</strong><span class="mono-index" style="color:var(--accent-violet);">THE DATA BRIEF · FEATURED</span></div>`
+                : `<div class="brief-cover-fallback"><span class="tag tag--lavender">${escapeHtml(lead.categoryLabel || "The Data Brief")}</span><strong>${escapeHtml(lead.title)}</strong><span class="mono-index" style="color:var(--accent-violet);">THE DATA BRIEF · FEATURED</span></div>`
             }
           </div>
           <div>
             <div class="brief-meta-line">
-              <span class="tag tag--lavender">${escapeHtml(lead.categoryLabel)}</span>
+              ${lead.categoryLabel ? `<span class="tag tag--lavender">${escapeHtml(lead.categoryLabel)}</span>` : ""}
               ${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("<span>·</span>")}
             </div>
             <h3 class="display-md" style="margin-top:12px;">${escapeHtml(lead.title)}</h3>
@@ -38,89 +38,72 @@ function renderDataBriefSection(feedData) {
     : (() => {
         const firstTopic = PUBLICATION.plannedTopics[0];
         return `
-        <article class="brief-featured" data-brief-item data-brief-category="${firstTopic.category}">
+        <article class="brief-featured">
           <div class="brief-cover-frame">
             <div class="brief-cover-fallback">
-              <span class="tag tag--lavender">Editorial Launch · Topic in Focus</span>
+              <span class="tag tag--lavender">Editorial Launch · Substack</span>
               <strong>${escapeHtml(firstTopic.title)}</strong>
-              <span class="mono-index" style="color:var(--accent-violet);">PLANNED TOPIC 01 · NOT YET PUBLISHED</span>
+              <span class="mono-index" style="color:var(--accent-violet);">FIRST ISSUE IN PREPARATION</span>
             </div>
           </div>
           <div>
             <div class="brief-meta-line">
               <span class="tag tag--blue">${escapeHtml(firstTopic.categoryLabel)}</span>
-              <span>Planned Editorial Topic</span>
+              <span>Upcoming on Substack</span>
             </div>
             <h3 class="display-md" style="margin-top:12px;">${escapeHtml(firstTopic.title)}</h3>
             <p style="margin-top:10px;color:var(--ink-secondary);">${escapeHtml(firstTopic.summary)}</p>
-            <div style="margin-top:14px;">
-              <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="brief-outline-lead" data-accordion-trigger>
-                Preview topic outline <span data-accordion-sign>+</span>
-              </button>
-              <div class="brief-outline-panel" id="brief-outline-lead" hidden>
-                ${escapeHtml(firstTopic.outline)}
-              </div>
+            <div class="btn-group" style="margin-top:20px;">
+              <a class="btn btn-primary" href="./the-data-brief/index.html">Explore all articles ${ARROW_UP_RIGHT}</a>
+              ${pubUrl ? `<a class="btn btn-secondary" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer">Visit Substack ${ARROW_UP_RIGHT}</a>` : ""}
             </div>
           </div>
         </article>`;
       })();
 
-  const secondaryItems = hasPublished
+  const recentRows = hasPublished
     ? articles
-        .slice(1)
-        .map((art, idx) => {
-          const isVisual = idx % 3 === 0 && art.coverImage;
+        .slice(1, 4)
+        .map((art) => {
           const metaParts = [art.formattedDate, art.readingMinutes ? `${art.readingMinutes} min read` : ""].filter(Boolean);
           return `
-          <article class="brief-article-item${isVisual ? " brief-article-item--visual" : ""}" data-brief-item data-brief-category="${escapeHtml(art.category)}">
-            ${
-              isVisual
-                ? `<div class="brief-thumb"><img src="${escapeHtml(art.coverImage)}" alt="Cover image for ${escapeHtml(art.title)}" loading="lazy"></div>`
-                : ""
-            }
-            <div class="brief-article-inner">
-              <div class="brief-meta-line">
-                <span class="tag tag--lavender">${escapeHtml(art.categoryLabel)}</span>
-                ${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}
-              </div>
+          <article class="journal-row">
+            <div class="journal-row-meta">
+              <span style="color:var(--accent-violet);font-weight:600;">${escapeHtml(art.categoryLabel || "The Data Brief")}</span>
+              ${metaParts.map((m) => `<span>${escapeHtml(m)}</span>`).join("")}
+            </div>
+            <div class="journal-row-main">
               <h3>${escapeHtml(art.title)}</h3>
               <p>${escapeHtml(art.excerpt)}</p>
-              <div class="brief-article-actions">
-                <a class="btn-inline" href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">Read article ${ARROW_UP_RIGHT}</a>
-              </div>
+            </div>
+            <div class="journal-row-media">
+              <a class="btn-inline" href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">Read article ${ARROW_UP_RIGHT}</a>
             </div>
           </article>`;
         })
         .join("")
-    : PUBLICATION.plannedTopics
-        .slice(1)
-        .map((topic, idx) => {
-          const panelId = `brief-topic-outline-${idx}`;
-          return `
-          <article class="brief-article-item" data-brief-item data-brief-category="${topic.category}">
-            <div class="brief-article-inner">
-              <div class="brief-meta-line">
-                <span class="tag">${escapeHtml(topic.categoryLabel)}</span>
-                <span>Planned Topic ${topic.num} · Not yet published</span>
-              </div>
+    : [PUBLICATION.plannedTopics[1], PUBLICATION.plannedTopics[7], PUBLICATION.plannedTopics[4]]
+        .map(
+          (topic) => `
+          <article class="journal-row">
+            <div class="journal-row-meta">
+              <span style="color:var(--accent-violet);font-weight:600;">${escapeHtml(topic.categoryLabel)}</span>
+              <span>Upcoming · Not yet published</span>
+            </div>
+            <div class="journal-row-main">
               <h3>${escapeHtml(topic.title)}</h3>
               <p>${escapeHtml(topic.summary)}</p>
-              <div class="brief-article-actions">
-                <button type="button" class="brief-outline-toggle" aria-expanded="false" aria-controls="${panelId}" data-accordion-trigger>
-                  Preview topic outline <span data-accordion-sign>+</span>
-                </button>
-              </div>
-              <div class="brief-outline-panel" id="${panelId}" hidden>
-                ${escapeHtml(topic.outline)}
-              </div>
             </div>
-          </article>`;
-        })
+            <div class="journal-row-media">
+              <a class="btn-inline" href="./the-data-brief/index.html">View in edition ${ARROW_UP_RIGHT}</a>
+            </div>
+          </article>`
+        )
         .join("");
 
   return `
   <!-- 08. THE DATA BRIEF BY SUSHIL CONSULTING -->
-  <section class="section insights-section" id="insights" data-section-id="insights" data-section-label="The Data Brief" data-brief-section>
+  <section class="section insights-section" id="insights" data-section-id="insights" data-section-label="The Data Brief">
     <div class="container">
       <div class="brief-masthead reveal">
         <div class="brief-masthead-copy">
@@ -132,57 +115,16 @@ function renderDataBriefSection(feedData) {
         <div class="brief-intro-box">
           <p>${escapeHtml(PUBLICATION.introText)}</p>
           <div class="brief-masthead-actions">
-            ${
-              pubUrl
-                ? `<a class="btn btn-primary" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer">View all articles on Substack ${ARROW_UP_RIGHT}</a>`
-                : `<span class="tag tag--lavender">Editorial Launch State · Substack Publication Pending</span>`
-            }
+            <a class="btn btn-primary" href="./the-data-brief/index.html" data-magnetic>Explore all articles ${ARROW_UP_RIGHT}</a>
+            ${pubUrl ? `<a class="btn btn-secondary" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer">Substack ${ARROW_UP_RIGHT}</a>` : ""}
           </div>
         </div>
-      </div>
-
-      <!-- Four Distinct Editorial Categories -->
-      <div class="brief-categories-grid reveal" role="group" aria-label="Editorial categories">
-        ${PUBLICATION.categories
-          .map(
-            (cat) => `
-        <button type="button" class="brief-cat-card brief-cat-card--${cat.tone}" data-brief-cat-card="${cat.key}" aria-pressed="false">
-          <span class="mono-index" style="color:var(--accent-violet);">CATEGORY</span>
-          <h3>${escapeHtml(cat.label)}</h3>
-          <div class="brief-cat-topics">
-            ${cat.topics.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}
-          </div>
-        </button>`
-          )
-          .join("")}
-      </div>
-
-      <!-- Interactive Category Filters -->
-      <div class="brief-filter-row reveal">
-        <div class="brief-filter-pills" role="group" aria-label="Filter articles and topics by category">
-          <button type="button" class="brief-filter-btn" data-brief-filter="all" aria-pressed="true">All (${hasPublished ? articles.length : PUBLICATION.plannedTopics.length})</button>
-          ${PUBLICATION.categories
-            .map(
-              (cat) => `
-          <button type="button" class="brief-filter-btn" data-brief-filter="${cat.key}" aria-pressed="false">${escapeHtml(cat.label)}</button>`
-            )
-            .join("")}
-        </div>
-        <span class="mono-index" style="color:var(--muted-grey);" data-brief-count>
-          ${hasPublished ? `Showing ${articles.length} published ${articles.length === 1 ? "article" : "articles"}` : `Editorial Launch · ${PUBLICATION.plannedTopics.length} planned topics`}
-        </span>
       </div>
 
       ${featuredContent}
 
-      <div class="brief-editorial-grid">
-        ${secondaryItems}
-      </div>
-
-      <div class="brief-empty-state" data-brief-empty hidden>
-        <p style="margin:0;font-weight:600;color:var(--deep-charcoal);">No articles are available in this category yet.</p>
-        <p style="margin:6px 0 16px;font-size:14px;color:var(--ink-secondary);">Explore another category or view all upcoming and published perspectives.</p>
-        <button type="button" class="btn btn-secondary" data-brief-reset>Show all topics</button>
+      <div class="journal-ruled-list reveal" style="margin-top:28px;">
+        ${recentRows}
       </div>
 
       <!-- Newsletter Subscription Invitation (Substack Direct Handoff) -->
@@ -196,14 +138,11 @@ function renderDataBriefSection(feedData) {
           ${
             subscribeUrl
               ? `<a class="btn btn-primary" href="${escapeHtml(subscribeUrl)}" target="_blank" rel="noopener noreferrer" data-magnetic>Subscribe on Substack ${ARROW_UP_RIGHT}</a>
-                 <span style="font-size:12px;color:var(--ink-secondary);">Opens the official Substack subscription page for ${escapeHtml(PUBLICATION.name)}.</span>`
-              : `<span class="btn btn-secondary" aria-disabled="true" style="cursor:default;">Substack subscription opens at launch</span>
-                 <span style="font-size:12px;color:var(--ink-secondary);">Once our Substack URL is configured in <code>src/config/publication.mjs</code>, this button will take you directly to Substack to subscribe.</span>`
+                 <span style="font-size:12px;color:var(--ink-secondary);">Managed directly via Substack · ${escapeHtml(PUBLICATION.name)}.</span>`
+              : `<span class="tag tag--lavender">Substack subscription link pending</span>`
           }
         </div>
       </div>
-
-      <p class="brief-disclaimer">Topics explored in The Data Brief span broader technology, data, analytics and security awareness; not every subject represents a currently offered consulting service.</p>
     </div>
   </section>`;
 }

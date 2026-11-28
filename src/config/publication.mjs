@@ -19,13 +19,13 @@ function isValidHttpsUrl(value) {
 export const PUBLICATION = {
   name: "The Data Brief by Sushil Consulting",
   shortName: "The Data Brief",
-  headline: "The Data Brief",
+  headline: "Better perspectives. Better decisions.",
   supportingText:
-    "Ideas, perspectives and practical insights on the technologies shaping modern businesses.",
+    "Practical perspectives on data engineering, analytics, cybersecurity, cloud technology and the systems shaping modern businesses.",
   introText:
     "Technology moves quickly. Good decisions require more than keeping up with trends. The Data Brief explores the practical side of data, analytics, security and technology, helping business leaders and technology professionals understand what matters and why.",
   purpose:
-    "Practical perspectives on data engineering, analytics, cybersecurity, cloud technology and building better digital systems.",
+    "Practical perspectives on data engineering, analytics, cybersecurity, cloud technology and the systems shaping modern businesses.",
   publicationUrl: isValidHttpsUrl(RAW_PUBLICATION_URL) ? RAW_PUBLICATION_URL : "",
   get rssUrl() {
     return this.publicationUrl ? `${this.publicationUrl}/feed` : "";
@@ -33,9 +33,9 @@ export const PUBLICATION = {
   get subscribeUrl() {
     return this.publicationUrl ? `${this.publicationUrl}/subscribe` : "";
   },
-  subscriptionTitle: "Get better perspectives on data and technology.",
+  subscriptionTitle: "Ideas worth keeping up with.",
   subscriptionCopy:
-    "Subscribe to The Data Brief for practical ideas, technical perspectives and useful insights from Sushil Consulting.",
+    "Practical perspectives on data engineering, analytics, security and digital systems — delivered straight from The Data Brief on Substack.",
   categories: [
     {
       key: "data-engineering-platforms",

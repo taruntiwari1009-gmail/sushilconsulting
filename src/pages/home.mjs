@@ -810,6 +810,15 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
           </div>
         </div>
       </div>
+
+      <div class="home-impact-banner reveal">
+        <div>
+          <span class="eyebrow">Our Impact · Nonprofit Pro-Bono Initiative</span>
+          <h3>NGO Data Impact Programme</h3>
+          <p>Each month, Sushil Consulting selects one nonprofit organisation for up to five hours of complimentary, scoped data and analytics consulting.</p>
+        </div>
+        <a class="btn btn-primary" href="./ngo-impact/index.html" data-magnetic>Explore Our Impact Programme ${ARROW_UP_RIGHT}</a>
+      </div>
     </div>
   </section>
 

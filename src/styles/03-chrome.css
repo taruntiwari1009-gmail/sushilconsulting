@@ -95,12 +95,12 @@
 .nav-anchors {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
 .nav-anchor-link {
   position: relative;
-  padding: 7px 12px;
+  padding: 7px 10px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
@@ -202,13 +202,13 @@
   color: var(--warm-ivory);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
   .nav-cta-pill {
     display: none;
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1000px) {
   .nav-anchors {
     display: none;
   }

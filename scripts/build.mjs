@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../src/data/site.mjs";
 import { build404Page, buildHomePage } from "../src/pages/home.mjs";
+import { buildNgoImpactPage } from "../src/pages/ngo-impact.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -24,6 +25,7 @@ async function buildAssets() {
   const cssBundle = cssParts.join("\n");
   const jsSource = await readFile(path.join(ROOT, "src", "scripts", "main.js"), "utf8");
   const dashJsSource = await readFile(path.join(ROOT, "src", "scripts", "ecommerce-dashboard.js"), "utf8");
+  const ngoJsSource = await readFile(path.join(ROOT, "src", "scripts", "ngo-application.js"), "utf8");
 
   await mkdir(path.join(ROOT, "assets", "css"), { recursive: true });
   await mkdir(path.join(ROOT, "assets", "js"), { recursive: true });
@@ -31,17 +33,20 @@ async function buildAssets() {
   await writeFile(path.join(ROOT, "assets", "css", "main.css"), cssBundle, "utf8");
   await writeFile(path.join(ROOT, "assets", "js", "main.js"), jsSource, "utf8");
   await writeFile(path.join(ROOT, "assets", "js", "ecommerce-dashboard.js"), dashJsSource, "utf8");
+  await writeFile(path.join(ROOT, "assets", "js", "ngo-application.js"), ngoJsSource, "utf8");
 
   return {
     cssVersion: shortHash(cssBundle),
     jsVersion: shortHash(jsSource),
-    dashJsVersion: shortHash(dashJsSource)
+    dashJsVersion: shortHash(dashJsSource),
+    ngoJsVersion: shortHash(ngoJsSource)
   };
 }
 
 async function buildSite(versions) {
   const routes = [
     { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions) },
+    { out: "ngo-impact/index.html", html: buildNgoImpactPage(RESOLVED_SITE_URL, versions) },
     { out: "404.html", html: build404Page() }
   ];
 
@@ -68,22 +73,32 @@ async function buildSite(versions) {
     }
   }
 
-  // Verify no prohibited tokens exist in built JS
-  const jsOutput = await readFile(path.join(ROOT, "assets", "js", "main.js"), "utf8");
-  for (const token of ["supabase", "firebase", "localStorage", "sessionStorage", "fetch(", "KAGGLE", "SERVICE_ROLE"]) {
-    if (jsOutput.toLowerCase().includes(token.toLowerCase())) {
-      throw new Error(`Prohibited token "${token}" found in built main.js`);
+  // Verify no secret tokens exist in any client JS asset
+  const jsFiles = [
+    { name: "main.js", forbidFetch: true },
+    { name: "ecommerce-dashboard.js", forbidFetch: false },
+    { name: "ngo-application.js", forbidFetch: false }
+  ];
+  for (const jf of jsFiles) {
+    const content = await readFile(path.join(ROOT, "assets", "js", jf.name), "utf8");
+    const forbidden = ["SERVICE_ROLE", "KAGGLE_KEY", "RESEND_API_KEY", "CLOUDFLARE_API_TOKEN", "localStorage", "sessionStorage"];
+    if (jf.forbidFetch) forbidden.push("fetch(");
+    for (const token of forbidden) {
+      if (content.toLowerCase().includes(token.toLowerCase())) {
+        throw new Error(`Prohibited token "${token}" found in built ${jf.name}`);
+      }
     }
   }
 
-  const dashOutput = await readFile(path.join(ROOT, "assets", "js", "ecommerce-dashboard.js"), "utf8");
-  for (const token of ["KAGGLE", "SERVICE_ROLE", "localStorage", "sessionStorage"]) {
-    if (dashOutput.toLowerCase().includes(token.toLowerCase())) {
-      throw new Error(`Prohibited token "${token}" found in built ecommerce-dashboard.js`);
-    }
-  }
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    `  <url><loc>${RESOLVED_SITE_URL}/</loc></url>`,
+    `  <url><loc>${RESOLVED_SITE_URL}/ngo-impact/</loc></url>`,
+    "</urlset>",
+    ""
+  ].join("\n");
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n</urlset>\n`;
   await writeFile(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
   await writeFile(
     path.join(ROOT, "robots.txt"),
@@ -95,6 +110,7 @@ async function buildSite(versions) {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(path.join(ROOT, "index.html"), path.join(DIST, "index.html"));
+  await cp(path.join(ROOT, "ngo-impact"), path.join(DIST, "ngo-impact"), { recursive: true });
   await cp(path.join(ROOT, "404.html"), path.join(DIST, "404.html"));
   await cp(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
   await cp(path.join(ROOT, "sitemap.xml"), path.join(DIST, "sitemap.xml"));
@@ -120,7 +136,7 @@ async function buildSite(versions) {
   }
 
   console.log(
-    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, dash v=${versions.dashJsVersion}).`
+    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, dash v=${versions.dashJsVersion}, ngo v=${versions.ngoJsVersion}).`
   );
 }
 

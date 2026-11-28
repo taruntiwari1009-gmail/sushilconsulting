@@ -412,7 +412,7 @@ export function buildHomePage(siteUrl = SITE.baseUrl, versions = {}) {
 
         <div class="demo-footnote">
           <span>DEMONSTRATION ONLY · LOCAL SAMPLE DATA</span>
-          <span>NOT CLIENT METRICS</span>
+          <a class="btn-inline" href="./data-experience/ecommerce-intelligence/index.html">Explore real public dataset in The Data Experience ${ARROW_UP_RIGHT}</a>
         </div>
       </div>
     </div>

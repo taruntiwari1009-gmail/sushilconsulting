@@ -3,6 +3,8 @@ import { access, cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/pro
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE } from "../src/data/site.mjs";
+import { buildDataExperiencePage } from "../src/pages/data-experience.mjs";
+import { buildEcommercePage } from "../src/pages/ecommerce-intelligence.mjs";
 import { build404Page, buildHomePage } from "../src/pages/home.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -23,22 +25,27 @@ async function buildAssets() {
 
   const cssBundle = cssParts.join("\n");
   const jsSource = await readFile(path.join(ROOT, "src", "scripts", "main.js"), "utf8");
+  const dashJsSource = await readFile(path.join(ROOT, "src", "scripts", "ecommerce-dashboard.js"), "utf8");
 
   await mkdir(path.join(ROOT, "assets", "css"), { recursive: true });
   await mkdir(path.join(ROOT, "assets", "js"), { recursive: true });
 
   await writeFile(path.join(ROOT, "assets", "css", "main.css"), cssBundle, "utf8");
   await writeFile(path.join(ROOT, "assets", "js", "main.js"), jsSource, "utf8");
+  await writeFile(path.join(ROOT, "assets", "js", "ecommerce-dashboard.js"), dashJsSource, "utf8");
 
   return {
     cssVersion: shortHash(cssBundle),
-    jsVersion: shortHash(jsSource)
+    jsVersion: shortHash(jsSource),
+    dashJsVersion: shortHash(dashJsSource)
   };
 }
 
 async function buildSite(versions) {
   const routes = [
     { out: "index.html", html: buildHomePage(RESOLVED_SITE_URL, versions) },
+    { out: "data-experience/index.html", html: buildDataExperiencePage(RESOLVED_SITE_URL, versions) },
+    { out: "data-experience/ecommerce-intelligence/index.html", html: buildEcommercePage(RESOLVED_SITE_URL, versions) },
     { out: "404.html", html: build404Page() }
   ];
 
@@ -65,16 +72,31 @@ async function buildSite(versions) {
     }
   }
 
-  // Verify no prohibited backend or storage calls exist in built JS
+  // Verify no prohibited backend or secret tokens exist in built JS
   const jsOutput = await readFile(path.join(ROOT, "assets", "js", "main.js"), "utf8");
-  const prohibited = ["supabase", "firebase", "localStorage", "sessionStorage", "fetch("];
-  for (const token of prohibited) {
+  for (const token of ["supabase", "firebase", "localStorage", "sessionStorage", "fetch(", "KAGGLE_KEY", "SERVICE_ROLE"]) {
     if (jsOutput.toLowerCase().includes(token.toLowerCase())) {
-      throw new Error(`Prohibited token "${token}" found in built JS`);
+      throw new Error(`Prohibited token "${token}" found in built main.js`);
     }
   }
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n</urlset>\n`;
+  const dashOutput = await readFile(path.join(ROOT, "assets", "js", "ecommerce-dashboard.js"), "utf8");
+  for (const token of ["KAGGLE", "SERVICE_ROLE", "localStorage", "sessionStorage"]) {
+    if (dashOutput.toLowerCase().includes(token.toLowerCase())) {
+      throw new Error(`Prohibited token "${token}" found in built ecommerce-dashboard.js`);
+    }
+  }
+
+  const sitemapXml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    `  <url><loc>${RESOLVED_SITE_URL}/</loc></url>`,
+    `  <url><loc>${RESOLVED_SITE_URL}/data-experience/</loc></url>`,
+    `  <url><loc>${RESOLVED_SITE_URL}/data-experience/ecommerce-intelligence/</loc></url>`,
+    "</urlset>",
+    ""
+  ].join("\n");
+
   await writeFile(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
   await writeFile(
     path.join(ROOT, "robots.txt"),
@@ -86,6 +108,7 @@ async function buildSite(versions) {
   await rm(DIST, { recursive: true, force: true });
   await mkdir(DIST, { recursive: true });
   await cp(path.join(ROOT, "index.html"), path.join(DIST, "index.html"));
+  await cp(path.join(ROOT, "data-experience"), path.join(DIST, "data-experience"), { recursive: true });
   await cp(path.join(ROOT, "404.html"), path.join(DIST, "404.html"));
   await cp(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
   await cp(path.join(ROOT, "sitemap.xml"), path.join(DIST, "sitemap.xml"));
@@ -111,7 +134,7 @@ async function buildSite(versions) {
   }
 
   console.log(
-    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}).`
+    `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, dash v=${versions.dashJsVersion}).`
   );
 }
 

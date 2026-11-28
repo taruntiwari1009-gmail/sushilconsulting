@@ -1066,6 +1066,55 @@
     });
   }
 
+  function initExperienceStepper() {
+    const root = document.querySelector("[data-exp-pipeline]");
+    if (!root) return;
+
+    const stages = [
+      {
+        num: "STAGE 01",
+        title: "Verify commercial, redistribution and attribution terms before ingestion.",
+        detail: "Public datasets are audited at source. For example, Olist Kaggle data (CC BY-NC-SA 4.0) was excluded due to NonCommercial terms and substituted with DataCo (Mendeley Data, CC BY 4.0)."
+      },
+      {
+        num: "STAGE 02",
+        title: "Drop direct/masked identifiers and enforce schema and uniqueness checks.",
+        detail: "Emails, names, passwords, street addresses and image URLs are dropped immediately in Python before asserting unique Order Item IDs and valid dates."
+      },
+      {
+        num: "STAGE 03",
+        title: "Deduplicate multi-item orders to eliminate inflated KPIs and averages.",
+        detail: "Because one order can span up to 5 categories across multiple line items, order-level metrics (orders, AOV, delivery days) are deduplicated at Order Id grain."
+      },
+      {
+        num: "STAGE 04",
+        title: "Compress 95 MB raw CSV into a 324 KB filterable analytical payload.",
+        detail: "Instead of shipping millions of raw cells to the browser, Pandas aggregates exact fact cubes across months, markets, categories and shipping modes."
+      },
+      {
+        num: "STAGE 05",
+        title: "Every KPI card and chart recalculates from the same filtered slice.",
+        detail: "Lazy-loaded visualisations react instantaneously in the browser with clear formula definitions, data limitations and evidence-backed insights."
+      }
+    ];
+
+    const btns = root.querySelectorAll("[data-exp-stage]");
+    const numEl = root.querySelector("[data-arch-num]");
+    const titleEl = root.querySelector("[data-arch-title]");
+    const detailEl = root.querySelector("[data-arch-detail]");
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = stages[Number(btn.dataset.expStage)];
+        if (!s) return;
+        btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        if (numEl) numEl.textContent = s.num;
+        if (titleEl) titleEl.textContent = s.title;
+        if (detailEl) detailEl.textContent = s.detail;
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initScrollOrientation();
     initRevealsAndMicro();
@@ -1077,5 +1126,6 @@
     initProcessThread();
     initAccordions();
     initContactForm();
+    initExperienceStepper();
   });
 })();

@@ -1,0 +1,53 @@
+{
+  "id": "dataco-ecommerce",
+  "dataset_name": "DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS",
+  "original_source": "Mendeley Data (Version 5)",
+  "source_url": "https://data.mendeley.com/datasets/8gx2fvg2k6/5",
+  "doi": "10.17632/8gx2fvg2k6.5",
+  "publisher_or_uploader": "Fabian Constante, Fernando Silva, António Pereira",
+  "licence_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "commercial_use_status": "Permitted under CC BY 4.0 with attribution and no implied endorsement",
+  "redistribution_status": "Permitted for aggregated analytical outputs with proper credit",
+  "attribution_requirement": "Source data: 'DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS' by Fabian Constante, Fernando Silva, and António Pereira (Mendeley Data, DOI: 10.17632/8gx2fvg2k6.5), licensed under CC BY 4.0. Processing, visualisations, and commentary by Sushil Consulting.",
+  "data_collection_period": "2015-01-01 to 2018-01-31 (37 calendar months)",
+  "processing_date": "2026-11-28 15:13 UTC",
+  "currency_unit": "USD (nominal figures from source dataset)",
+  "data_limitations": [
+    "Historical dataset (2015–2018); values reflect archived supply chain order records, not live operations or client performance.",
+    "Latitude and Longitude columns represent store/warehouse registration coordinates rather than customer delivery coordinates, so geographic analysis uses Order Market, Region and Country instead of customer pinpoint maps.",
+    "One order (Order Id) can contain items from up to 5 categories; top-level KPIs and all-category metrics deduplicate strictly to unique Order Id (65,752 orders), whereas filtering to a single product category reports orders containing that category.",
+    "Orders with status CANCELED or SUSPECTED_FRAUD (matching Delivery Status 'Shipping canceled') are separated from Realised Sales, AOV and Actual Delivery Day averages so cancelled shipments do not distort fulfilment speed or net revenue.",
+    "Geographic country fields appear in Spanish in the source CSV (e.g., Estados Unidos, Francia); display labels are mapped cleanly while preserving original categories and markets."
+  ],
+  "fields_excluded_for_privacy": [
+    "Customer Email",
+    "Customer Fname",
+    "Customer Lname",
+    "Customer Password",
+    "Customer Street",
+    "Product Image"
+  ],
+  "fields_used": [
+    "Order Id",
+    "Order Item Id",
+    "order date (DateOrders)",
+    "Order Status",
+    "Delivery Status",
+    "Days for shipping (real)",
+    "Days for shipment (scheduled)",
+    "Shipping Mode",
+    "Market",
+    "Order Country",
+    "Order Region",
+    "Customer Segment",
+    "Category Name",
+    "Department Name",
+    "Order Item Quantity",
+    "Sales",
+    "Order Item Discount",
+    "Order Item Total",
+    "Order Profit Per Order"
+  ],
+  "transformation_methodology": "Raw CSV is validated for uniqueness on Order Item Id, stripped of direct/masked customer identifiers, deduplicated to order grain for order-level KPIs (orders, active orders, shipping status, scheduled vs real days), aggregated across (year_month, market, category, shipping_mode) cells, and exported as a compact precomputed JSON cube (< 350 KB) with automated insight checks."
+}

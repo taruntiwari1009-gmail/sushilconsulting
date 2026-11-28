@@ -1,0 +1,73 @@
+{
+  "registry_version": "1.0.0",
+  "owner": "Sushil Consulting",
+  "datasets": [
+    {
+      "id": "dataco-ecommerce",
+      "name": "DataCo Smart Supply Chain for Big Data Analysis",
+      "demonstration_slug": "ecommerce-intelligence",
+      "demonstration_title": "E-commerce Intelligence",
+      "status": "published",
+      "governance_status": "verified",
+      "licence_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use": "permitted_with_attribution",
+      "redistribution": "permitted_aggregated_with_attribution",
+      "source_platform": "Mendeley Data",
+      "source_url": "https://data.mendeley.com/datasets/8gx2fvg2k6/5",
+      "doi": "10.17632/8gx2fvg2k6.5",
+      "publishers": ["Fabian Constante", "Fernando Silva", "António Pereira"],
+      "coverage_period": "2015-01-01 to 2018-01-31",
+      "metadata_file": "data/registry/dataco-ecommerce.json",
+      "output_json": "assets/data/ecommerce-intelligence.json"
+    },
+    {
+      "id": "olist-brazilian-ecommerce-audit",
+      "name": "Brazilian E-Commerce Public Dataset by Olist (Evaluated & Excluded)",
+      "demonstration_slug": null,
+      "demonstration_title": "Excluded Pre-Publication Audit",
+      "status": "excluded_licence_restriction",
+      "governance_status": "blocked_noncommercial",
+      "licence_name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "commercial_use": "not_permitted_without_separate_agreement",
+      "redistribution": "sharealike_noncommercial_only",
+      "source_platform": "Kaggle",
+      "source_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+      "publishers": ["Olist"],
+      "notes": "Audit outcome: Excluded from public consulting demonstration because CC BY-NC-SA 4.0 restricts commercial usage. Substituted with DataCo Smart Supply Chain (Mendeley Data, CC BY 4.0)."
+    },
+    {
+      "id": "owid-global-energy",
+      "name": "Our World in Data — Energy Dataset",
+      "demonstration_slug": "global-energy-analytics",
+      "demonstration_title": "Global Energy Analytics",
+      "status": "planned",
+      "governance_status": "verified_with_third_party_review",
+      "licence_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use": "permitted_with_attribution_and_upstream_review",
+      "redistribution": "permitted_subject_to_upstream_source_terms",
+      "source_platform": "GitHub (owid/energy-data)",
+      "source_url": "https://github.com/owid/energy-data",
+      "publishers": ["Our World in Data / Global Change Data Lab"],
+      "notes": "Planned Demonstration 2. Must review third-party underlying sources (Energy Institute, Ember) before publication."
+    },
+    {
+      "id": "uci-online-retail-customer-ml",
+      "name": "Online Retail Dataset (UCI ID 352) — Customer Segmentation & Repeat Modelling",
+      "demonstration_slug": "customer-intelligence-ml",
+      "demonstration_title": "Customer Intelligence & Machine Learning",
+      "status": "planned",
+      "governance_status": "verified",
+      "licence_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use": "permitted_with_attribution",
+      "redistribution": "permitted_aggregated_with_attribution",
+      "source_platform": "UCI Machine Learning Repository",
+      "source_url": "https://archive.ics.uci.edu/dataset/352/online+retail",
+      "publishers": ["Daqing Chen (London South Bank University)"],
+      "notes": "Planned Demonstration 3 using RFM segmentation and explainable classification models with documented leakage and baseline controls."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
  * Leave empty ("") until the Substack publication has been created.
  */
 
-const RAW_PUBLICATION_URL = (process.env.SUBSTACK_URL || "").trim().replace(/\/+$/, "");
+const RAW_PUBLICATION_URL = (process.env.SUBSTACK_URL || "https://tarunwhy.substack.com").trim().replace(/\/+$/, "");
 
 function isValidHttpsUrl(value) {
   if (!value) return false;

@@ -92,7 +92,7 @@ async function buildSite(versions, feedData) {
     }
   }
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n</urlset>\n`;
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${RESOLVED_SITE_URL}/</loc>\n  </url>\n  <url>\n    <loc>${RESOLVED_SITE_URL}/insights/green-pipeline-trusted-data/</loc>\n  </url>\n</urlset>\n`;
   await writeFile(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
   await writeFile(
     path.join(ROOT, "robots.txt"),
@@ -108,7 +108,7 @@ async function buildSite(versions, feedData) {
   await cp(path.join(ROOT, "robots.txt"), path.join(DIST, "robots.txt"));
   await cp(path.join(ROOT, "sitemap.xml"), path.join(DIST, "sitemap.xml"));
   await cp(path.join(ROOT, "_headers"), path.join(DIST, "_headers"));
-  await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });
+  await cp(path.join(ROOT, "assets"), path.join(DIST, "assets"), { recursive: true });\n  await cp(path.join(ROOT, "insights"), path.join(DIST, "insights"), { recursive: true });
 
   console.log(
     `Built and verified production assets (css v=${versions.cssVersion}, js v=${versions.jsVersion}, Data Brief status=${feedData.status}, articles=${feedData.articles.length}).`
